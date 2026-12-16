@@ -1,0 +1,9 @@
+# Keep Oracle's data and documents byte-for-byte (sales.csv has trailing spaces that the loader handles: DQ-01)
+data/** -text
+docs/** -text
+*.csv -text
+
+*.png binary
+*.ipynb text eol=lf
+*.py text eol=lf
+*.md text eol=lf
