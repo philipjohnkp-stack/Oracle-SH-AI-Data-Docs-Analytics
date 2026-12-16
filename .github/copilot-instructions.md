@@ -1,4 +1,4 @@
-# Copilot agent instructions: Oracle SH Analytics + Document Q&A
+# Agent instructions: Oracle SH Analytics + Document Q&A
 
 Use this context for every suggestion, edit and chat answer in this repository.
 
@@ -21,9 +21,14 @@ Use this context for every suggestion, edit and chat answer in this repository.
 - Find the project root with `next(p for p in Path(__file__).resolve().parents if (p / "data" / "oracle_sh").is_dir())`.
 - DuckDB: use `con.execute(sql).fetchall()` or `con.sql(sql).df()`. Do not combine `QUALIFY` with `GROUP BY ALL`.
   Add a tie-breaker column to `NTILE`/`RANK` ordering so results are reproducible.
-- No runtime LLM: do not call a local or hosted model API. Retrieval is BM25 + LSA (TF-IDF + TruncatedSVD) fused with
-  reciprocal rank fusion; answers are extractive and cite chunk ids; below the score threshold reply `NOT FOUND`.
-- Question-to-SQL uses parameterised templates and runs only on a read-only DuckDB connection with
+- **AI tool: Sage Pilot** (https://sage-ai.jollywave-2db11c20.canadacentral.azurecontainerapps.io/, Azure OpenAI) does
+  the analysis, charts, dashboard, story and prediction. Do not add Ollama or any other model API to the code.
+- Sage Pilot takes `.csv` / `.xlsx` / `.xls` uploads up to 50 MB: build upload-ready extracts in `outputs/sage_pilot/`
+  (`sales.csv` is 71 MB, so split or aggregate it) and keep every extract under the limit.
+- Every number Sage Pilot reports must be re-checked by a script against the control totals before it is reported.
+- Document Q&A runs in Python: BM25 + LSA (TF-IDF + TruncatedSVD) fused with reciprocal rank fusion; answers are
+  extractive and cite chunk ids; below the score threshold reply `NOT FOUND`.
+- Any SQL (including SQL drafted in Sage Pilot's SQL Assistant) runs only on a read-only DuckDB connection with
   `enable_external_access=False` and `lock_configuration=True`, as a single SELECT with a 200-row cap.
 - Every reported number must be reproducible by a script; keep `reports/` in sync with what the code prints.
 
