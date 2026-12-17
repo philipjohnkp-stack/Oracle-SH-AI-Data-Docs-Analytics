@@ -101,7 +101,7 @@ python check_environment.py
 
 ## Roadmap
 
-- [ ] **M1 · Data foundation** — DuckDB load, data-quality checks, cleaned and enriched views, issue log
+- [x] **M1 · Data foundation** — DuckDB load, 46 data-quality checks (`reports/01_data_quality_checks.md`), cleaned and enriched views, reconciled Sage Pilot extracts (`src/build_sage_extracts.py`)
 - [ ] **M2 · Analysis in Sage Pilot** — analyses, charts, dashboard and story; results checker; management memo
 - [ ] **M3 · Document Q&A** — hybrid retrieval, extractive grounded answers, evaluation report, comment labelling
 - [ ] **M4 · Evaluation & demo** — 15-question test (Sage Pilot + document Q&A), timings, failure analysis
