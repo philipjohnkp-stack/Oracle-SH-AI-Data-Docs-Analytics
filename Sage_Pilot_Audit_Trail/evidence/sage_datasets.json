@@ -1,0 +1,71 @@
+[
+  {
+    "dataset_id": "b8866db0c5e2492aaa69d58ca73203cc",
+    "label": "sh_sales_enriched",
+    "registered_local": "2026-12-17T23:36:40-05:00",
+    "info": {
+      "source_bytes": 4623785,
+      "parquet_bytes": 4623785,
+      "sheets": [
+        {
+          "name": "data",
+          "folder": "data",
+          "rows": 918843,
+          "columns": 19,
+          "coerced": 0
+        }
+      ],
+      "uploaded": 1797568600.32317
+    },
+    "sage_copy_sha256": "abe8f59f0f39c1fb7e9af939fe2dbda43443cad541b2fbee661bb23b6f8a7438",
+    "project_file": "outputs/sage_pilot/sh_sales_enriched.parquet",
+    "project_file_sha256": "abe8f59f0f39c1fb7e9af939fe2dbda43443cad541b2fbee661bb23b6f8a7438",
+    "identical": true
+  },
+  {
+    "dataset_id": "91eb98173d8e40f9be0e8f077c5f3647",
+    "label": "sh_sales_cube",
+    "registered_local": "2026-12-17T23:36:46-05:00",
+    "info": {
+      "source_bytes": 974963,
+      "parquet_bytes": 974963,
+      "sheets": [
+        {
+          "name": "data",
+          "folder": "data",
+          "rows": 77277,
+          "columns": 15,
+          "coerced": 0
+        }
+      ],
+      "uploaded": 1797568606.7642822
+    },
+    "sage_copy_sha256": "ffee40d3d00a597f93496e81479a82a0b2f6acf6c21aefa848c5bd956ec9b3bb",
+    "project_file": "outputs/sage_pilot/sh_sales_cube.parquet",
+    "project_file_sha256": "ffee40d3d00a597f93496e81479a82a0b2f6acf6c21aefa848c5bd956ec9b3bb",
+    "identical": true
+  },
+  {
+    "dataset_id": "5d3981c7c83b421a84f0dd8a40b9ecc6",
+    "label": "sh_customers",
+    "registered_local": "2026-12-17T23:36:46-05:00",
+    "info": {
+      "source_bytes": 107937,
+      "parquet_bytes": 107937,
+      "sheets": [
+        {
+          "name": "data",
+          "folder": "data",
+          "rows": 7059,
+          "columns": 16,
+          "coerced": 0
+        }
+      ],
+      "uploaded": 1797568606.9586759
+    },
+    "sage_copy_sha256": "4cbfc42745fafe794688717e63b1bf8462505ed8c11c69e4ffc741b712510d1f",
+    "project_file": "outputs/sage_pilot/sh_customers.parquet",
+    "project_file_sha256": "4cbfc42745fafe794688717e63b1bf8462505ed8c11c69e4ffc741b712510d1f",
+    "identical": true
+  }
+]

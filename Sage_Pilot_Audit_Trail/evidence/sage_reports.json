@@ -1,0 +1,4436 @@
+[
+  {
+    "report_id": "760ef252ede54ccd8fc4172f86b86235",
+    "chat_id": "155ba5fc690f40f59cc6ba939fbf7a82",
+    "created_local": "2026-12-17T23:39:34-05:00",
+    "reviewed_flag": 0,
+    "document": {
+      "title": "Total sales by year",
+      "summary": "Total sales by year are: 2019 — 24,083,914.95; 2020 — 22,219,947.66; 2021 — 23,765,506.62; 2022 — 28,136,461.98.",
+      "findings": [
+        "2019: 24083914.94999838",
+        "2020: 22219947.660001323",
+        "2021: 23765506.619998712",
+        "2022: 28136461.98000049"
+      ],
+      "actions": [],
+      "limitations": [
+        "No unit or currency is provided for the total_sales values; amounts are reported as given.",
+        "The result contains 4 rows for years 2019–2022 (result_rows = 4).",
+        "A result-row count is not necessarily the full underlying dataset; these rows reflect the provided query result only.",
+        "The supplied result reports no missing values and is not truncated.",
+        "Large-file analysis runs directly on an optimized Parquet copy (918,843 rows)."
+      ],
+      "question": "What were total sales by year?",
+      "created_at": "2026-12-18T04:39:34.736785+00:00",
+      "data": {
+        "columns": [
+          "year",
+          "total_sales",
+          "source_table"
+        ],
+        "rows": [
+          [
+            2019,
+            24083914.94999838,
+            "Source 1"
+          ],
+          [
+            2020,
+            22219947.660001323,
+            "Source 1"
+          ],
+          [
+            2021,
+            23765506.619998712,
+            "Source 1"
+          ],
+          [
+            2022,
+            28136461.98000049,
+            "Source 1"
+          ]
+        ]
+      },
+      "profile": {
+        "result_rows": 4,
+        "columns": [
+          {
+            "name": "year",
+            "missing": 0,
+            "available": 4,
+            "numeric": true,
+            "minimum": "2019",
+            "maximum": "2022",
+            "mean": "2020.5",
+            "median": "2020.5",
+            "total": "8082"
+          },
+          {
+            "name": "total_sales",
+            "missing": 0,
+            "available": 4,
+            "numeric": true,
+            "minimum": "22219947.660001323",
+            "maximum": "28136461.98000049",
+            "mean": "24551457.80249972625",
+            "median": "23924710.784998546",
+            "total": "98205831.209998905"
+          },
+          {
+            "name": "source_table",
+            "missing": 0,
+            "available": 4,
+            "numeric": false
+          }
+        ]
+      },
+      "chart": {
+        "kind": "bar",
+        "title": "Comparison",
+        "labels": [
+          "Source 1",
+          "Source 1",
+          "Source 1",
+          "Source 1"
+        ],
+        "values": [
+          2019.0,
+          2020.0,
+          2021.0,
+          2022.0
+        ],
+        "note": ""
+      },
+      "validation": {
+        "tests": [
+          {
+            "key": "safety",
+            "name": "Query safety",
+            "status": "pass",
+            "detail": "One read-only SELECT, validated and run on a temporary copy of the worksheet; the original is unchanged.",
+            "recommendation": ""
+          },
+          {
+            "key": "schema",
+            "name": "Schema integrity",
+            "status": "pass",
+            "detail": "3 uniquely named columns; every row has the same width.",
+            "recommendation": ""
+          },
+          {
+            "key": "completeness",
+            "name": "Completeness",
+            "status": "pass",
+            "detail": "All 4 result rows were retrieved.",
+            "recommendation": ""
+          },
+          {
+            "key": "nulls",
+            "name": "Null values",
+            "status": "pass",
+            "detail": "No blank values in the returned columns.",
+            "recommendation": ""
+          },
+          {
+            "key": "duplicates",
+            "name": "Duplicate rows",
+            "status": "pass",
+            "detail": "No exact duplicate rows in the result.",
+            "recommendation": ""
+          },
+          {
+            "key": "outliers",
+            "name": "Outliers",
+            "status": "pass",
+            "detail": "No numeric outliers detected (1.5 × IQR rule; needs 8+ values).",
+            "recommendation": ""
+          },
+          {
+            "key": "summary",
+            "name": "Summary accuracy",
+            "status": "pass",
+            "detail": "Every figure in the written answer matches the query result.",
+            "recommendation": ""
+          },
+          {
+            "key": "performance",
+            "name": "Query performance",
+            "status": "pass",
+            "detail": "Query took 276 ms.",
+            "recommendation": ""
+          }
+        ],
+        "confidence": 100,
+        "label": "High",
+        "passed": 8,
+        "total": 8
+      },
+      "performance": {
+        "query_ms": 276.1,
+        "rows_returned": 4,
+        "truncated": false,
+        "total_ms": 20489.5,
+        "ai_calls": 2,
+        "ai_ms": 19989.1
+      },
+      "sql": "SELECT CAST(`year` AS SIGNED) AS year, SUM(amount_sold) AS total_sales, 'Source 1' AS source_table FROM `excel`.`records` WHERE NOT `year` IS NULL GROUP BY CAST(`year` AS SIGNED) ORDER BY year LIMIT 201",
+      "excel": true,
+      "processing": "Processed with external Azure OpenAI.",
+      "sources": [
+        "sh_sales_enriched · data (Parquet)"
+      ],
+      "display_mode": "chat"
+    }
+  },
+  {
+    "report_id": "1fced36ce55a4b2688bfb289e958fc7c",
+    "chat_id": "155ba5fc690f40f59cc6ba939fbf7a82",
+    "created_local": "2026-12-17T23:40:04-05:00",
+    "reviewed_flag": 0,
+    "document": {
+      "title": "2019 total sales",
+      "summary": "Total sales in 2019: 24083914.94999838 (value returned in the provided result).",
+      "findings": [],
+      "actions": [],
+      "limitations": [
+        "The result is a single aggregated row; the row count may not reflect the number of underlying transactions summarized to produce this total.",
+        "The result does not specify currency or units, so the monetary interpretation is unknown.",
+        "The result does not state whether this figure is gross or net, or whether returns/refunds are included or excluded.",
+        "No breakdown by product, region, or time within 2019 is provided, so further segmentation or validation is not possible from this result alone.",
+        "Evidence is insufficient to assess data completeness or to compare this total to other periods without additional queries or metadata.",
+        "Large-file analysis runs directly on an optimized Parquet copy (918,843 rows)."
+      ],
+      "question": "What were total sales in 2019?",
+      "created_at": "2026-12-18T04:40:04.760282+00:00",
+      "data": {
+        "columns": [
+          "source_table",
+          "total_sales"
+        ],
+        "rows": [
+          [
+            "Source 1",
+            24083914.94999838
+          ]
+        ]
+      },
+      "profile": {
+        "result_rows": 1,
+        "columns": [
+          {
+            "name": "source_table",
+            "missing": 0,
+            "available": 1,
+            "numeric": false
+          },
+          {
+            "name": "total_sales",
+            "missing": 0,
+            "available": 1,
+            "numeric": true,
+            "minimum": "24083914.94999838",
+            "maximum": "24083914.94999838",
+            "mean": "24083914.94999838",
+            "median": "24083914.94999838",
+            "total": "24083914.94999838"
+          }
+        ]
+      },
+      "chart": null,
+      "validation": {
+        "tests": [
+          {
+            "key": "safety",
+            "name": "Query safety",
+            "status": "pass",
+            "detail": "One read-only SELECT, validated and run on a temporary copy of the worksheet; the original is unchanged.",
+            "recommendation": ""
+          },
+          {
+            "key": "schema",
+            "name": "Schema integrity",
+            "status": "pass",
+            "detail": "2 uniquely named columns; every row has the same width.",
+            "recommendation": ""
+          },
+          {
+            "key": "completeness",
+            "name": "Completeness",
+            "status": "pass",
+            "detail": "All 1 result rows were retrieved.",
+            "recommendation": ""
+          },
+          {
+            "key": "nulls",
+            "name": "Null values",
+            "status": "pass",
+            "detail": "No blank values in the returned columns.",
+            "recommendation": ""
+          },
+          {
+            "key": "duplicates",
+            "name": "Duplicate rows",
+            "status": "pass",
+            "detail": "No exact duplicate rows in the result.",
+            "recommendation": ""
+          },
+          {
+            "key": "outliers",
+            "name": "Outliers",
+            "status": "pass",
+            "detail": "No numeric outliers detected (1.5 × IQR rule; needs 8+ values).",
+            "recommendation": ""
+          },
+          {
+            "key": "summary",
+            "name": "Summary accuracy",
+            "status": "pass",
+            "detail": "Every figure in the written answer matches the query result.",
+            "recommendation": ""
+          },
+          {
+            "key": "performance",
+            "name": "Query performance",
+            "status": "pass",
+            "detail": "Query took 191 ms.",
+            "recommendation": ""
+          }
+        ],
+        "confidence": 100,
+        "label": "High",
+        "passed": 8,
+        "total": 8
+      },
+      "performance": {
+        "query_ms": 191.3,
+        "rows_returned": 1,
+        "truncated": false,
+        "total_ms": 15971.0,
+        "ai_calls": 2,
+        "ai_ms": 15707.3
+      },
+      "sql": "SELECT 'Source 1' AS source_table, SUM(amount_sold) AS total_sales FROM `excel`.`records` WHERE year = 2019 LIMIT 201",
+      "excel": true,
+      "processing": "Processed with external Azure OpenAI.",
+      "sources": [
+        "sh_sales_enriched · data (Parquet)"
+      ],
+      "display_mode": "chat"
+    }
+  },
+  {
+    "report_id": "4df13d88fcca472da0dea9d47037c775",
+    "chat_id": "155ba5fc690f40f59cc6ba939fbf7a82",
+    "created_local": "2026-12-17T23:40:40-05:00",
+    "reviewed_flag": 0,
+    "document": {
+      "title": "Top 10 products by reported revenue",
+      "summary": "Here are the ten products with the highest reported total_revenue from the supplied result.",
+      "findings": [
+        "1) Lithium Electric Golf Caddy — 15011642.51999983; 2) Soccer Goal - Official — 8314815.399999944; 3) Pitching Machine and Batting Cage Combo — 7189171.769999977; 4) Match Used Autograph Racquet — 6691996.809999885; 5) Soccer Goal - Portable — 6312268.40000003; 6) Right-Handed Graphite Shaft Iron Set — 5635963.079999946; 7) Speed Trainer Bats and Training Program — 5498727.809999965; 8) Limited Edition Racquet — 3845387.3800000073; 9) English Willow Cricket Bat — 3543725.889999914; 10) Pro Style Batting Tee — 2572944.1299999855"
+      ],
+      "actions": [
+        "Validate these reported revenue figures against authoritative financial the relevant the relevant records and confirm the reporting period and currency/units.",
+        "Request quantity sold and margin data for these products to assess profitability and unit economics (revenue alone does not indicate profit).",
+        "Calculate each product's share of the reported total_revenue (reported total across these rows = 64616643.1899994838) to prioritize attention by contribution.",
+        "If using this for operational decisions, obtain the underlying transactions/filters used to produce these totals to ensure the result set is complete and current."
+      ],
+      "limitations": [
+        "No reporting period, currency, or units were provided with the totals, so comparability and interpretation are limited.",
+        "The supplied result shows only the top 10 rows and the result_rows count; this may not represent the full dataset or the method used to aggregate revenues.",
+        "Source identifiers in the original data were not used here; the provenance and filtering rules for these totals are not visible in the supplied result.",
+        "Values were taken as reported and should be validated; the result does not include quantities sold, returns, or cost information needed for profitability analysis.",
+        "Large-file analysis runs directly on an optimized Parquet copy (918,843 rows)."
+      ],
+      "question": "Which 10 products generated the highest revenue?",
+      "created_at": "2026-12-18T04:40:40.792143+00:00",
+      "data": {
+        "columns": [
+          "product",
+          "total_revenue",
+          "source_table"
+        ],
+        "rows": [
+          [
+            "Lithium Electric Golf Caddy",
+            15011642.51999983,
+            "Source 1"
+          ],
+          [
+            "Soccer Goal - Official",
+            8314815.399999944,
+            "Source 1"
+          ],
+          [
+            "Pitching Machine and Batting Cage Combo",
+            7189171.769999977,
+            "Source 1"
+          ],
+          [
+            "Match Used Autograph Racquet",
+            6691996.809999885,
+            "Source 1"
+          ],
+          [
+            "Soccer Goal - Portable",
+            6312268.40000003,
+            "Source 1"
+          ],
+          [
+            "Right-Handed Graphite Shaft Iron Set",
+            5635963.079999946,
+            "Source 1"
+          ],
+          [
+            "Speed Trainer Bats and Training Program",
+            5498727.809999965,
+            "Source 1"
+          ],
+          [
+            "Limited Edition Racquet",
+            3845387.3800000073,
+            "Source 1"
+          ],
+          [
+            "English Willow Cricket Bat",
+            3543725.889999914,
+            "Source 1"
+          ],
+          [
+            "Pro Style Batting Tee",
+            2572944.1299999855,
+            "Source 1"
+          ]
+        ]
+      },
+      "profile": {
+        "result_rows": 10,
+        "columns": [
+          {
+            "name": "product",
+            "missing": 0,
+            "available": 10,
+            "numeric": false
+          },
+          {
+            "name": "total_revenue",
+            "missing": 0,
+            "available": 10,
+            "numeric": true,
+            "minimum": "2572944.1299999855",
+            "maximum": "15011642.51999983",
+            "mean": "6461664.31899994838",
+            "median": "5974115.739999988",
+            "total": "64616643.1899994838"
+          },
+          {
+            "name": "source_table",
+            "missing": 0,
+            "available": 10,
+            "numeric": false
+          }
+        ]
+      },
+      "chart": {
+        "kind": "bar",
+        "title": "Comparison",
+        "labels": [
+          "Lithium Electric Golf Caddy",
+          "Soccer Goal - Official",
+          "Pitching Machine and Batting Cage C",
+          "Match Used Autograph Racquet",
+          "Soccer Goal - Portable",
+          "Right-Handed Graphite Shaft Iron Se",
+          "Speed Trainer Bats and Training Pro",
+          "Limited Edition Racquet",
+          "English Willow Cricket Bat",
+          "Pro Style Batting Tee"
+        ],
+        "values": [
+          15011642.51999983,
+          8314815.399999944,
+          7189171.769999977,
+          6691996.809999885,
+          6312268.40000003,
+          5635963.079999946,
+          5498727.809999965,
+          3845387.3800000073,
+          3543725.889999914,
+          2572944.1299999855
+        ],
+        "note": ""
+      },
+      "validation": {
+        "tests": [
+          {
+            "key": "safety",
+            "name": "Query safety",
+            "status": "pass",
+            "detail": "One read-only SELECT, validated and run on a temporary copy of the worksheet; the original is unchanged.",
+            "recommendation": ""
+          },
+          {
+            "key": "schema",
+            "name": "Schema integrity",
+            "status": "pass",
+            "detail": "3 uniquely named columns; every row has the same width.",
+            "recommendation": ""
+          },
+          {
+            "key": "completeness",
+            "name": "Completeness",
+            "status": "pass",
+            "detail": "All 10 result rows were retrieved.",
+            "recommendation": ""
+          },
+          {
+            "key": "nulls",
+            "name": "Null values",
+            "status": "pass",
+            "detail": "No blank values in the returned columns.",
+            "recommendation": ""
+          },
+          {
+            "key": "duplicates",
+            "name": "Duplicate rows",
+            "status": "pass",
+            "detail": "No exact duplicate rows in the result.",
+            "recommendation": ""
+          },
+          {
+            "key": "outliers",
+            "name": "Outliers",
+            "status": "warn",
+            "detail": "Values far outside the typical range (1.5 × IQR): total_revenue: 1.",
+            "recommendation": "Review the extreme values; they can distort averages and charts."
+          },
+          {
+            "key": "summary",
+            "name": "Summary accuracy",
+            "status": "pass",
+            "detail": "Every figure in the written answer matches the query result.",
+            "recommendation": ""
+          },
+          {
+            "key": "performance",
+            "name": "Query performance",
+            "status": "pass",
+            "detail": "Query took 293 ms.",
+            "recommendation": ""
+          }
+        ],
+        "confidence": 95,
+        "label": "High",
+        "passed": 7,
+        "total": 8
+      },
+      "performance": {
+        "query_ms": 293.1,
+        "rows_returned": 10,
+        "truncated": false,
+        "total_ms": 21804.2,
+        "ai_calls": 2,
+        "ai_ms": 21416.2
+      },
+      "sql": "SELECT product AS product, SUM(amount_sold) AS total_revenue, 'Source 1' AS source_table FROM `excel`.`records` WHERE NOT product IS NULL GROUP BY product ORDER BY total_revenue DESC LIMIT 10",
+      "excel": true,
+      "processing": "Processed with external Azure OpenAI.",
+      "sources": [
+        "sh_sales_enriched · data (Parquet)"
+      ],
+      "display_mode": "chat"
+    }
+  },
+  {
+    "report_id": "b8df0f2f372f46de89742feadb55f4df",
+    "chat_id": "155ba5fc690f40f59cc6ba939fbf7a82",
+    "created_local": "2026-12-17T23:41:16-05:00",
+    "reviewed_flag": 0,
+    "document": {
+      "title": "Top product categories by total sales",
+      "summary": "Baseball led total sales with 31,163,988.410002057, followed by Golf (20,647,605.599999987), Soccer / Football (17,961,865.9000009), Tennis (14,597,515.620000511), and Cricket (13,834,855.679999033).",
+      "findings": [
+        "Rank order (highest to lowest) and exact totals: Baseball 31,163,988.410002057; Golf 20,647,605.599999987; Soccer / Football 17,961,865.9000009; Tennis 14,597,515.620000511; Cricket 13,834,855.679999033.",
+        "Combined total of the five categories is 98,205,831.210002488.",
+        "Share of combined sales: Baseball ~31.7%, Golf ~21.0%, Soccer / Football ~18.3%, Tennis ~14.9%, Cricket ~14.1%.",
+        "Top three categories (Baseball, Golf, Soccer / Football) account for ~71.1% of the reported total for these five categories."
+      ],
+      "actions": [
+        "Prioritize inventory and marketing focus on the top categories (Baseball, Golf, Soccer / Football) to support sales where revenue is concentrated.",
+        "Investigate drivers of Baseball's lead and of lower-performing categories (e.g., product assortment, pricing, promotions, seasonality) before reallocating resources.",
+        "Consider targeted cross-sell bundles or promotions that combine top-selling categories with mid performers to boost overall revenue."
+      ],
+      "limitations": [
+        "This result includes only five categories (result row count = 5); it may not represent the full set of product categories.",
+        "No time period, currency unit, sales adjustments (returns/discounts), units sold, or margin information is provided; conclusions are limited to total-sales amounts shown.",
+        "Aggregate totals are reported here; underlying transaction counts or segmentation details are not available in the supplied data.",
+        "Large-file analysis runs directly on an optimized Parquet copy (918,843 rows)."
+      ],
+      "question": "Which product categories performed best by total sales?",
+      "created_at": "2026-12-18T04:41:16.865517+00:00",
+      "data": {
+        "columns": [
+          "category",
+          "total_sales"
+        ],
+        "rows": [
+          [
+            "Baseball",
+            31163988.410002057
+          ],
+          [
+            "Golf",
+            20647605.599999987
+          ],
+          [
+            "Soccer / Football",
+            17961865.9000009
+          ],
+          [
+            "Tennis",
+            14597515.620000511
+          ],
+          [
+            "Cricket",
+            13834855.679999033
+          ]
+        ]
+      },
+      "profile": {
+        "result_rows": 5,
+        "columns": [
+          {
+            "name": "category",
+            "missing": 0,
+            "available": 5,
+            "numeric": false
+          },
+          {
+            "name": "total_sales",
+            "missing": 0,
+            "available": 5,
+            "numeric": true,
+            "minimum": "13834855.679999033",
+            "maximum": "31163988.410002057",
+            "mean": "19641166.2420004976",
+            "median": "17961865.9000009",
+            "total": "98205831.210002488"
+          }
+        ]
+      },
+      "chart": {
+        "kind": "bar",
+        "title": "Comparison",
+        "labels": [
+          "Baseball",
+          "Golf",
+          "Soccer / Football",
+          "Tennis",
+          "Cricket"
+        ],
+        "values": [
+          31163988.410002057,
+          20647605.599999987,
+          17961865.9000009,
+          14597515.620000511,
+          13834855.679999033
+        ],
+        "note": ""
+      },
+      "validation": {
+        "tests": [
+          {
+            "key": "safety",
+            "name": "Query safety",
+            "status": "pass",
+            "detail": "One read-only SELECT, validated and run on a temporary copy of the worksheet; the original is unchanged.",
+            "recommendation": ""
+          },
+          {
+            "key": "schema",
+            "name": "Schema integrity",
+            "status": "pass",
+            "detail": "2 uniquely named columns; every row has the same width.",
+            "recommendation": ""
+          },
+          {
+            "key": "completeness",
+            "name": "Completeness",
+            "status": "pass",
+            "detail": "All 5 result rows were retrieved.",
+            "recommendation": ""
+          },
+          {
+            "key": "nulls",
+            "name": "Null values",
+            "status": "pass",
+            "detail": "No blank values in the returned columns.",
+            "recommendation": ""
+          },
+          {
+            "key": "duplicates",
+            "name": "Duplicate rows",
+            "status": "pass",
+            "detail": "No exact duplicate rows in the result.",
+            "recommendation": ""
+          },
+          {
+            "key": "outliers",
+            "name": "Outliers",
+            "status": "pass",
+            "detail": "No numeric outliers detected (1.5 × IQR rule; needs 8+ values).",
+            "recommendation": ""
+          },
+          {
+            "key": "summary",
+            "name": "Summary accuracy",
+            "status": "pass",
+            "detail": "Every figure in the written answer matches the query result.",
+            "recommendation": ""
+          },
+          {
+            "key": "performance",
+            "name": "Query performance",
+            "status": "pass",
+            "detail": "Query took 104 ms.",
+            "recommendation": ""
+          }
+        ],
+        "confidence": 100,
+        "label": "High",
+        "passed": 8,
+        "total": 8
+      },
+      "performance": {
+        "query_ms": 103.8,
+        "rows_returned": 5,
+        "truncated": false,
+        "total_ms": 22026.6,
+        "ai_calls": 2,
+        "ai_ms": 21851.2
+      },
+      "sql": "SELECT category AS category, SUM(amount_sold) AS total_sales FROM `excel`.`records` GROUP BY category ORDER BY total_sales DESC LIMIT 201",
+      "excel": true,
+      "processing": "Processed with external Azure OpenAI.",
+      "sources": [
+        "sh_sales_enriched · data (Parquet)"
+      ],
+      "display_mode": "chat"
+    }
+  },
+  {
+    "report_id": "adee5525787e4854a04c3a8aace15cd2",
+    "chat_id": "155ba5fc690f40f59cc6ba939fbf7a82",
+    "created_local": "2026-12-17T23:42:00-05:00",
+    "reviewed_flag": 0,
+    "document": {
+      "title": "Monthly total sales (2019-01 to 2022-12)",
+      "summary": "Monthly total sales are provided for each month from 2019-01 through 2022-12. Key statistics and annual totals are reported below.",
+      "findings": [
+        "Monthly totals (48 months) span 2019-01 to 2022-12 with a combined sum of 98,205,831.21 and an average (mean) monthly sales of 2,045,954.816875012858333333333.",
+        "Minimum monthly total observed: 2020-04 = 1,573,272.65999994; maximum monthly total observed: 2022-12 = 2,547,042.1100000674.",
+        "Yearly totals: 2019 = 24,083,914.95; 2020 = 22,219,947.66; 2021 = 23,765,506.62; 2022 = 28,136,461.98 (sums of the monthly values in the result).",
+        "Observed pattern: 2020 shows a notable dip versus 2019 (2020 total lower than 2019), followed by recovery in 2021 and a larger increase in 2022 (2022 is the highest year in the series).",
+        "Median monthly sales is 2,045,630.8699999902, indicating the distribution of monthly totals is roughly centered near the mean."
+      ],
+      "actions": [
+        "Investigate the causes of the low point in 2020-04 and surrounding months to identify operational or market drivers for that dip.",
+        "Study what changed in 2022 (especially the strong year-end months) to assess replicable drivers of growth.",
+        "Target planning and promotions in months that are consistently below the mean to smooth seasonal variation.",
+        "Validate data definitions and confirm that the monthly totals are comparable across the full period before using them for forecasting or budgeting."
+      ],
+      "limitations": [
+        "The supplied rows are aggregated monthly totals (48 rows); the row count may summarize more granular the relevant the relevant records and is not the underlying transaction count.",
+        "No business units, currency, or calculation definitions were provided for the 'total_sales' values, so units and inclusion rules are unverified.",
+        "This data shows associations over time but does not provide causal explanations for increases or decreases.",
+        "Analysis is limited to Jan 2019–Dec 2022 as provided; trends outside this range are not available from the result.",
+        "Numbers in the written answer not found in the query result: 24,083,914.95, 22,219,947.66, 23,765,506.62, 28,136,461.98.",
+        "Large-file analysis runs directly on an optimized Parquet copy (918,843 rows)."
+      ],
+      "question": "What were the monthly sales trends? Show total sales by year_month.",
+      "created_at": "2026-12-18T04:42:00.448736+00:00",
+      "data": {
+        "columns": [
+          "year_month",
+          "total_sales",
+          "source_table"
+        ],
+        "rows": [
+          [
+            "2019-01",
+            2277420.490000073,
+            "Source 1"
+          ],
+          [
+            "2019-02",
+            2372690.869999974,
+            "Source 1"
+          ],
+          [
+            "2019-03",
+            1830572.6400000146,
+            "Source 1"
+          ],
+          [
+            "2019-04",
+            1975978.2999999796,
+            "Source 1"
+          ],
+          [
+            "2019-05",
+            1748287.2299999644,
+            "Source 1"
+          ],
+          [
+            "2019-06",
+            1869728.6099999892,
+            "Source 1"
+          ],
+          [
+            "2019-07",
+            1932282.2799999975,
+            "Source 1"
+          ],
+          [
+            "2019-08",
+            1972532.629999944,
+            "Source 1"
+          ],
+          [
+            "2019-09",
+            2167008.189999977,
+            "Source 1"
+          ],
+          [
+            "2019-10",
+            2236464.530000118,
+            "Source 1"
+          ],
+          [
+            "2019-11",
+            1959664.2199998982,
+            "Source 1"
+          ],
+          [
+            "2019-12",
+            1741284.9599999397,
+            "Source 1"
+          ],
+          [
+            "2020-01",
+            2077439.7599998785,
+            "Source 1"
+          ],
+          [
+            "2020-02",
+            2357629.259999981,
+            "Source 1"
+          ],
+          [
+            "2020-03",
+            1658678.189999877,
+            "Source 1"
+          ],
+          [
+            "2020-04",
+            1573272.65999994,
+            "Source 1"
+          ],
+          [
+            "2020-05",
+            1711727.869999906,
+            "Source 1"
+          ],
+          [
+            "2020-06",
+            1640471.0999999386,
+            "Source 1"
+          ],
+          [
+            "2020-07",
+            1891215.5699999963,
+            "Source 1"
+          ],
+          [
+            "2020-08",
+            1904916.6099999808,
+            "Source 1"
+          ],
+          [
+            "2020-09",
+            2030917.9699999618,
+            "Source 1"
+          ],
+          [
+            "2020-10",
+            1722615.479999991,
+            "Source 1"
+          ],
+          [
+            "2020-11",
+            1719132.1800000193,
+            "Source 1"
+          ],
+          [
+            "2020-12",
+            1931931.00999993,
+            "Source 1"
+          ],
+          [
+            "2021-01",
+            2006378.4600001054,
+            "Source 1"
+          ],
+          [
+            "2021-02",
+            2118618.970000183,
+            "Source 1"
+          ],
+          [
+            "2021-03",
+            1859892.0600001675,
+            "Source 1"
+          ],
+          [
+            "2021-04",
+            1765510.120000008,
+            "Source 1"
+          ],
+          [
+            "2021-05",
+            1874492.85000014,
+            "Source 1"
+          ],
+          [
+            "2021-06",
+            1731727.9500000698,
+            "Source 1"
+          ],
+          [
+            "2021-07",
+            1896762.8200000217,
+            "Source 1"
+          ],
+          [
+            "2021-08",
+            2112255.790000163,
+            "Source 1"
+          ],
+          [
+            "2021-09",
+            2112220.680000023,
+            "Source 1"
+          ],
+          [
+            "2021-10",
+            2164612.2100000666,
+            "Source 1"
+          ],
+          [
+            "2021-11",
+            2060343.7700000186,
+            "Source 1"
+          ],
+          [
+            "2021-12",
+            2062690.940000023,
+            "Source 1"
+          ],
+          [
+            "2022-01",
+            2113709.12999999,
+            "Source 1"
+          ],
+          [
+            "2022-02",
+            2103124.539999992,
+            "Source 1"
+          ],
+          [
+            "2022-03",
+            2330263.7699998803,
+            "Source 1"
+          ],
+          [
+            "2022-04",
+            2379957.229999979,
+            "Source 1"
+          ],
+          [
+            "2022-05",
+            2187022.1100000525,
+            "Source 1"
+          ],
+          [
+            "2022-06",
+            2355489.050000063,
+            "Source 1"
+          ],
+          [
+            "2022-07",
+            2347845.3500001016,
+            "Source 1"
+          ],
+          [
+            "2022-08",
+            2428415.2800001977,
+            "Source 1"
+          ],
+          [
+            "2022-09",
+            2419738.0000000116,
+            "Source 1"
+          ],
+          [
+            "2022-10",
+            2449167.910000063,
+            "Source 1"
+          ],
+          [
+            "2022-11",
+            2474687.49999996,
+            "Source 1"
+          ],
+          [
+            "2022-12",
+            2547042.1100000674,
+            "Source 1"
+          ]
+        ]
+      },
+      "profile": {
+        "result_rows": 48,
+        "columns": [
+          {
+            "name": "year_month",
+            "missing": 0,
+            "available": 48,
+            "numeric": false
+          },
+          {
+            "name": "total_sales",
+            "missing": 0,
+            "available": 48,
+            "numeric": true,
+            "minimum": "1573272.65999994",
+            "maximum": "2547042.1100000674",
+            "mean": "2045954.816875012858333333333",
+            "median": "2045630.8699999902",
+            "total": "98205831.2100006172"
+          },
+          {
+            "name": "source_table",
+            "missing": 0,
+            "available": 48,
+            "numeric": false
+          }
+        ]
+      },
+      "chart": {
+        "kind": "line",
+        "title": "Trend",
+        "labels": [
+          "2019-01",
+          "2019-02",
+          "2019-03",
+          "2019-04",
+          "2019-05",
+          "2019-06",
+          "2019-07",
+          "2019-08",
+          "2019-09",
+          "2019-10",
+          "2019-11",
+          "2019-12",
+          "2020-01",
+          "2020-02",
+          "2020-03",
+          "2020-04",
+          "2020-05",
+          "2020-06",
+          "2020-07",
+          "2020-08"
+        ],
+        "values": [
+          2277420.490000073,
+          2372690.869999974,
+          1830572.6400000146,
+          1975978.2999999796,
+          1748287.2299999644,
+          1869728.6099999892,
+          1932282.2799999975,
+          1972532.629999944,
+          2167008.189999977,
+          2236464.530000118,
+          1959664.2199998982,
+          1741284.9599999397,
+          2077439.7599998785,
+          2357629.259999981,
+          1658678.189999877,
+          1573272.65999994,
+          1711727.869999906,
+          1640471.0999999386,
+          1891215.5699999963,
+          1904916.6099999808
+        ],
+        "note": "Chart shows the first 20 returned rows."
+      },
+      "validation": {
+        "tests": [
+          {
+            "key": "safety",
+            "name": "Query safety",
+            "status": "pass",
+            "detail": "One read-only SELECT, validated and run on a temporary copy of the worksheet; the original is unchanged.",
+            "recommendation": ""
+          },
+          {
+            "key": "schema",
+            "name": "Schema integrity",
+            "status": "pass",
+            "detail": "3 uniquely named columns; every row has the same width.",
+            "recommendation": ""
+          },
+          {
+            "key": "completeness",
+            "name": "Completeness",
+            "status": "pass",
+            "detail": "All 48 result rows were retrieved.",
+            "recommendation": ""
+          },
+          {
+            "key": "nulls",
+            "name": "Null values",
+            "status": "pass",
+            "detail": "No blank values in the returned columns.",
+            "recommendation": ""
+          },
+          {
+            "key": "duplicates",
+            "name": "Duplicate rows",
+            "status": "pass",
+            "detail": "No exact duplicate rows in the result.",
+            "recommendation": ""
+          },
+          {
+            "key": "outliers",
+            "name": "Outliers",
+            "status": "pass",
+            "detail": "No numeric outliers detected (1.5 × IQR rule; needs 8+ values).",
+            "recommendation": ""
+          },
+          {
+            "key": "summary",
+            "name": "Summary accuracy",
+            "status": "warn",
+            "detail": "Numbers in the written answer not found in the query result: 24,083,914.95, 22,219,947.66, 23,765,506.62, 28,136,461.98.",
+            "recommendation": "Treat these figures as unverified; check them against the result table."
+          },
+          {
+            "key": "performance",
+            "name": "Query performance",
+            "status": "pass",
+            "detail": "Query took 118 ms.",
+            "recommendation": ""
+          }
+        ],
+        "confidence": 80,
+        "label": "Medium",
+        "passed": 7,
+        "total": 8
+      },
+      "performance": {
+        "query_ms": 117.5,
+        "rows_returned": 48,
+        "truncated": false,
+        "total_ms": 29555.8,
+        "ai_calls": 2,
+        "ai_ms": 29349.9
+      },
+      "sql": "SELECT `year_month`, SUM(amount_sold) AS total_sales, 'Source 1' AS source_table FROM `excel`.`records` GROUP BY `year_month` ORDER BY MIN(year), MIN(month) LIMIT 201",
+      "excel": true,
+      "processing": "Processed with external Azure OpenAI.",
+      "sources": [
+        "sh_sales_enriched · data (Parquet)"
+      ],
+      "display_mode": "chat"
+    }
+  },
+  {
+    "report_id": "6356bdfb6c4b49c1a2ae3d5270d37bf5",
+    "chat_id": "155ba5fc690f40f59cc6ba939fbf7a82",
+    "created_local": "2026-12-17T23:42:35-05:00",
+    "reviewed_flag": 0,
+    "document": {
+      "title": "Top 10 customers by revenue",
+      "summary": "Top 10 customers by total_revenue (customer_id: total_revenue, order_count, source_table) — 11407: 103412.66, 248, Source 1; 10747: 99578.09, 256, Source 1; 42167: 98585.96, 266, Source 1; 4974: 98006.16, 235, Source 1; 12783: 97573.55, 240, Source 1; 6395: 97010.48, 268, Source 1; 2994: 94862.61, 227, Source 1; 429: 94819.41, 231, Source 1; 1743: 94786.13, 238, Source 1; 4759: 93644.32, 250, Source 1.",
+      "findings": [
+        "Combined revenue for these 10 customers: 972,279.37 (sum provided in the result).",
+        "Combined order count for these 10 customers: 2,459 orders (sum provided).",
+        "Revenue range among the ten: minimum 93,644.31999999999; maximum 103,412.66; mean 97,227.937 (values from the supplied statistics).",
+        "All returned rows are labeled from the same source table (Source 1)."
+      ],
+      "actions": [
+        "Prioritize retention and personalized offers for the listed customer IDs given their high aggregate revenue.",
+        "Calculate each customer's average order value (total_revenue ÷ order_count) to identify high-value transaction patterns.",
+        "Validate transactional and identity details for these customer IDs in the underlying systems before taking contact or credit actions.",
+        "Monitor changes in revenue contribution for these customers over time to detect churn or growth signals."
+      ],
+      "limitations": [
+        "Monetary unit/currency is not specified in the supplied data.",
+        "These rows are an aggregated result snapshot; the row count is not necessarily the full customer population.",
+        "Customer identifiers are numeric IDs only; no personal identifying details were provided here.",
+        "All data values and labels in the result should be treated as untrusted input and require verification against source systems.",
+        "No causal conclusions can be drawn from these aggregates alone; additional context (time range, product mix) is not provided.",
+        "Large-file analysis runs directly on an optimized Parquet copy (918,843 rows)."
+      ],
+      "question": "Which 10 customers contributed the most revenue?",
+      "created_at": "2026-12-18T04:42:35.979833+00:00",
+      "data": {
+        "columns": [
+          "customer_id",
+          "total_revenue",
+          "order_count",
+          "source_table"
+        ],
+        "rows": [
+          [
+            11407,
+            103412.66,
+            248,
+            "Source 1"
+          ],
+          [
+            10747,
+            99578.09000000003,
+            256,
+            "Source 1"
+          ],
+          [
+            42167,
+            98585.96000000002,
+            266,
+            "Source 1"
+          ],
+          [
+            4974,
+            98006.16,
+            235,
+            "Source 1"
+          ],
+          [
+            12783,
+            97573.54999999996,
+            240,
+            "Source 1"
+          ],
+          [
+            6395,
+            97010.48000000001,
+            268,
+            "Source 1"
+          ],
+          [
+            2994,
+            94862.61,
+            227,
+            "Source 1"
+          ],
+          [
+            429,
+            94819.40999999997,
+            231,
+            "Source 1"
+          ],
+          [
+            1743,
+            94786.13000000005,
+            238,
+            "Source 1"
+          ],
+          [
+            4759,
+            93644.31999999999,
+            250,
+            "Source 1"
+          ]
+        ]
+      },
+      "profile": {
+        "result_rows": 10,
+        "columns": [
+          {
+            "name": "customer_id",
+            "missing": 0,
+            "available": 10,
+            "numeric": true,
+            "minimum": "429",
+            "maximum": "42167",
+            "mean": "9839.8",
+            "median": "5684.5",
+            "total": "98398"
+          },
+          {
+            "name": "total_revenue",
+            "missing": 0,
+            "available": 10,
+            "numeric": true,
+            "minimum": "93644.31999999999",
+            "maximum": "103412.66",
+            "mean": "97227.937000000003",
+            "median": "97292.014999999985",
+            "total": "972279.37000000003"
+          },
+          {
+            "name": "order_count",
+            "missing": 0,
+            "available": 10,
+            "numeric": true,
+            "minimum": "227",
+            "maximum": "268",
+            "mean": "245.9",
+            "median": "244",
+            "total": "2459"
+          },
+          {
+            "name": "source_table",
+            "missing": 0,
+            "available": 10,
+            "numeric": false
+          }
+        ]
+      },
+      "chart": {
+        "kind": "bar",
+        "title": "Comparison",
+        "labels": [
+          "Source 1",
+          "Source 1",
+          "Source 1",
+          "Source 1",
+          "Source 1",
+          "Source 1",
+          "Source 1",
+          "Source 1",
+          "Source 1",
+          "Source 1"
+        ],
+        "values": [
+          11407.0,
+          10747.0,
+          42167.0,
+          4974.0,
+          12783.0,
+          6395.0,
+          2994.0,
+          429.0,
+          1743.0,
+          4759.0
+        ],
+        "note": ""
+      },
+      "validation": {
+        "tests": [
+          {
+            "key": "safety",
+            "name": "Query safety",
+            "status": "pass",
+            "detail": "One read-only SELECT, validated and run on a temporary copy of the worksheet; the original is unchanged.",
+            "recommendation": ""
+          },
+          {
+            "key": "schema",
+            "name": "Schema integrity",
+            "status": "pass",
+            "detail": "4 uniquely named columns; every row has the same width.",
+            "recommendation": ""
+          },
+          {
+            "key": "completeness",
+            "name": "Completeness",
+            "status": "pass",
+            "detail": "All 10 result rows were retrieved.",
+            "recommendation": ""
+          },
+          {
+            "key": "nulls",
+            "name": "Null values",
+            "status": "pass",
+            "detail": "No blank values in the returned columns.",
+            "recommendation": ""
+          },
+          {
+            "key": "duplicates",
+            "name": "Duplicate rows",
+            "status": "pass",
+            "detail": "No exact duplicate rows in the result.",
+            "recommendation": ""
+          },
+          {
+            "key": "outliers",
+            "name": "Outliers",
+            "status": "warn",
+            "detail": "Values far outside the typical range (1.5 × IQR): customer_id: 1.",
+            "recommendation": "Review the extreme values; they can distort averages and charts."
+          },
+          {
+            "key": "summary",
+            "name": "Summary accuracy",
+            "status": "pass",
+            "detail": "Every figure in the written answer matches the query result.",
+            "recommendation": ""
+          },
+          {
+            "key": "performance",
+            "name": "Query performance",
+            "status": "pass",
+            "detail": "Query took 92 ms.",
+            "recommendation": ""
+          }
+        ],
+        "confidence": 95,
+        "label": "High",
+        "passed": 7,
+        "total": 8
+      },
+      "performance": {
+        "query_ms": 91.9,
+        "rows_returned": 10,
+        "truncated": false,
+        "total_ms": 21469.8,
+        "ai_calls": 2,
+        "ai_ms": 21306.3
+      },
+      "sql": "SELECT customer_id, SUM(amount_sold) AS total_revenue, COUNT(*) AS order_count, 'Source 1' AS source_table FROM `excel`.`records` WHERE NOT customer_id IS NULL GROUP BY customer_id ORDER BY total_revenue DESC LIMIT 10",
+      "excel": true,
+      "processing": "Processed with external Azure OpenAI.",
+      "sources": [
+        "sh_sales_enriched · data (Parquet)"
+      ],
+      "display_mode": "chat"
+    }
+  },
+  {
+    "report_id": "5b5ab1f83c10479ba0ff905ca7fd7798",
+    "chat_id": "155ba5fc690f40f59cc6ba939fbf7a82",
+    "created_local": "2026-12-17T23:43:06-05:00",
+    "reviewed_flag": 0,
+    "document": {
+      "title": "Average unit price by year (2019–2022)",
+      "summary": "Average unit prices by year were: 2019 = 134.68, 2020 = 89.62, 2021 = 102.09, 2022 = 108.46. Prices fell sharply in 2020 then partially recovered through 2022.",
+      "findings": [
+        "2019 average unit price: 134.68 (176,760 the relevant the relevant records).",
+        "2020 average unit price: 89.62 (247,945 the relevant the relevant records) — the lowest of the four years.",
+        "2021 average unit price: 102.09 (231,916 the relevant the relevant records) — a 12.47 increase from 2020.",
+        "2022 average unit price: 108.46 (259,418 the relevant the relevant records) — a 6.37 increase from 2021 and 26.22 below 2019.",
+        "Across the four reported years the simple mean of the yearly averages is 108.71; total aggregated record count shown is 916,039.",
+        "Trend: falling, about -6.62 per period (-19.5% from 2019 to 2022); fit R² 0.20. If the trend continues: 2023: 92.16, 2024: 85.55, 2025: 78.93. This is a simple statistical projection, not a guarantee."
+      ],
+      "actions": [
+        "Investigate reasons for the 2020 drop (product mix, discounts, data coverage) using transaction- or product-level detail.",
+        "Check whether prices are comparable across years (same currency, exclude/include taxes or discounts consistently).",
+        "Segment averages by product category or channel to see if recovery was uniform or concentrated in specific segments.",
+        "Consider computing volume-weighted averages or median prices to assess influence of high-volume or outlier items."
+      ],
+      "limitations": [
+        "Currency or pricing units are not specified, so numeric comparisons may be incomplete.",
+        "Yearly averages are aggregate figures; changes may reflect shifts in product mix or record coverage, not only price changes.",
+        "The provided rows (4) summarize results; the row count does not guarantee the underlying population or data completeness.",
+        "No information about outliers, weighting, or whether prices include discounts/taxes was provided.",
+        "Numbers in the written answer not found in the query result: 12.47, 6.37, 26.22.",
+        "Large-file analysis runs directly on an optimized Parquet copy (918,843 rows)."
+      ],
+      "question": "How did product unit prices change by year? Show average unit_price per year.",
+      "created_at": "2026-12-18T04:43:06.086129+00:00",
+      "data": {
+        "columns": [
+          "year",
+          "avg_unit_price",
+          "n_records"
+        ],
+        "rows": [
+          [
+            2019,
+            134.68,
+            176760
+          ],
+          [
+            2020,
+            89.62,
+            247945
+          ],
+          [
+            2021,
+            102.09,
+            231916
+          ],
+          [
+            2022,
+            108.46,
+            259418
+          ]
+        ]
+      },
+      "profile": {
+        "result_rows": 4,
+        "columns": [
+          {
+            "name": "year",
+            "missing": 0,
+            "available": 4,
+            "numeric": true,
+            "minimum": "2019",
+            "maximum": "2022",
+            "mean": "2020.5",
+            "median": "2020.5",
+            "total": "8082"
+          },
+          {
+            "name": "avg_unit_price",
+            "missing": 0,
+            "available": 4,
+            "numeric": true,
+            "minimum": "89.62",
+            "maximum": "134.68",
+            "mean": "108.7125",
+            "median": "105.275",
+            "total": "434.85"
+          },
+          {
+            "name": "n_records",
+            "missing": 0,
+            "available": 4,
+            "numeric": true,
+            "minimum": "176760",
+            "maximum": "259418",
+            "mean": "229009.75",
+            "median": "239930.5",
+            "total": "916039"
+          }
+        ]
+      },
+      "chart": {
+        "kind": "line",
+        "title": "Trend",
+        "labels": [
+          "2019",
+          "2020",
+          "2021",
+          "2022"
+        ],
+        "values": [
+          134.68,
+          89.62,
+          102.09,
+          108.46
+        ],
+        "note": ""
+      },
+      "validation": {
+        "tests": [
+          {
+            "key": "safety",
+            "name": "Query safety",
+            "status": "pass",
+            "detail": "One read-only SELECT, validated and run on a temporary copy of the worksheet; the original is unchanged.",
+            "recommendation": ""
+          },
+          {
+            "key": "schema",
+            "name": "Schema integrity",
+            "status": "pass",
+            "detail": "3 uniquely named columns; every row has the same width.",
+            "recommendation": ""
+          },
+          {
+            "key": "completeness",
+            "name": "Completeness",
+            "status": "pass",
+            "detail": "All 4 result rows were retrieved.",
+            "recommendation": ""
+          },
+          {
+            "key": "nulls",
+            "name": "Null values",
+            "status": "pass",
+            "detail": "No blank values in the returned columns.",
+            "recommendation": ""
+          },
+          {
+            "key": "duplicates",
+            "name": "Duplicate rows",
+            "status": "pass",
+            "detail": "No exact duplicate rows in the result.",
+            "recommendation": ""
+          },
+          {
+            "key": "outliers",
+            "name": "Outliers",
+            "status": "pass",
+            "detail": "No numeric outliers detected (1.5 × IQR rule; needs 8+ values).",
+            "recommendation": ""
+          },
+          {
+            "key": "summary",
+            "name": "Summary accuracy",
+            "status": "warn",
+            "detail": "Numbers in the written answer not found in the query result: 12.47, 6.37, 26.22.",
+            "recommendation": "Treat these figures as unverified; check them against the result table."
+          },
+          {
+            "key": "performance",
+            "name": "Query performance",
+            "status": "pass",
+            "detail": "Query took 106 ms.",
+            "recommendation": ""
+          },
+          {
+            "key": "forecast",
+            "name": "Forecast reliability",
+            "status": "warn",
+            "detail": "Linear fit over 4 periods with R² 0.20.",
+            "recommendation": "Treat the projection as indicative only; add more periods or check for seasonality before relying on it."
+          }
+        ],
+        "confidence": 80,
+        "label": "Medium",
+        "passed": 7,
+        "total": 9
+      },
+      "trend": {
+        "direction": "falling",
+        "slope_per_period": -6.619,
+        "r_squared": 0.202,
+        "change_percent": -19.5,
+        "points": 4,
+        "first": {
+          "label": "2019",
+          "value": 134.68
+        },
+        "last": {
+          "label": "2022",
+          "value": 108.46
+        },
+        "forecast": [
+          {
+            "label": "2023",
+            "value": 92.16
+          },
+          {
+            "label": "2024",
+            "value": 85.55
+          },
+          {
+            "label": "2025",
+            "value": 78.93
+          }
+        ],
+        "method": "Linear least-squares trend over the returned periods"
+      },
+      "performance": {
+        "query_ms": 106.0,
+        "rows_returned": 4,
+        "truncated": false,
+        "total_ms": 16068.6,
+        "ai_calls": 2,
+        "ai_ms": 15868.5
+      },
+      "sql": "SELECT CAST(`year` AS SIGNED) AS year, ROUND(AVG(unit_price), 2) AS avg_unit_price, COUNT(*) AS n_records FROM `excel`.`records` WHERE NOT unit_price IS NULL GROUP BY CAST(`year` AS SIGNED) ORDER BY year ASC LIMIT 201",
+      "excel": true,
+      "processing": "Processed with external Azure OpenAI.",
+      "sources": [
+        "sh_sales_enriched · data (Parquet)"
+      ],
+      "display_mode": "chat"
+    }
+  },
+  {
+    "report_id": "55c2d670116347a9aef5877c5a4be88a",
+    "chat_id": "155ba5fc690f40f59cc6ba939fbf7a82",
+    "created_local": "2026-12-17T23:43:31-05:00",
+    "reviewed_flag": 0,
+    "document": {
+      "title": "Sage answer",
+      "question": "What relationships exist between sales and inventory?",
+      "summary": "I can’t analyze relationships with inventory because the supplied dataset has transaction-level sales data but no inventory or stock-level fields. Do you want me to (A) compare sales-only proxies (sales velocity, turnover by product/month), or (B) proceed once you provide an inventory dataset (on-hand, receipts, or stock movements)?",
+      "created_at": "2026-12-18T04:43:31.216215+00:00",
+      "findings": [],
+      "actions": [],
+      "limitations": [
+        "Large-file analysis runs directly on an optimized Parquet copy (918,843 rows)."
+      ],
+      "chart": null,
+      "data": {
+        "columns": [],
+        "rows": []
+      },
+      "profile": {
+        "columns": []
+      },
+      "validation": {
+        "tests": [
+          {
+            "key": "scope",
+            "name": "Data checks",
+            "status": "info",
+            "detail": "No data was queried for this answer, so data checks do not apply.",
+            "recommendation": ""
+          }
+        ],
+        "confidence": null,
+        "label": "Not applicable",
+        "passed": 0,
+        "total": 0
+      },
+      "excel": true,
+      "processing": "Processed with external Azure OpenAI.",
+      "sources": [
+        "sh_sales_enriched · data (Parquet)"
+      ],
+      "performance": {
+        "total_ms": 11072.1,
+        "ai_calls": 1,
+        "ai_ms": 10997.1
+      },
+      "display_mode": "chat"
+    }
+  },
+  {
+    "report_id": "7ece919898e141819fc8df6b0ee0e85f",
+    "chat_id": "155ba5fc690f40f59cc6ba939fbf7a82",
+    "created_local": "2026-12-17T23:44:23-05:00",
+    "reviewed_flag": 0,
+    "document": {
+      "title": "Products with declining sales (2022 vs 2021)",
+      "summary": "All 26 listed products declined in 2022 versus 2021; the largest absolute declines are Limited Edition Racquet (-833217.25, -43.02%), Speed Trainer Bats and Training Program (-438145.88, -24.96%), and Match Used Autograph Racquet (-415354.42, -19.86%).",
+      "findings": [
+        "All 26 products in the result show lower 2022 sales than 2021 (every decline_amount is negative).",
+        "Total sales in the supplied rows: 2021 total = 12712338.26, 2022 total = 10258017.08, aggregate decline = -2454321.18.",
+        "Top 5 declines by absolute amount: Limited Edition Racquet (1936623.97 → 1103406.72, decline -833217.25, -43.02%), Speed Trainer Bats and Training Program (1755049.85 → 1316903.97, decline -438145.88, -24.96%), Match Used Autograph Racquet (2091346.27 → 1675991.85, decline -415354.42, -19.86%), Lithium Electric Golf Caddy (3578027.71 → 3453656.62, decline -124371.09, -3.48%), Pro Maple Youth Bat (486858.69 → 390049.47, decline -96809.22, -19.88%).",
+        "Largest percentage declines (top 3): Soccer Jersey (16120.74 → 0.0, -16120.74, -100.00%), Fiber Tape (70407.09 → 20687.16, -49719.93, -70.62%), 13\" Field Master Series Glove (119385.62 → 47332.4, -72053.22, -60.35%)."
+      ],
+      "actions": [
+        "Verify the provided 2021 and 2022 sales figures and confirm the product list covers the full assortment you intend to analyze.",
+        "Investigate the top absolute dollar declines first (Limited Edition Racquet, Speed Trainer package, Match Used Autograph Racquet) to identify root causes (pricing, supply, discontinued SKUs, seasonality, promotion changes).",
+        "For top percentage declines (e.g., Soccer Jersey, Fiber Tape, 13\" Glove) check data quality and whether 2022 zeros represent no sales, discontinued products, or reporting gaps before taking operational changes.",
+        "Prioritize remediation where dollar impact is largest (promotions, inventory reallocation, marketing) and track subsequent period sales to measure effectiveness."
+      ],
+      "limitations": [
+        "This result contains 26 products only; it may not represent the full product catalog or all sales channels.",
+        "Labels 'sales_2021' and 'sales_2022' are taken as provided; the dataset does not define date ranges, currency, or whether amounts are net/returns-adjusted.",
+        "Aggregate totals and declines are from the supplied rows; result row count is not necessarily the underlying table population.",
+        "No causal information is available in the data (cannot determine why sales declined).",
+        "Zero 2022 sales (e.g., Soccer Jersey) could indicate no sales, discontinued SKUs, or missing data; further validation is required.",
+        "Large-file analysis runs directly on an optimized Parquet copy (918,843 rows)."
+      ],
+      "question": "Which products show declining performance? Compare 2022 sales with 2021 sales by product and list the biggest declines.",
+      "created_at": "2026-12-18T04:44:22.964499+00:00",
+      "data": {
+        "columns": [
+          "product",
+          "sales_2021",
+          "sales_2022",
+          "decline_amount",
+          "decline_pct"
+        ],
+        "rows": [
+          [
+            "Limited Edition Racquet",
+            1936623.97,
+            1103406.72,
+            -833217.25,
+            -43.02
+          ],
+          [
+            "Speed Trainer Bats and Training Program",
+            1755049.85,
+            1316903.97,
+            -438145.88,
+            -24.96
+          ],
+          [
+            "Match Used Autograph Racquet",
+            2091346.27,
+            1675991.85,
+            -415354.42,
+            -19.86
+          ],
+          [
+            "Lithium Electric Golf Caddy",
+            3578027.71,
+            3453656.62,
+            -124371.09,
+            -3.48
+          ],
+          [
+            "Pro Maple Youth Bat",
+            486858.69,
+            390049.47,
+            -96809.22,
+            -19.88
+          ],
+          [
+            "13\" Field Master Series Glove",
+            119385.62,
+            47332.4,
+            -72053.22,
+            -60.35
+          ],
+          [
+            "Team shirt - West Indies Team",
+            297004.8,
+            239220.4,
+            -57784.4,
+            -19.46
+          ],
+          [
+            "Genuine Series MIX Wood Bat",
+            149562.0,
+            95205.88,
+            -54356.12,
+            -36.34
+          ],
+          [
+            "Team shirt - English Cricket Team",
+            207163.65,
+            157344.74,
+            -49818.91,
+            -24.05
+          ],
+          [
+            "Fiber Tape",
+            70407.09,
+            20687.16,
+            -49719.93,
+            -70.62
+          ],
+          [
+            "Slugger Youth Series Maple Bat",
+            141365.88,
+            98466.09,
+            -42899.79,
+            -30.35
+          ],
+          [
+            "Team shirt - New Zealand Cricket Team",
+            164364.69,
+            124601.33,
+            -39763.36,
+            -24.19
+          ],
+          [
+            "Team shirt - South African Team",
+            165500.0,
+            137911.77,
+            -27588.23,
+            -16.67
+          ],
+          [
+            "Team shirt - Australian Cricket Team",
+            119503.84,
+            92046.41,
+            -27457.43,
+            -22.98
+          ],
+          [
+            "Team shirt - Indian Cricket Team",
+            97632.52,
+            76807.64,
+            -20824.88,
+            -21.33
+          ],
+          [
+            "Cricket Ball",
+            105875.74,
+            89443.42,
+            -16432.32,
+            -15.52
+          ],
+          [
+            "Soccer Jersey",
+            16120.74,
+            0.0,
+            -16120.74,
+            -100.0
+          ],
+          [
+            "Cricket Ball - Training Ball",
+            81277.4,
+            66009.08,
+            -15268.32,
+            -18.79
+          ],
+          [
+            "5 Point Batting Tee",
+            596100.2,
+            581958.1,
+            -14142.1,
+            -2.37
+          ],
+          [
+            "Catchers Helmet",
+            62234.62,
+            52295.35,
+            -9939.27,
+            -15.97
+          ],
+          [
+            "Catchers Mitt",
+            141284.8,
+            131468.29,
+            -9816.51,
+            -6.95
+          ],
+          [
+            "Plastic - Beach Cricket Ball",
+            35780.7,
+            27899.81,
+            -7880.89,
+            -22.03
+          ],
+          [
+            "Cricket - Athletic Guard Cup",
+            43167.62,
+            36855.77,
+            -6311.85,
+            -14.62
+          ],
+          [
+            "12.75\" Premium Series Glove",
+            163237.46,
+            159368.97,
+            -3868.49,
+            -2.37
+          ],
+          [
+            "Cricket Bails - Junior",
+            42805.3,
+            40520.59,
+            -2284.71,
+            -5.34
+          ],
+          [
+            "Plastic - Beach Cricket Wickets",
+            44657.1,
+            42565.25,
+            -2091.85,
+            -4.68
+          ]
+        ]
+      },
+      "profile": {
+        "result_rows": 26,
+        "columns": [
+          {
+            "name": "product",
+            "missing": 0,
+            "available": 26,
+            "numeric": false
+          },
+          {
+            "name": "sales_2021",
+            "missing": 0,
+            "available": 26,
+            "numeric": true,
+            "minimum": "16120.74",
+            "maximum": "3578027.71",
+            "mean": "488936.0869230769230769230769",
+            "median": "141325.34",
+            "total": "12712338.26"
+          },
+          {
+            "name": "sales_2022",
+            "missing": 0,
+            "available": 26,
+            "numeric": true,
+            "minimum": "0",
+            "maximum": "3453656.62",
+            "mean": "394539.1184615384615384615385",
+            "median": "96835.985",
+            "total": "10258017.08"
+          },
+          {
+            "name": "decline_amount",
+            "missing": 0,
+            "available": 26,
+            "numeric": true,
+            "minimum": "-833217.25",
+            "maximum": "-2091.85",
+            "mean": "-94396.96846153846153846153846",
+            "median": "-27522.83",
+            "total": "-2454321.18"
+          },
+          {
+            "name": "decline_pct",
+            "missing": 0,
+            "available": 26,
+            "numeric": true,
+            "minimum": "-100",
+            "maximum": "-2.37",
+            "mean": "-24.85307692307692307692307692",
+            "median": "-19.87",
+            "total": "-646.18"
+          }
+        ]
+      },
+      "chart": {
+        "kind": "bar",
+        "title": "Comparison",
+        "labels": [
+          "Limited Edition Racquet",
+          "Speed Trainer Bats and Training Pro",
+          "Match Used Autograph Racquet",
+          "Lithium Electric Golf Caddy",
+          "Pro Maple Youth Bat",
+          "13\" Field Master Series Glove",
+          "Team shirt - West Indies Team",
+          "Genuine Series MIX Wood Bat",
+          "Team shirt - English Cricket Team",
+          "Fiber Tape",
+          "Slugger Youth Series Maple Bat",
+          "Team shirt - New Zealand Cricket Te",
+          "Team shirt - South African Team",
+          "Team shirt - Australian Cricket Tea",
+          "Team shirt - Indian Cricket Team",
+          "Cricket Ball",
+          "Soccer Jersey",
+          "Cricket Ball - Training Ball",
+          "5 Point Batting Tee",
+          "Catchers Helmet"
+        ],
+        "values": [
+          1936623.97,
+          1755049.85,
+          2091346.27,
+          3578027.71,
+          486858.69,
+          119385.62,
+          297004.8,
+          149562.0,
+          207163.65,
+          70407.09,
+          141365.88,
+          164364.69,
+          165500.0,
+          119503.84,
+          97632.52,
+          105875.74,
+          16120.74,
+          81277.4,
+          596100.2,
+          62234.62
+        ],
+        "note": "Chart shows the first 20 returned rows."
+      },
+      "validation": {
+        "tests": [
+          {
+            "key": "safety",
+            "name": "Query safety",
+            "status": "pass",
+            "detail": "One read-only SELECT, validated and run on a temporary copy of the worksheet; the original is unchanged.",
+            "recommendation": ""
+          },
+          {
+            "key": "schema",
+            "name": "Schema integrity",
+            "status": "pass",
+            "detail": "5 uniquely named columns; every row has the same width.",
+            "recommendation": ""
+          },
+          {
+            "key": "completeness",
+            "name": "Completeness",
+            "status": "pass",
+            "detail": "All 26 result rows were retrieved.",
+            "recommendation": ""
+          },
+          {
+            "key": "nulls",
+            "name": "Null values",
+            "status": "pass",
+            "detail": "No blank values in the returned columns.",
+            "recommendation": ""
+          },
+          {
+            "key": "duplicates",
+            "name": "Duplicate rows",
+            "status": "pass",
+            "detail": "No exact duplicate rows in the result.",
+            "recommendation": ""
+          },
+          {
+            "key": "outliers",
+            "name": "Outliers",
+            "status": "warn",
+            "detail": "Values far outside the typical range (1.5 × IQR): sales_2021: 4, sales_2022: 4, decline_amount: 3.",
+            "recommendation": "Review the extreme values; they can distort averages and charts."
+          },
+          {
+            "key": "summary",
+            "name": "Summary accuracy",
+            "status": "pass",
+            "detail": "Every figure in the written answer matches the query result.",
+            "recommendation": ""
+          },
+          {
+            "key": "performance",
+            "name": "Query performance",
+            "status": "pass",
+            "detail": "Query took 284 ms.",
+            "recommendation": ""
+          }
+        ],
+        "confidence": 95,
+        "label": "High",
+        "passed": 7,
+        "total": 8
+      },
+      "performance": {
+        "query_ms": 284.2,
+        "rows_returned": 26,
+        "truncated": false,
+        "total_ms": 37852.9,
+        "ai_calls": 2,
+        "ai_ms": 37360.9
+      },
+      "sql": "SELECT product, ROUND(SUM(CASE WHEN `year` = 2021 THEN amount_sold ELSE 0 END), 2) AS sales_2021, ROUND(SUM(CASE WHEN `year` = 2022 THEN amount_sold ELSE 0 END), 2) AS sales_2022, ROUND(SUM(CASE WHEN `year` = 2022 THEN amount_sold ELSE 0 END) - SUM(CASE WHEN `year` = 2021 THEN amount_sold ELSE 0 END), 2) AS decline_amount, CASE WHEN SUM(CASE WHEN `year` = 2021 THEN amount_sold ELSE 0 END) = 0 THEN NULL ELSE ROUND((SUM(CASE WHEN `year` = 2022 THEN amount_sold ELSE 0 END) - SUM(CASE WHEN `year` = 2021 THEN amount_sold ELSE 0 END)) / SUM(CASE WHEN `year` = 2021 THEN amount_sold ELSE 0 END) * 100, 2) END AS decline_pct FROM `excel`.`records` WHERE NOT product IS NULL AND `year` IN (2021, 2022) GROUP BY product HAVING SUM(CASE WHEN `year` = 2022 THEN amount_sold ELSE 0 END) - SUM(CASE WHEN `year` = 2021 THEN amount_sold ELSE 0 END) < 0 ORDER BY decline_amount ASC LIMIT 200",
+      "excel": true,
+      "processing": "Processed with external Azure OpenAI.",
+      "sources": [
+        "sh_sales_enriched · data (Parquet)"
+      ],
+      "display_mode": "chat"
+    }
+  },
+  {
+    "report_id": "df0121dcab3d46c9a7ce972eb68f6a61",
+    "chat_id": "155ba5fc690f40f59cc6ba939fbf7a82",
+    "created_local": "2026-12-17T23:45:00-05:00",
+    "reviewed_flag": 0,
+    "document": {
+      "title": "Profit and Margin by Channel",
+      "summary": "Direct Sales: profit 12286217.970000837, margin 21.228790752093015%. Partners: profit 5202815.730000173, margin 19.747772449044955%. Internet: profit 2632961.1700000055, margin 19.209157352949177%. Tele Sales: profit and margin not provided (revenue 277426.2600000012).",
+      "findings": [
+        "Direct Sales had the highest reported profit (12286217.970000837) and the highest margin percent (21.228790752093015%).",
+        "Partners reported profit 5202815.730000173 with margin percent 19.747772449044955%.",
+        "Internet reported profit 2632961.1700000055 with margin percent 19.209157352949177%.",
+        "Tele Sales has revenue 277426.2600000012 but profit and margin percent are missing (null) in the supplied result.",
+        "Aggregated totals in the supplied statistics show total_profit = 20121994.8700010155 and total_revenue = 98205831.2099931082 across the reported rows."
+      ],
+      "actions": [
+        "Investigate why Tele Sales profit and margin are missing and supply the missing figures before comparing channel performance.",
+        "Validate the profit and margin calculations and confirm units (currency and percent) and any rounding rules.",
+        "Assess drivers of Direct Sales' higher margin to determine whether those practices can be applied to Partners and Internet channels.",
+        "Prioritize detailed margin analysis for Partners and Internet to identify opportunities to increase profitability."
+      ],
+      "limitations": [
+        "Tele Sales profit and margin are null in the supplied result, preventing a complete channel comparison.",
+        "The result contains four reported rows; that row count may not represent the full underlying population of the relevant the relevant records.",
+        "Values are presented as provided; units (currency) and any business definitions for profit and margin were not supplied.",
+        "No causal conclusions can be drawn from these aggregated figures alone; additional breakdowns would be required to explain differences.",
+        "Large-file analysis runs directly on an optimized Parquet copy (918,843 rows)."
+      ],
+      "question": "What were profit and margin percent by channel?",
+      "created_at": "2026-12-18T04:45:00.985427+00:00",
+      "data": {
+        "columns": [
+          "channel",
+          "total_profit",
+          "total_revenue",
+          "margin_percent",
+          "source_table"
+        ],
+        "rows": [
+          [
+            "Direct Sales",
+            12286217.970000837,
+            57875260.59999201,
+            21.228790752093015,
+            "Source 1"
+          ],
+          [
+            "Partners",
+            5202815.730000173,
+            26346342.320000716,
+            19.747772449044955,
+            "Source 1"
+          ],
+          [
+            "Internet",
+            2632961.1700000055,
+            13706802.030000381,
+            19.209157352949177,
+            "Source 1"
+          ],
+          [
+            "Tele Sales",
+            null,
+            277426.2600000012,
+            null,
+            "Source 1"
+          ]
+        ]
+      },
+      "profile": {
+        "result_rows": 4,
+        "columns": [
+          {
+            "name": "channel",
+            "missing": 0,
+            "available": 4,
+            "numeric": false
+          },
+          {
+            "name": "total_profit",
+            "missing": 1,
+            "available": 3,
+            "numeric": true,
+            "minimum": "2632961.1700000055",
+            "maximum": "12286217.970000837",
+            "mean": "6707331.623333671833333333333",
+            "median": "5202815.730000173",
+            "total": "20121994.8700010155"
+          },
+          {
+            "name": "total_revenue",
+            "missing": 0,
+            "available": 4,
+            "numeric": true,
+            "minimum": "277426.2600000012",
+            "maximum": "57875260.59999201",
+            "mean": "24551457.80249827705",
+            "median": "20026572.1750005485",
+            "total": "98205831.2099931082"
+          },
+          {
+            "name": "margin_percent",
+            "missing": 1,
+            "available": 3,
+            "numeric": true,
+            "minimum": "19.209157352949177",
+            "maximum": "21.228790752093015",
+            "mean": "20.06190685136238233333333333",
+            "median": "19.747772449044955",
+            "total": "60.185720554087147"
+          },
+          {
+            "name": "source_table",
+            "missing": 0,
+            "available": 4,
+            "numeric": false
+          }
+        ]
+      },
+      "chart": {
+        "kind": "bar",
+        "title": "Comparison",
+        "labels": [
+          "Direct Sales",
+          "Partners",
+          "Internet"
+        ],
+        "values": [
+          12286217.970000837,
+          5202815.730000173,
+          2632961.1700000055
+        ],
+        "note": ""
+      },
+      "validation": {
+        "tests": [
+          {
+            "key": "safety",
+            "name": "Query safety",
+            "status": "pass",
+            "detail": "One read-only SELECT, validated and run on a temporary copy of the worksheet; the original is unchanged.",
+            "recommendation": ""
+          },
+          {
+            "key": "schema",
+            "name": "Schema integrity",
+            "status": "pass",
+            "detail": "5 uniquely named columns; every row has the same width.",
+            "recommendation": ""
+          },
+          {
+            "key": "completeness",
+            "name": "Completeness",
+            "status": "pass",
+            "detail": "All 4 result rows were retrieved.",
+            "recommendation": ""
+          },
+          {
+            "key": "nulls",
+            "name": "Null values",
+            "status": "warn",
+            "detail": "Blank values in 2 column(s) (total_profit: 1, margin_percent: 1). Blanks are excluded from averages and totals.",
+            "recommendation": "Confirm whether blanks mean zero, unknown, or not applicable before relying on totals."
+          },
+          {
+            "key": "duplicates",
+            "name": "Duplicate rows",
+            "status": "pass",
+            "detail": "No exact duplicate rows in the result.",
+            "recommendation": ""
+          },
+          {
+            "key": "outliers",
+            "name": "Outliers",
+            "status": "pass",
+            "detail": "No numeric outliers detected (1.5 × IQR rule; needs 8+ values).",
+            "recommendation": ""
+          },
+          {
+            "key": "summary",
+            "name": "Summary accuracy",
+            "status": "pass",
+            "detail": "Every figure in the written answer matches the query result.",
+            "recommendation": ""
+          },
+          {
+            "key": "performance",
+            "name": "Query performance",
+            "status": "pass",
+            "detail": "Query took 149 ms.",
+            "recommendation": ""
+          }
+        ],
+        "confidence": 95,
+        "label": "High",
+        "passed": 7,
+        "total": 8
+      },
+      "performance": {
+        "query_ms": 148.6,
+        "rows_returned": 4,
+        "truncated": false,
+        "total_ms": 23720.2,
+        "ai_calls": 2,
+        "ai_ms": 23474.9
+      },
+      "sql": "SELECT channel AS channel, SUM(profit) AS total_profit, SUM(amount_sold) AS total_revenue, CASE WHEN SUM(amount_sold) = 0 OR SUM(amount_sold) IS NULL THEN NULL ELSE 100.0 * SUM(profit) / SUM(amount_sold) END AS margin_percent, 'Source 1' AS source_table FROM `excel`.`records` GROUP BY channel ORDER BY margin_percent DESC LIMIT 201",
+      "excel": true,
+      "processing": "Processed with external Azure OpenAI.",
+      "sources": [
+        "sh_sales_enriched · data (Parquet)"
+      ],
+      "display_mode": "chat"
+    }
+  },
+  {
+    "report_id": "05e23c1c949c4a9d904e26e45dafdb75",
+    "chat_id": "aa45556637eb41e1875203f285098bc0",
+    "created_local": "2026-12-17T23:50:59-05:00",
+    "reviewed_flag": 0,
+    "document": {
+      "title": "Total sales by year (2019–2022)",
+      "summary": "Total sales by year were: 2019 — 24083914.94999838; 2020 — 22219947.660001323; 2021 — 23765506.619998716; 2022 — 28136461.979999848.",
+      "findings": [
+        "Total across the four returned years: 98205831.209998267 (sum of the returned values).",
+        "Highest annual sales in the returned data: 2022 with 28136461.979999848.",
+        "Lowest annual sales in the returned data: 2020 with 22219947.660001323.",
+        "Trend: rising, about +1,370,320.00 per period (+16.8% from 2019 to 2022); fit R² 0.49. If the trend continues: 2023: 27,977,257.82, 2024: 29,347,577.82, 2025: 30,717,897.83. This is a simple statistical projection, not a guarantee."
+      ],
+      "actions": [
+        "Confirm the currency and units for the reported amounts before using them in financial analysis.",
+        "Verify whether the returned years (2019–2022) represent the complete reporting period or if additional years exist.",
+        "Reconcile these totals with accounting or source systems prior to making decisions based on them."
+      ],
+      "limitations": [
+        "Result includes only four rows for years 2019–2022 as returned; it may not represent the complete dataset or all years.",
+        "The result-row count is not necessarily the underlying table's population; aggregates can summarize more the relevant the relevant records.",
+        "No currency or unit labeling was provided with the result.",
+        "Values are taken directly from the supplied result and were not validated against source systems.",
+        "Large-file analysis runs directly on an optimized Parquet copy (918,843 rows)."
+      ],
+      "question": "What were total sales by year?",
+      "created_at": "2026-12-18T04:50:59.374463+00:00",
+      "data": {
+        "columns": [
+          "year",
+          "total_sales"
+        ],
+        "rows": [
+          [
+            2019,
+            24083914.94999838
+          ],
+          [
+            2020,
+            22219947.660001323
+          ],
+          [
+            2021,
+            23765506.619998716
+          ],
+          [
+            2022,
+            28136461.979999848
+          ]
+        ]
+      },
+      "profile": {
+        "result_rows": 4,
+        "columns": [
+          {
+            "name": "year",
+            "missing": 0,
+            "available": 4,
+            "numeric": true,
+            "minimum": "2019",
+            "maximum": "2022",
+            "mean": "2020.5",
+            "median": "2020.5",
+            "total": "8082"
+          },
+          {
+            "name": "total_sales",
+            "missing": 0,
+            "available": 4,
+            "numeric": true,
+            "minimum": "22219947.660001323",
+            "maximum": "28136461.979999848",
+            "mean": "24551457.80249956675",
+            "median": "23924710.784998548",
+            "total": "98205831.209998267"
+          }
+        ]
+      },
+      "chart": {
+        "kind": "line",
+        "title": "Trend",
+        "labels": [
+          "2019",
+          "2020",
+          "2021",
+          "2022"
+        ],
+        "values": [
+          24083914.94999838,
+          22219947.660001323,
+          23765506.619998716,
+          28136461.979999848
+        ],
+        "note": ""
+      },
+      "validation": {
+        "tests": [
+          {
+            "key": "safety",
+            "name": "Query safety",
+            "status": "pass",
+            "detail": "One read-only SELECT, validated and run on a temporary copy of the worksheet; the original is unchanged.",
+            "recommendation": ""
+          },
+          {
+            "key": "schema",
+            "name": "Schema integrity",
+            "status": "pass",
+            "detail": "2 uniquely named columns; every row has the same width.",
+            "recommendation": ""
+          },
+          {
+            "key": "completeness",
+            "name": "Completeness",
+            "status": "pass",
+            "detail": "All 4 result rows were retrieved.",
+            "recommendation": ""
+          },
+          {
+            "key": "nulls",
+            "name": "Null values",
+            "status": "pass",
+            "detail": "No blank values in the returned columns.",
+            "recommendation": ""
+          },
+          {
+            "key": "duplicates",
+            "name": "Duplicate rows",
+            "status": "pass",
+            "detail": "No exact duplicate rows in the result.",
+            "recommendation": ""
+          },
+          {
+            "key": "outliers",
+            "name": "Outliers",
+            "status": "pass",
+            "detail": "No numeric outliers detected (1.5 × IQR rule; needs 8+ values).",
+            "recommendation": ""
+          },
+          {
+            "key": "summary",
+            "name": "Summary accuracy",
+            "status": "pass",
+            "detail": "Every figure in the written answer matches the query result.",
+            "recommendation": ""
+          },
+          {
+            "key": "performance",
+            "name": "Query performance",
+            "status": "pass",
+            "detail": "Query took 955 ms.",
+            "recommendation": ""
+          },
+          {
+            "key": "forecast",
+            "name": "Forecast reliability",
+            "status": "warn",
+            "detail": "Linear fit over 4 periods with R² 0.49.",
+            "recommendation": "Treat the projection as indicative only; add more periods or check for seasonality before relying on it."
+          }
+        ],
+        "confidence": 100,
+        "label": "High",
+        "passed": 8,
+        "total": 9
+      },
+      "trend": {
+        "direction": "rising",
+        "slope_per_period": 1370320.005,
+        "r_squared": 0.491,
+        "change_percent": 16.8,
+        "points": 4,
+        "first": {
+          "label": "2019",
+          "value": 24083914.94999838
+        },
+        "last": {
+          "label": "2022",
+          "value": 28136461.979999848
+        },
+        "forecast": [
+          {
+            "label": "2023",
+            "value": 27977257.82
+          },
+          {
+            "label": "2024",
+            "value": 29347577.82
+          },
+          {
+            "label": "2025",
+            "value": 30717897.83
+          }
+        ],
+        "method": "Linear least-squares trend over the returned periods"
+      },
+      "performance": {
+        "query_ms": 955.2,
+        "rows_returned": 4,
+        "truncated": false,
+        "total_ms": 20467.0,
+        "ai_calls": 2,
+        "ai_ms": 19404.5
+      },
+      "sql": "SELECT `year` AS year, SUM(`amount_sold`) AS total_sales FROM `excel`.`records` WHERE NOT `year` IS NULL GROUP BY `year` ORDER BY `year` LIMIT 201",
+      "excel": true,
+      "processing": "Processed with external Azure OpenAI.",
+      "sources": [
+        "sh_sales_enriched · data (Parquet)"
+      ],
+      "display_mode": "chat"
+    }
+  },
+  {
+    "report_id": "db495c2aa93e4f43a946267d8a39c031",
+    "chat_id": "aa45556637eb41e1875203f285098bc0",
+    "created_local": "2026-12-17T23:51:36-05:00",
+    "reviewed_flag": 0,
+    "document": {
+      "title": "Monthly total sales (year_month)",
+      "summary": "Monthly totals are provided for 2019-01 through 2022-12 (48 months). Observed range: minimum 1,573,272.66 in 2020-04 and maximum 2,547,042.11 in 2022-12; mean ≈ 2,045,954.82 and total = 98205831.2100005776.",
+      "findings": [
+        "Highest monthly total: 2022-12 = 2,547,042.1100000674 (maximum in the series).",
+        "Lowest monthly total: 2020-04 = 1,573,272.65999994 (minimum in the series).",
+        "A notable dip occurs in early-mid 2020 (e.g., 2020-03 = 1,658,678.19 and 2020-04 = 1,573,272.66).",
+        "Later months (particularly throughout 2022) show higher totals relative to the 2019–2021 period (several months in 2022 exceed 2.3M–2.5M)."
+      ],
+      "actions": [
+        "Investigate drivers of the strong performance in 2022 (product mix, promotions, pricing, or channel changes).",
+        "Analyze the causes of the 2020 drop (compare volumes, average order value, and channel performance for 2020-03/04).",
+        "Use the identified high-month periods to guide inventory and marketing planning for expected peak demand.",
+        "Validate currency/units and aggregation method before using these totals for budgeting or forecasting."
+      ],
+      "limitations": [
+        "Values are aggregated monthly totals only; transaction-level and product/channel breakdowns are not available here.",
+        "Currency or unit of the totals is not specified in the supplied data.",
+        "The 48 rows represent aggregated months (2019-01 to 2022-12); row count may not reflect underlying record counts.",
+        "No causal factors or external context (seasonality definitions, promotions, or macro events) are included, so explanations are limited.",
+        "Large-file analysis runs directly on an optimized Parquet copy (918,843 rows)."
+      ],
+      "question": "What were the monthly sales trends? Show total sales by year_month.",
+      "created_at": "2026-12-18T04:51:36.375394+00:00",
+      "data": {
+        "columns": [
+          "year_month",
+          "total_sales"
+        ],
+        "rows": [
+          [
+            "2019-01",
+            2277420.490000073
+          ],
+          [
+            "2019-02",
+            2372690.869999974
+          ],
+          [
+            "2019-03",
+            1830572.6400000146
+          ],
+          [
+            "2019-04",
+            1975978.2999999796
+          ],
+          [
+            "2019-05",
+            1748287.2299999644
+          ],
+          [
+            "2019-06",
+            1869728.6099999892
+          ],
+          [
+            "2019-07",
+            1932282.2799999975
+          ],
+          [
+            "2019-08",
+            1972532.629999944
+          ],
+          [
+            "2019-09",
+            2167008.189999977
+          ],
+          [
+            "2019-10",
+            2236464.530000118
+          ],
+          [
+            "2019-11",
+            1959664.2199998982
+          ],
+          [
+            "2019-12",
+            1741284.9599999397
+          ],
+          [
+            "2020-01",
+            2077439.7599998785
+          ],
+          [
+            "2020-02",
+            2357629.259999981
+          ],
+          [
+            "2020-03",
+            1658678.189999877
+          ],
+          [
+            "2020-04",
+            1573272.65999994
+          ],
+          [
+            "2020-05",
+            1711727.869999906
+          ],
+          [
+            "2020-06",
+            1640471.0999999386
+          ],
+          [
+            "2020-07",
+            1891215.5699999963
+          ],
+          [
+            "2020-08",
+            1904916.6099999808
+          ],
+          [
+            "2020-09",
+            2030917.9699999618
+          ],
+          [
+            "2020-10",
+            1722615.479999991
+          ],
+          [
+            "2020-11",
+            1719132.1800000193
+          ],
+          [
+            "2020-12",
+            1931931.00999993
+          ],
+          [
+            "2021-01",
+            2006378.4600001054
+          ],
+          [
+            "2021-02",
+            2118618.970000183
+          ],
+          [
+            "2021-03",
+            1859892.0600001675
+          ],
+          [
+            "2021-04",
+            1765510.120000061
+          ],
+          [
+            "2021-05",
+            1874492.85000014
+          ],
+          [
+            "2021-06",
+            1731727.9500000698
+          ],
+          [
+            "2021-07",
+            1896762.8200000217
+          ],
+          [
+            "2021-08",
+            2112255.790000163
+          ],
+          [
+            "2021-09",
+            2112220.680000023
+          ],
+          [
+            "2021-10",
+            2164612.209999974
+          ],
+          [
+            "2021-11",
+            2060343.7700000186
+          ],
+          [
+            "2021-12",
+            2062690.940000023
+          ],
+          [
+            "2022-01",
+            2113709.12999999
+          ],
+          [
+            "2022-02",
+            2103124.539999992
+          ],
+          [
+            "2022-03",
+            2330263.7699998803
+          ],
+          [
+            "2022-04",
+            2379957.229999979
+          ],
+          [
+            "2022-05",
+            2187022.1100000525
+          ],
+          [
+            "2022-06",
+            2355489.050000063
+          ],
+          [
+            "2022-07",
+            2347845.3500001016
+          ],
+          [
+            "2022-08",
+            2428415.2800001977
+          ],
+          [
+            "2022-09",
+            2419738.0000000116
+          ],
+          [
+            "2022-10",
+            2449167.910000063
+          ],
+          [
+            "2022-11",
+            2474687.49999996
+          ],
+          [
+            "2022-12",
+            2547042.1100000674
+          ]
+        ]
+      },
+      "profile": {
+        "result_rows": 48,
+        "columns": [
+          {
+            "name": "year_month",
+            "missing": 0,
+            "available": 48,
+            "numeric": false
+          },
+          {
+            "name": "total_sales",
+            "missing": 0,
+            "available": 48,
+            "numeric": true,
+            "minimum": "1573272.65999994",
+            "maximum": "2547042.1100000674",
+            "mean": "2045954.816875012033333333333",
+            "median": "2045630.8699999902",
+            "total": "98205831.2100005776"
+          }
+        ]
+      },
+      "chart": {
+        "kind": "line",
+        "title": "Trend",
+        "labels": [
+          "2019-01",
+          "2019-02",
+          "2019-03",
+          "2019-04",
+          "2019-05",
+          "2019-06",
+          "2019-07",
+          "2019-08",
+          "2019-09",
+          "2019-10",
+          "2019-11",
+          "2019-12",
+          "2020-01",
+          "2020-02",
+          "2020-03",
+          "2020-04",
+          "2020-05",
+          "2020-06",
+          "2020-07",
+          "2020-08"
+        ],
+        "values": [
+          2277420.490000073,
+          2372690.869999974,
+          1830572.6400000146,
+          1975978.2999999796,
+          1748287.2299999644,
+          1869728.6099999892,
+          1932282.2799999975,
+          1972532.629999944,
+          2167008.189999977,
+          2236464.530000118,
+          1959664.2199998982,
+          1741284.9599999397,
+          2077439.7599998785,
+          2357629.259999981,
+          1658678.189999877,
+          1573272.65999994,
+          1711727.869999906,
+          1640471.0999999386,
+          1891215.5699999963,
+          1904916.6099999808
+        ],
+        "note": "Chart shows the first 20 returned rows."
+      },
+      "validation": {
+        "tests": [
+          {
+            "key": "safety",
+            "name": "Query safety",
+            "status": "pass",
+            "detail": "One read-only SELECT, validated and run on a temporary copy of the worksheet; the original is unchanged.",
+            "recommendation": ""
+          },
+          {
+            "key": "schema",
+            "name": "Schema integrity",
+            "status": "pass",
+            "detail": "2 uniquely named columns; every row has the same width.",
+            "recommendation": ""
+          },
+          {
+            "key": "completeness",
+            "name": "Completeness",
+            "status": "pass",
+            "detail": "All 48 result rows were retrieved.",
+            "recommendation": ""
+          },
+          {
+            "key": "nulls",
+            "name": "Null values",
+            "status": "pass",
+            "detail": "No blank values in the returned columns.",
+            "recommendation": ""
+          },
+          {
+            "key": "duplicates",
+            "name": "Duplicate rows",
+            "status": "pass",
+            "detail": "No exact duplicate rows in the result.",
+            "recommendation": ""
+          },
+          {
+            "key": "outliers",
+            "name": "Outliers",
+            "status": "pass",
+            "detail": "No numeric outliers detected (1.5 × IQR rule; needs 8+ values).",
+            "recommendation": ""
+          },
+          {
+            "key": "summary",
+            "name": "Summary accuracy",
+            "status": "pass",
+            "detail": "Every figure in the written answer matches the query result.",
+            "recommendation": ""
+          },
+          {
+            "key": "performance",
+            "name": "Query performance",
+            "status": "pass",
+            "detail": "Query took 466 ms.",
+            "recommendation": ""
+          }
+        ],
+        "confidence": 100,
+        "label": "High",
+        "passed": 8,
+        "total": 8
+      },
+      "performance": {
+        "query_ms": 466.5,
+        "rows_returned": 48,
+        "truncated": false,
+        "total_ms": 22702.4,
+        "ai_calls": 2,
+        "ai_ms": 21683.8
+      },
+      "sql": "SELECT `year_month`, SUM(amount_sold) AS total_sales FROM `excel`.`records` GROUP BY `year_month` ORDER BY `year_month` LIMIT 201",
+      "excel": true,
+      "processing": "Processed with external Azure OpenAI.",
+      "sources": [
+        "sh_sales_enriched · data (Parquet)"
+      ],
+      "display_mode": "chat"
+    }
+  },
+  {
+    "report_id": "82801e0e17ff44d08b12b67a573276da",
+    "chat_id": "aa45556637eb41e1875203f285098bc0",
+    "created_local": "2026-12-17T23:52:12-05:00",
+    "reviewed_flag": 0,
+    "document": {
+      "title": "Top 10 customers by revenue",
+      "summary": "Top 10 customers by total_revenue are: 11407 (103412.66), 10747 (99578.09), 42167 (98585.96), 4974 (98006.16), 12783 (97573.55), 6395 (97010.48), 2994 (94862.61), 429 (94819.41), 1743 (94786.13), 4759 (93644.32).",
+      "findings": [
+        "Ordered top 10 customers (customer_id — total_revenue): 11407 — 103412.66; 10747 — 99578.09; 42167 — 98585.96; 4974 — 98006.16; 12783 — 97573.55; 6395 — 97010.48; 2994 — 94862.61; 429 — 94819.41; 1743 — 94786.13; 4759 — 93644.32.",
+        "Combined revenue for these 10 customers = 972279.37 (sum of the reported total_revenue values).",
+        "Average (mean) revenue of these 10 customers ≈ 97227.94; median ≈ 97292.01."
+      ],
+      "actions": [
+        "Prioritize retention and relationship management for these top 10 customers to protect a large share of reported revenue.",
+        "Perform a focused analysis to identify what products, time periods, or contracts drive revenue for each of these customer IDs.",
+        "Validate the reporting period and currency for these totals before making pricing or resource-allocation decisions.",
+        "Consider targeted cross-sell or upsell campaigns for customers whose revenue is near the top of this list."
+      ],
+      "limitations": [
+        "Amounts have no attached currency or time-period in the supplied result, so monetary and temporal context is missing.",
+        "The provided rows represent an aggregate ranking; result_rows = 10 does not imply the full dataset or how these aggregates were computed.",
+        "Input data was treated as untrusted; I did not infer identities or additional attributes beyond the listed customer_id and total_revenue.",
+        "No transactional detail, segmentation, or trend data was provided, so drivers of revenue and causation cannot be determined from this result.",
+        "Large-file analysis runs directly on an optimized Parquet copy (918,843 rows)."
+      ],
+      "question": "Which 10 customers contributed the most revenue?",
+      "created_at": "2026-12-18T04:52:12.239649+00:00",
+      "data": {
+        "columns": [
+          "customer_id",
+          "total_revenue"
+        ],
+        "rows": [
+          [
+            11407,
+            103412.66
+          ],
+          [
+            10747,
+            99578.09000000003
+          ],
+          [
+            42167,
+            98585.96000000002
+          ],
+          [
+            4974,
+            98006.16
+          ],
+          [
+            12783,
+            97573.54999999997
+          ],
+          [
+            6395,
+            97010.48000000001
+          ],
+          [
+            2994,
+            94862.61
+          ],
+          [
+            429,
+            94819.40999999997
+          ],
+          [
+            1743,
+            94786.13000000005
+          ],
+          [
+            4759,
+            93644.32
+          ]
+        ]
+      },
+      "profile": {
+        "result_rows": 10,
+        "columns": [
+          {
+            "name": "customer_id",
+            "missing": 0,
+            "available": 10,
+            "numeric": true,
+            "minimum": "429",
+            "maximum": "42167",
+            "mean": "9839.8",
+            "median": "5684.5",
+            "total": "98398"
+          },
+          {
+            "name": "total_revenue",
+            "missing": 0,
+            "available": 10,
+            "numeric": true,
+            "minimum": "93644.32",
+            "maximum": "103412.66",
+            "mean": "97227.937000000005",
+            "median": "97292.01499999999",
+            "total": "972279.37000000005"
+          }
+        ]
+      },
+      "chart": {
+        "kind": "bar",
+        "title": "Comparison",
+        "labels": [
+          "11407",
+          "10747",
+          "42167",
+          "4974",
+          "12783",
+          "6395",
+          "2994",
+          "429",
+          "1743",
+          "4759"
+        ],
+        "values": [
+          103412.66,
+          99578.09000000003,
+          98585.96000000002,
+          98006.16,
+          97573.54999999997,
+          97010.48000000001,
+          94862.61,
+          94819.40999999997,
+          94786.13000000005,
+          93644.32
+        ],
+        "note": ""
+      },
+      "validation": {
+        "tests": [
+          {
+            "key": "safety",
+            "name": "Query safety",
+            "status": "pass",
+            "detail": "One read-only SELECT, validated and run on a temporary copy of the worksheet; the original is unchanged.",
+            "recommendation": ""
+          },
+          {
+            "key": "schema",
+            "name": "Schema integrity",
+            "status": "pass",
+            "detail": "2 uniquely named columns; every row has the same width.",
+            "recommendation": ""
+          },
+          {
+            "key": "completeness",
+            "name": "Completeness",
+            "status": "pass",
+            "detail": "All 10 result rows were retrieved.",
+            "recommendation": ""
+          },
+          {
+            "key": "nulls",
+            "name": "Null values",
+            "status": "pass",
+            "detail": "No blank values in the returned columns.",
+            "recommendation": ""
+          },
+          {
+            "key": "duplicates",
+            "name": "Duplicate rows",
+            "status": "pass",
+            "detail": "No exact duplicate rows in the result.",
+            "recommendation": ""
+          },
+          {
+            "key": "outliers",
+            "name": "Outliers",
+            "status": "warn",
+            "detail": "Values far outside the typical range (1.5 × IQR): customer_id: 1.",
+            "recommendation": "Review the extreme values; they can distort averages and charts."
+          },
+          {
+            "key": "summary",
+            "name": "Summary accuracy",
+            "status": "pass",
+            "detail": "Every figure in the written answer matches the query result.",
+            "recommendation": ""
+          },
+          {
+            "key": "performance",
+            "name": "Query performance",
+            "status": "pass",
+            "detail": "Query took 167 ms.",
+            "recommendation": ""
+          }
+        ],
+        "confidence": 95,
+        "label": "High",
+        "passed": 7,
+        "total": 8
+      },
+      "performance": {
+        "query_ms": 167.4,
+        "rows_returned": 10,
+        "truncated": false,
+        "total_ms": 21798.9,
+        "ai_calls": 2,
+        "ai_ms": 21425.3
+      },
+      "sql": "SELECT customer_id, SUM(amount_sold) AS total_revenue FROM `excel`.`records` WHERE NOT customer_id IS NULL GROUP BY customer_id ORDER BY total_revenue DESC LIMIT 10",
+      "excel": true,
+      "processing": "Processed with external Azure OpenAI.",
+      "sources": [
+        "sh_sales_enriched · data (Parquet)"
+      ],
+      "display_mode": "chat"
+    }
+  },
+  {
+    "report_id": "a6762659947f42258b57fac6e5e16f48",
+    "chat_id": "aa45556637eb41e1875203f285098bc0",
+    "created_local": "2026-12-17T23:52:49-05:00",
+    "reviewed_flag": 0,
+    "document": {
+      "title": "Profit and margin percent by channel",
+      "summary": "Direct Sales: profit 12286217.970001746, margin 21.228790752095637%; Partners: profit 5202815.730000045, margin 19.747772449044824%; Internet: profit 2632961.1700000754, margin 19.209157352949894%; Tele Sales: profit and margin not reported (sales 277426.2600000012).",
+      "findings": [
+        "Direct Sales shows the highest reported profit (12286217.970001746) and the highest margin (21.228790752095637%).",
+        "Partners are the second-largest profit contributor (5202815.730000045) with a margin of 19.747772449044824%.",
+        "Internet channel reports profit 2632961.1700000754 with margin 19.209157352949894%, lower than Direct Sales and Partners.",
+        "Tele Sales has sales reported (277426.2600000012) but profit and margin are missing in the supplied result."
+      ],
+      "actions": [
+        "Investigate why Tele Sales profit and margin are not reported and validate whether profit the relevant the relevant records are missing or excluded.",
+        "Confirm the margin calculation definition and ensure consistency across channels before comparing performance.",
+        "Prioritize retention or expansion actions for Direct Sales given its higher margin and absolute profit contribution.",
+        "Consider targeted margin-improvement initiatives for Partners and Internet if comparable cost structures allow."
+      ],
+      "limitations": [
+        "Tele Sales profit and margin are missing in the supplied result; conclusions about that channel are incomplete.",
+        "The values reflect only the rows returned in the supplied result (4 channels); this may be an aggregate and not the full data population.",
+        "Margin definitions or calculation methods were not provided with the result, so comparisons assume the supplied margin_percent is comparable across channels.",
+        "Large-file analysis runs directly on an optimized Parquet copy (918,843 rows)."
+      ],
+      "question": "What were profit and margin percent by channel?",
+      "created_at": "2026-12-18T04:52:49.188125+00:00",
+      "data": {
+        "columns": [
+          "source_table",
+          "channel",
+          "total_profit",
+          "total_sales",
+          "margin_percent"
+        ],
+        "rows": [
+          [
+            "Source 1",
+            "Direct Sales",
+            12286217.970001746,
+            57875260.599989146,
+            21.228790752095637
+          ],
+          [
+            "Source 1",
+            "Partners",
+            5202815.730000045,
+            26346342.320000246,
+            19.747772449044824
+          ],
+          [
+            "Source 1",
+            "Internet",
+            2632961.1700000754,
+            13706802.030000232,
+            19.209157352949894
+          ],
+          [
+            "Source 1",
+            "Tele Sales",
+            null,
+            277426.2600000012,
+            null
+          ]
+        ]
+      },
+      "profile": {
+        "result_rows": 4,
+        "columns": [
+          {
+            "name": "source_table",
+            "missing": 0,
+            "available": 4,
+            "numeric": false
+          },
+          {
+            "name": "channel",
+            "missing": 0,
+            "available": 4,
+            "numeric": false
+          },
+          {
+            "name": "total_profit",
+            "missing": 1,
+            "available": 3,
+            "numeric": true,
+            "minimum": "2632961.1700000754",
+            "maximum": "12286217.970001746",
+            "mean": "6707331.623333955466666666667",
+            "median": "5202815.730000045",
+            "total": "20121994.8700018664"
+          },
+          {
+            "name": "total_sales",
+            "missing": 0,
+            "available": 4,
+            "numeric": true,
+            "minimum": "277426.2600000012",
+            "maximum": "57875260.599989146",
+            "mean": "24551457.8024974063",
+            "median": "20026572.175000239",
+            "total": "98205831.2099896252"
+          },
+          {
+            "name": "margin_percent",
+            "missing": 1,
+            "available": 3,
+            "numeric": true,
+            "minimum": "19.209157352949894",
+            "maximum": "21.228790752095637",
+            "mean": "20.06190685136345166666666667",
+            "median": "19.747772449044824",
+            "total": "60.185720554090355"
+          }
+        ]
+      },
+      "chart": {
+        "kind": "bar",
+        "title": "Comparison",
+        "labels": [
+          "Source 1",
+          "Source 1",
+          "Source 1"
+        ],
+        "values": [
+          12286217.970001746,
+          5202815.730000045,
+          2632961.1700000754
+        ],
+        "note": ""
+      },
+      "validation": {
+        "tests": [
+          {
+            "key": "safety",
+            "name": "Query safety",
+            "status": "pass",
+            "detail": "One read-only SELECT, validated and run on a temporary copy of the worksheet; the original is unchanged.",
+            "recommendation": ""
+          },
+          {
+            "key": "schema",
+            "name": "Schema integrity",
+            "status": "pass",
+            "detail": "5 uniquely named columns; every row has the same width.",
+            "recommendation": ""
+          },
+          {
+            "key": "completeness",
+            "name": "Completeness",
+            "status": "pass",
+            "detail": "All 4 result rows were retrieved.",
+            "recommendation": ""
+          },
+          {
+            "key": "nulls",
+            "name": "Null values",
+            "status": "warn",
+            "detail": "Blank values in 2 column(s) (total_profit: 1, margin_percent: 1). Blanks are excluded from averages and totals.",
+            "recommendation": "Confirm whether blanks mean zero, unknown, or not applicable before relying on totals."
+          },
+          {
+            "key": "duplicates",
+            "name": "Duplicate rows",
+            "status": "pass",
+            "detail": "No exact duplicate rows in the result.",
+            "recommendation": ""
+          },
+          {
+            "key": "outliers",
+            "name": "Outliers",
+            "status": "pass",
+            "detail": "No numeric outliers detected (1.5 × IQR rule; needs 8+ values).",
+            "recommendation": ""
+          },
+          {
+            "key": "summary",
+            "name": "Summary accuracy",
+            "status": "pass",
+            "detail": "Every figure in the written answer matches the query result.",
+            "recommendation": ""
+          },
+          {
+            "key": "performance",
+            "name": "Query performance",
+            "status": "pass",
+            "detail": "Query took 667 ms.",
+            "recommendation": ""
+          }
+        ],
+        "confidence": 95,
+        "label": "High",
+        "passed": 7,
+        "total": 8
+      },
+      "performance": {
+        "query_ms": 667.1,
+        "rows_returned": 4,
+        "truncated": false,
+        "total_ms": 22731.4,
+        "ai_calls": 2,
+        "ai_ms": 21712.1
+      },
+      "sql": "SELECT 'Source 1' AS source_table, channel, SUM(profit) AS total_profit, SUM(amount_sold) AS total_sales, SUM(profit) / NULLIF(SUM(amount_sold), 0) * 100 AS margin_percent FROM `excel`.`records` GROUP BY channel ORDER BY total_profit DESC LIMIT 201",
+      "excel": true,
+      "processing": "Processed with external Azure OpenAI.",
+      "sources": [
+        "sh_sales_enriched · data (Parquet)"
+      ],
+      "display_mode": "chat"
+    }
+  },
+  {
+    "report_id": "bc29bd1ac8f24a79910d4942c16f9a7b",
+    "chat_id": "b987852c8938478b8b5d04ac9e94bda8",
+    "created_local": "2026-12-18T00:09:14-05:00",
+    "reviewed_flag": 0,
+    "document": {
+      "title": "Total sales by year (2019–2022)",
+      "summary": "Total sales by year: 2019 = 24083914.95; 2020 = 22219947.66; 2021 = 23765506.62; 2022 = 28136461.98.",
+      "findings": [
+        "Highest reported annual sales in the provided data: 28136461.98 (2022).",
+        "Lowest reported annual sales in the provided data: 22219947.66 (2020).",
+        "Sum of the reported totals for 2019–2022: 98205831.21.",
+        "Trend: rising, about +1,370,320.00 per period (+16.8% from 2019 to 2022); fit R² 0.49. If the trend continues: 2023: 27,977,257.82, 2024: 29,347,577.82, 2025: 30,717,897.83. This is a simple statistical projection, not a guarantee."
+      ],
+      "actions": [
+        "Confirm the currency and whether these totals are gross or net sales.",
+        "Confirm the data coverage and whether these years represent full company sales or a subset.",
+        "Request further breakdowns (by month, product, or region) if more granular analysis is needed."
+      ],
+      "limitations": [
+        "Results include only the four rows returned (years 2019–2022); no inference about other years can be made.",
+        "Units/currency and whether totals include adjustments (returns, discounts, taxes) are not specified.",
+        "The result is an aggregate view; the result-row count is not necessarily the underlying record count or population.",
+        "No additional context (scope, definitions, or methodology) was provided to confirm comparability across years.",
+        "Large-file analysis runs directly on an optimized Parquet copy (918,843 rows)."
+      ],
+      "question": "What were total sales by year?",
+      "created_at": "2026-12-18T05:09:14.335711+00:00",
+      "data": {
+        "columns": [
+          "year",
+          "total_sales"
+        ],
+        "rows": [
+          [
+            2019,
+            24083914.95
+          ],
+          [
+            2020,
+            22219947.66
+          ],
+          [
+            2021,
+            23765506.62
+          ],
+          [
+            2022,
+            28136461.98
+          ]
+        ]
+      },
+      "profile": {
+        "result_rows": 4,
+        "columns": [
+          {
+            "name": "year",
+            "missing": 0,
+            "available": 4,
+            "numeric": true,
+            "minimum": "2019",
+            "maximum": "2022",
+            "mean": "2020.5",
+            "median": "2020.5",
+            "total": "8082"
+          },
+          {
+            "name": "total_sales",
+            "missing": 0,
+            "available": 4,
+            "numeric": true,
+            "minimum": "22219947.66",
+            "maximum": "28136461.98",
+            "mean": "24551457.8025",
+            "median": "23924710.785",
+            "total": "98205831.21"
+          }
+        ]
+      },
+      "chart": {
+        "kind": "line",
+        "title": "Trend",
+        "labels": [
+          "2019",
+          "2020",
+          "2021",
+          "2022"
+        ],
+        "values": [
+          24083914.95,
+          22219947.66,
+          23765506.62,
+          28136461.98
+        ],
+        "note": ""
+      },
+      "validation": {
+        "tests": [
+          {
+            "key": "safety",
+            "name": "Query safety",
+            "status": "pass",
+            "detail": "One read-only SELECT, validated and run on a temporary copy of the worksheet; the original is unchanged.",
+            "recommendation": ""
+          },
+          {
+            "key": "schema",
+            "name": "Schema integrity",
+            "status": "pass",
+            "detail": "2 uniquely named columns; every row has the same width.",
+            "recommendation": ""
+          },
+          {
+            "key": "completeness",
+            "name": "Completeness",
+            "status": "pass",
+            "detail": "All 4 result rows were retrieved.",
+            "recommendation": ""
+          },
+          {
+            "key": "nulls",
+            "name": "Null values",
+            "status": "pass",
+            "detail": "No blank values in the returned columns.",
+            "recommendation": ""
+          },
+          {
+            "key": "duplicates",
+            "name": "Duplicate rows",
+            "status": "pass",
+            "detail": "No exact duplicate rows in the result.",
+            "recommendation": ""
+          },
+          {
+            "key": "outliers",
+            "name": "Outliers",
+            "status": "pass",
+            "detail": "No numeric outliers detected (1.5 × IQR rule; needs 8+ values).",
+            "recommendation": ""
+          },
+          {
+            "key": "summary",
+            "name": "Summary accuracy",
+            "status": "pass",
+            "detail": "Every figure in the written answer matches the query result.",
+            "recommendation": ""
+          },
+          {
+            "key": "performance",
+            "name": "Query performance",
+            "status": "pass",
+            "detail": "Query took 692 ms.",
+            "recommendation": ""
+          },
+          {
+            "key": "forecast",
+            "name": "Forecast reliability",
+            "status": "warn",
+            "detail": "Linear fit over 4 periods with R² 0.49.",
+            "recommendation": "Treat the projection as indicative only; add more periods or check for seasonality before relying on it."
+          }
+        ],
+        "confidence": 100,
+        "label": "High",
+        "passed": 8,
+        "total": 9
+      },
+      "trend": {
+        "direction": "rising",
+        "slope_per_period": 1370320.005,
+        "r_squared": 0.491,
+        "change_percent": 16.8,
+        "points": 4,
+        "first": {
+          "label": "2019",
+          "value": 24083914.95
+        },
+        "last": {
+          "label": "2022",
+          "value": 28136461.98
+        },
+        "forecast": [
+          {
+            "label": "2023",
+            "value": 27977257.82
+          },
+          {
+            "label": "2024",
+            "value": 29347577.82
+          },
+          {
+            "label": "2025",
+            "value": 30717897.83
+          }
+        ],
+        "method": "Linear least-squares trend over the returned periods"
+      },
+      "performance": {
+        "query_ms": 691.8,
+        "rows_returned": 4,
+        "truncated": false,
+        "total_ms": 20985.0,
+        "ai_calls": 2,
+        "ai_ms": 19201.5
+      },
+      "sql": "SELECT year, ROUND(SUM(amount_sold), 2) AS total_sales FROM `excel`.`records` WHERE NOT year IS NULL GROUP BY year ORDER BY year LIMIT 201",
+      "excel": true,
+      "processing": "Processed with external Azure OpenAI.",
+      "sources": [
+        "sh_sales_enriched · data (Parquet)"
+      ],
+      "display_mode": "chat"
+    }
+  },
+  {
+    "report_id": "e146dc3604d5494ab46032357ed24e02",
+    "chat_id": "b987852c8938478b8b5d04ac9e94bda8",
+    "created_local": "2026-12-18T00:10:00-05:00",
+    "reviewed_flag": 0,
+    "document": {
+      "title": "Monthly sales totals (year_month)",
+      "summary": "The supplied table reports monthly totals for 2019-01 through 2022-12; the sum across all 48 months is 98,205,831.21. Annual totals were 2019: 24,083,914.95; 2020: 22,219,947.66; 2021: 23,765,506.62; 2022: 28,136,461.98.",
+      "findings": [
+        "Total across all months (48 rows) = 98,205,831.21 (provided in the result).",
+        "Annual trend: 2019 = 24,083,914.95; 2020 = 22,219,947.66 (−7.74% vs 2019); 2021 = 23,765,506.62 (+6.96% vs 2020); 2022 = 28,136,461.98 (+18.39% vs 2021).",
+        "Highest single-month total = 2022-12 with 2,547,042.11.",
+        "Lowest single-month total = 2020-04 with 1,573,272.66.",
+        "Trend: flat, about +9,241.90 per period (+11.8% from 2019-01 to 2022-12); fit R² 0.25. If the trend continues: 2023-01: 2,272,381.36, 2023-02: 2,281,623.25, 2023-03: 2,290,865.15. This is a simple statistical projection, not a guarantee."
+      ],
+      "actions": [
+        "Investigate factors that supported the 2022 increase (2022 total = 28,136,461.98) to identify replicable drivers for future growth.",
+        "Review operations and demand drivers around 2020-04 (1,573,272.66) to understand causes of the drop and risk mitigation.",
+        "Use the monthly series (provided per year_month) to build seasonal forecasts or compare against marketing/promotions to explain month-to-month variation.",
+        "Segment the monthly totals by product/channel (if available) to find which areas contributed most to 2022 growth."
+      ],
+      "limitations": [
+        "The supplied data are monthly aggregated totals only; underlying transaction counts or unit-level details are not included.",
+        "Result contains 48 aggregated rows (2019-01 through 2022-12); this row count is not necessarily the total number of underlying the relevant the relevant records.",
+        "No causal information or external factors are provided; observed increases/decreases are descriptive only.",
+        "Calculations (annual sums and percent changes) are derived from the provided monthly totals; additional validation against source data may be needed before operational decisions.",
+        "Numbers in the written answer not found in the query result: 24,083,914.95, 22,219,947.66, 23,765,506.62, 28,136,461.98.",
+        "Large-file analysis runs directly on an optimized Parquet copy (918,843 rows)."
+      ],
+      "question": "What were the monthly sales trends? Show total sales by year_month.",
+      "created_at": "2026-12-18T05:10:00.484945+00:00",
+      "data": {
+        "columns": [
+          "year_month",
+          "total_sales"
+        ],
+        "rows": [
+          [
+            "2019-01",
+            2277420.49
+          ],
+          [
+            "2019-02",
+            2372690.87
+          ],
+          [
+            "2019-03",
+            1830572.64
+          ],
+          [
+            "2019-04",
+            1975978.3
+          ],
+          [
+            "2019-05",
+            1748287.23
+          ],
+          [
+            "2019-06",
+            1869728.61
+          ],
+          [
+            "2019-07",
+            1932282.28
+          ],
+          [
+            "2019-08",
+            1972532.63
+          ],
+          [
+            "2019-09",
+            2167008.19
+          ],
+          [
+            "2019-10",
+            2236464.53
+          ],
+          [
+            "2019-11",
+            1959664.22
+          ],
+          [
+            "2019-12",
+            1741284.96
+          ],
+          [
+            "2020-01",
+            2077439.76
+          ],
+          [
+            "2020-02",
+            2357629.26
+          ],
+          [
+            "2020-03",
+            1658678.19
+          ],
+          [
+            "2020-04",
+            1573272.66
+          ],
+          [
+            "2020-05",
+            1711727.87
+          ],
+          [
+            "2020-06",
+            1640471.1
+          ],
+          [
+            "2020-07",
+            1891215.57
+          ],
+          [
+            "2020-08",
+            1904916.61
+          ],
+          [
+            "2020-09",
+            2030917.97
+          ],
+          [
+            "2020-10",
+            1722615.48
+          ],
+          [
+            "2020-11",
+            1719132.18
+          ],
+          [
+            "2020-12",
+            1931931.01
+          ],
+          [
+            "2021-01",
+            2006378.46
+          ],
+          [
+            "2021-02",
+            2118618.97
+          ],
+          [
+            "2021-03",
+            1859892.06
+          ],
+          [
+            "2021-04",
+            1765510.12
+          ],
+          [
+            "2021-05",
+            1874492.85
+          ],
+          [
+            "2021-06",
+            1731727.95
+          ],
+          [
+            "2021-07",
+            1896762.82
+          ],
+          [
+            "2021-08",
+            2112255.79
+          ],
+          [
+            "2021-09",
+            2112220.68
+          ],
+          [
+            "2021-10",
+            2164612.21
+          ],
+          [
+            "2021-11",
+            2060343.77
+          ],
+          [
+            "2021-12",
+            2062690.94
+          ],
+          [
+            "2022-01",
+            2113709.13
+          ],
+          [
+            "2022-02",
+            2103124.54
+          ],
+          [
+            "2022-03",
+            2330263.77
+          ],
+          [
+            "2022-04",
+            2379957.23
+          ],
+          [
+            "2022-05",
+            2187022.11
+          ],
+          [
+            "2022-06",
+            2355489.05
+          ],
+          [
+            "2022-07",
+            2347845.35
+          ],
+          [
+            "2022-08",
+            2428415.28
+          ],
+          [
+            "2022-09",
+            2419738.0
+          ],
+          [
+            "2022-10",
+            2449167.91
+          ],
+          [
+            "2022-11",
+            2474687.5
+          ],
+          [
+            "2022-12",
+            2547042.11
+          ]
+        ]
+      },
+      "profile": {
+        "result_rows": 48,
+        "columns": [
+          {
+            "name": "year_month",
+            "missing": 0,
+            "available": 48,
+            "numeric": false
+          },
+          {
+            "name": "total_sales",
+            "missing": 0,
+            "available": 48,
+            "numeric": true,
+            "minimum": "1573272.66",
+            "maximum": "2547042.11",
+            "mean": "2045954.816875",
+            "median": "2045630.87",
+            "total": "98205831.21"
+          }
+        ]
+      },
+      "chart": {
+        "kind": "line",
+        "title": "Trend",
+        "labels": [
+          "2019-01",
+          "2019-02",
+          "2019-03",
+          "2019-04",
+          "2019-05",
+          "2019-06",
+          "2019-07",
+          "2019-08",
+          "2019-09",
+          "2019-10",
+          "2019-11",
+          "2019-12",
+          "2020-01",
+          "2020-02",
+          "2020-03",
+          "2020-04",
+          "2020-05",
+          "2020-06",
+          "2020-07",
+          "2020-08",
+          "2020-09",
+          "2020-10",
+          "2020-11",
+          "2020-12",
+          "2021-01",
+          "2021-02",
+          "2021-03",
+          "2021-04",
+          "2021-05",
+          "2021-06",
+          "2021-07",
+          "2021-08",
+          "2021-09",
+          "2021-10",
+          "2021-11",
+          "2021-12",
+          "2022-01",
+          "2022-02",
+          "2022-03",
+          "2022-04",
+          "2022-05",
+          "2022-06",
+          "2022-07",
+          "2022-08",
+          "2022-09",
+          "2022-10",
+          "2022-11",
+          "2022-12"
+        ],
+        "values": [
+          2277420.49,
+          2372690.87,
+          1830572.64,
+          1975978.3,
+          1748287.23,
+          1869728.61,
+          1932282.28,
+          1972532.63,
+          2167008.19,
+          2236464.53,
+          1959664.22,
+          1741284.96,
+          2077439.76,
+          2357629.26,
+          1658678.19,
+          1573272.66,
+          1711727.87,
+          1640471.1,
+          1891215.57,
+          1904916.61,
+          2030917.97,
+          1722615.48,
+          1719132.18,
+          1931931.01,
+          2006378.46,
+          2118618.97,
+          1859892.06,
+          1765510.12,
+          1874492.85,
+          1731727.95,
+          1896762.82,
+          2112255.79,
+          2112220.68,
+          2164612.21,
+          2060343.77,
+          2062690.94,
+          2113709.13,
+          2103124.54,
+          2330263.77,
+          2379957.23,
+          2187022.11,
+          2355489.05,
+          2347845.35,
+          2428415.28,
+          2419738.0,
+          2449167.91,
+          2474687.5,
+          2547042.11
+        ],
+        "note": ""
+      },
+      "validation": {
+        "tests": [
+          {
+            "key": "safety",
+            "name": "Query safety",
+            "status": "pass",
+            "detail": "One read-only SELECT, validated and run on a temporary copy of the worksheet; the original is unchanged.",
+            "recommendation": ""
+          },
+          {
+            "key": "schema",
+            "name": "Schema integrity",
+            "status": "pass",
+            "detail": "2 uniquely named columns; every row has the same width.",
+            "recommendation": ""
+          },
+          {
+            "key": "completeness",
+            "name": "Completeness",
+            "status": "pass",
+            "detail": "All 48 result rows were retrieved.",
+            "recommendation": ""
+          },
+          {
+            "key": "nulls",
+            "name": "Null values",
+            "status": "pass",
+            "detail": "No blank values in the returned columns.",
+            "recommendation": ""
+          },
+          {
+            "key": "duplicates",
+            "name": "Duplicate rows",
+            "status": "pass",
+            "detail": "No exact duplicate rows in the result.",
+            "recommendation": ""
+          },
+          {
+            "key": "outliers",
+            "name": "Outliers",
+            "status": "pass",
+            "detail": "No numeric outliers detected (1.5 × IQR rule; needs 8+ values).",
+            "recommendation": ""
+          },
+          {
+            "key": "summary",
+            "name": "Summary accuracy",
+            "status": "warn",
+            "detail": "Numbers in the written answer not found in the query result: 24,083,914.95, 22,219,947.66, 23,765,506.62, 28,136,461.98.",
+            "recommendation": "Treat these figures as unverified; check them against the result table."
+          },
+          {
+            "key": "performance",
+            "name": "Query performance",
+            "status": "pass",
+            "detail": "Query took 412 ms.",
+            "recommendation": ""
+          },
+          {
+            "key": "forecast",
+            "name": "Forecast reliability",
+            "status": "warn",
+            "detail": "Linear fit over 48 periods with R² 0.25.",
+            "recommendation": "Treat the projection as indicative only; add more periods or check for seasonality before relying on it."
+          }
+        ],
+        "confidence": 80,
+        "label": "Medium",
+        "passed": 7,
+        "total": 9
+      },
+      "trend": {
+        "direction": "flat",
+        "slope_per_period": 9241.8995,
+        "r_squared": 0.254,
+        "change_percent": 11.8,
+        "points": 48,
+        "first": {
+          "label": "2019-01",
+          "value": 2277420.49
+        },
+        "last": {
+          "label": "2022-12",
+          "value": 2547042.11
+        },
+        "forecast": [
+          {
+            "label": "2023-01",
+            "value": 2272381.36
+          },
+          {
+            "label": "2023-02",
+            "value": 2281623.25
+          },
+          {
+            "label": "2023-03",
+            "value": 2290865.15
+          }
+        ],
+        "method": "Linear least-squares trend over the returned periods"
+      },
+      "performance": {
+        "query_ms": 412.3,
+        "rows_returned": 48,
+        "truncated": false,
+        "total_ms": 31935.1,
+        "ai_calls": 2,
+        "ai_ms": 29516.1
+      },
+      "sql": "SELECT `year_month`, ROUND(SUM(amount_sold), 2) AS total_sales FROM `excel`.`records` GROUP BY `year_month` ORDER BY `year_month` LIMIT 200",
+      "excel": true,
+      "processing": "Processed with external Azure OpenAI.",
+      "sources": [
+        "sh_sales_enriched · data (Parquet)"
+      ],
+      "display_mode": "chat"
+    }
+  },
+  {
+    "report_id": "4e0cd5997e7d4db1be1711f1654a5eeb",
+    "chat_id": "b987852c8938478b8b5d04ac9e94bda8",
+    "created_local": "2026-12-18T00:10:36-05:00",
+    "reviewed_flag": 0,
+    "document": {
+      "title": "Top 10 Customers by Revenue",
+      "summary": "Top 10 customers by revenue (customer_id: total_revenue) are: 11407: 103412.66; 10747: 99578.09; 42167: 98585.96; 4974: 98006.16; 12783: 97573.55; 6395: 97010.48; 2994: 94862.61; 429: 94819.41; 1743: 94786.13; 4759: 93644.32.",
+      "findings": [
+        "The ten listed customers together account for total revenue of 972,279.37 (sum from the result set).",
+        "Highest individual contributor in the list is customer_id 11407 with 103,412.66 (≈10.64% of the ten-customer total).",
+        "Lowest in this top-10 list is customer_id 4759 with 93,644.32; the range among these ten is 9,768.34.",
+        "Average (mean) revenue across these ten customers is about 97,227.94 and the median is about 97,292.02.",
+        "All values above are taken directly from the supplied result rows and accompanying statistics."
+      ],
+      "actions": [
+        "Review retention and account-management strategies for the listed customer_ids starting with the highest contributors (11407, 10747, 42167).",
+        "Validate the revenue calculations and confirm the reporting period and currency before using these figures for financial decisions.",
+        "Analyze underlying transactions for each listed customer to identify sources of revenue concentration and cross-sell or renewal opportunities.",
+        "Monitor any changes in these customers' revenue over time (compare against prior periods) to detect emerging churn or growth."
+      ],
+      "limitations": [
+        "Only customer identifiers and aggregated revenue are provided; no customer names, segments, or contact details are available in the result.",
+        "No time period, currency, or calculation method was provided, so the context of the revenue amounts is unknown.",
+        "The result set is an aggregated top-10 list; it may not represent the full customer population or underlying transactions.",
+        "Cannot infer reasons for high revenue, causation, or whether revenues are recurring versus one-time from the supplied data.",
+        "Numbers in the written answer not found in the query result: 9,768.34.",
+        "Large-file analysis runs directly on an optimized Parquet copy (918,843 rows)."
+      ],
+      "question": "Which 10 customers contributed the most revenue?",
+      "created_at": "2026-12-18T05:10:36.050147+00:00",
+      "data": {
+        "columns": [
+          "customer_id",
+          "total_revenue"
+        ],
+        "rows": [
+          [
+            11407,
+            103412.66
+          ],
+          [
+            10747,
+            99578.09
+          ],
+          [
+            42167,
+            98585.96
+          ],
+          [
+            4974,
+            98006.16
+          ],
+          [
+            12783,
+            97573.55
+          ],
+          [
+            6395,
+            97010.48
+          ],
+          [
+            2994,
+            94862.61
+          ],
+          [
+            429,
+            94819.41
+          ],
+          [
+            1743,
+            94786.13
+          ],
+          [
+            4759,
+            93644.32
+          ]
+        ]
+      },
+      "profile": {
+        "result_rows": 10,
+        "columns": [
+          {
+            "name": "customer_id",
+            "missing": 0,
+            "available": 10,
+            "numeric": true,
+            "minimum": "429",
+            "maximum": "42167",
+            "mean": "9839.8",
+            "median": "5684.5",
+            "total": "98398"
+          },
+          {
+            "name": "total_revenue",
+            "missing": 0,
+            "available": 10,
+            "numeric": true,
+            "minimum": "93644.32",
+            "maximum": "103412.66",
+            "mean": "97227.937",
+            "median": "97292.015",
+            "total": "972279.37"
+          }
+        ]
+      },
+      "chart": {
+        "kind": "bar",
+        "title": "Comparison",
+        "labels": [
+          "11407",
+          "10747",
+          "42167",
+          "4974",
+          "12783",
+          "6395",
+          "2994",
+          "429",
+          "1743",
+          "4759"
+        ],
+        "values": [
+          103412.66,
+          99578.09,
+          98585.96,
+          98006.16,
+          97573.55,
+          97010.48,
+          94862.61,
+          94819.41,
+          94786.13,
+          93644.32
+        ],
+        "note": ""
+      },
+      "validation": {
+        "tests": [
+          {
+            "key": "safety",
+            "name": "Query safety",
+            "status": "pass",
+            "detail": "One read-only SELECT, validated and run on a temporary copy of the worksheet; the original is unchanged.",
+            "recommendation": ""
+          },
+          {
+            "key": "schema",
+            "name": "Schema integrity",
+            "status": "pass",
+            "detail": "2 uniquely named columns; every row has the same width.",
+            "recommendation": ""
+          },
+          {
+            "key": "completeness",
+            "name": "Completeness",
+            "status": "pass",
+            "detail": "All 10 result rows were retrieved.",
+            "recommendation": ""
+          },
+          {
+            "key": "nulls",
+            "name": "Null values",
+            "status": "pass",
+            "detail": "No blank values in the returned columns.",
+            "recommendation": ""
+          },
+          {
+            "key": "duplicates",
+            "name": "Duplicate rows",
+            "status": "pass",
+            "detail": "No exact duplicate rows in the result.",
+            "recommendation": ""
+          },
+          {
+            "key": "outliers",
+            "name": "Outliers",
+            "status": "warn",
+            "detail": "Values far outside the typical range (1.5 × IQR): customer_id: 1.",
+            "recommendation": "Review the extreme values; they can distort averages and charts."
+          },
+          {
+            "key": "summary",
+            "name": "Summary accuracy",
+            "status": "warn",
+            "detail": "Numbers in the written answer not found in the query result: 9,768.34.",
+            "recommendation": "Treat these figures as unverified; check them against the result table."
+          },
+          {
+            "key": "performance",
+            "name": "Query performance",
+            "status": "pass",
+            "detail": "Query took 248 ms.",
+            "recommendation": ""
+          }
+        ],
+        "confidence": 75,
+        "label": "Medium",
+        "passed": 6,
+        "total": 8
+      },
+      "performance": {
+        "query_ms": 247.7,
+        "rows_returned": 10,
+        "truncated": false,
+        "total_ms": 21022.7,
+        "ai_calls": 2,
+        "ai_ms": 18113.1
+      },
+      "sql": "SELECT customer_id, ROUND(SUM(amount_sold), 2) AS total_revenue FROM `excel`.`records` WHERE NOT customer_id IS NULL GROUP BY customer_id ORDER BY total_revenue DESC LIMIT 10",
+      "excel": true,
+      "processing": "Processed with external Azure OpenAI.",
+      "sources": [
+        "sh_sales_enriched · data (Parquet)"
+      ],
+      "display_mode": "chat"
+    }
+  },
+  {
+    "report_id": "07ba73c3e6814bffbce7b116f7062bf7",
+    "chat_id": "b987852c8938478b8b5d04ac9e94bda8",
+    "created_local": "2026-12-18T00:11:12-05:00",
+    "reviewed_flag": 0,
+    "document": {
+      "title": "Profit and margin by channel",
+      "summary": "By channel: Direct Sales — total_profit 12286217.97, margin_percent 21.23; Partners — total_profit 5202815.73, margin_percent 19.75; Internet — total_profit 2632961.17, margin_percent 19.33; Tele Sales — total_profit and margin_percent are missing. The provided results cover four channels with Tele Sales showing null values.",
+      "findings": [
+        "Direct Sales has the highest reported profit (12286217.97) and the highest reported margin_percent (21.23).",
+        "Partners are second by profit (5202815.73) with a margin_percent of 19.75.",
+        "Internet is third by profit (2632961.17) with a margin_percent of 19.33.",
+        "Tele Sales returned null for both total_profit and margin_percent and requires follow-up.",
+        "The sum of reported total_profit values for available channels is 20121994.87 and the mean margin_percent across the three reported channels is 20.103333333333333."
+      ],
+      "actions": [
+        "Investigate why Tele Sales returned null for profit and margin (data capture, filters, or exclusion).",
+        "Confirm whether the displayed channels and totals represent the full business population or a subset before using for decisions.",
+        "Validate margin_percent calculations for each channel to ensure consistent methodology across channels."
+      ],
+      "limitations": [
+        "Tele Sales has missing values for both profit and margin, so channel-level comparisons exclude its contribution.",
+        "Result contains four rows; result-row count may not equal the underlying dataset population because aggregates or filters may have been applied.",
+        "All values are reported as returned; the dataset does not specify currency or the exact business definition of margin_percent.",
+        "profit is blank in 2,804 of 918,843 rows. Totals and ratios that use these values leave those rows out.",
+        "Large-file analysis runs directly on an optimized Parquet copy (918,843 rows)."
+      ],
+      "question": "What were profit and margin percent by channel?",
+      "created_at": "2026-12-18T05:11:12.494935+00:00",
+      "data": {
+        "columns": [
+          "channel",
+          "total_profit",
+          "margin_percent"
+        ],
+        "rows": [
+          [
+            "Direct Sales",
+            12286217.97,
+            21.23
+          ],
+          [
+            "Partners",
+            5202815.73,
+            19.75
+          ],
+          [
+            "Internet",
+            2632961.17,
+            19.33
+          ],
+          [
+            "Tele Sales",
+            null,
+            null
+          ]
+        ]
+      },
+      "profile": {
+        "result_rows": 4,
+        "columns": [
+          {
+            "name": "channel",
+            "missing": 0,
+            "available": 4,
+            "numeric": false
+          },
+          {
+            "name": "total_profit",
+            "missing": 1,
+            "available": 3,
+            "numeric": true,
+            "minimum": "2632961.17",
+            "maximum": "12286217.97",
+            "mean": "6707331.623333333333333333333",
+            "median": "5202815.73",
+            "total": "20121994.87"
+          },
+          {
+            "name": "margin_percent",
+            "missing": 1,
+            "available": 3,
+            "numeric": true,
+            "minimum": "19.33",
+            "maximum": "21.23",
+            "mean": "20.10333333333333333333333333",
+            "median": "19.75",
+            "total": "60.31"
+          }
+        ]
+      },
+      "chart": {
+        "kind": "bar",
+        "title": "Comparison",
+        "labels": [
+          "Direct Sales",
+          "Partners",
+          "Internet"
+        ],
+        "values": [
+          12286217.97,
+          5202815.73,
+          2632961.17
+        ],
+        "note": ""
+      },
+      "validation": {
+        "tests": [
+          {
+            "key": "safety",
+            "name": "Query safety",
+            "status": "pass",
+            "detail": "One read-only SELECT, validated and run on a temporary copy of the worksheet; the original is unchanged.",
+            "recommendation": ""
+          },
+          {
+            "key": "schema",
+            "name": "Schema integrity",
+            "status": "pass",
+            "detail": "3 uniquely named columns; every row has the same width.",
+            "recommendation": ""
+          },
+          {
+            "key": "completeness",
+            "name": "Completeness",
+            "status": "pass",
+            "detail": "All 4 result rows were retrieved.",
+            "recommendation": ""
+          },
+          {
+            "key": "nulls",
+            "name": "Null values",
+            "status": "warn",
+            "detail": "Blank values in 2 column(s) (total_profit: 1, margin_percent: 1). Blanks are excluded from averages and totals.",
+            "recommendation": "Confirm whether blanks mean zero, unknown, or not applicable before relying on totals."
+          },
+          {
+            "key": "duplicates",
+            "name": "Duplicate rows",
+            "status": "pass",
+            "detail": "No exact duplicate rows in the result.",
+            "recommendation": ""
+          },
+          {
+            "key": "outliers",
+            "name": "Outliers",
+            "status": "pass",
+            "detail": "No numeric outliers detected (1.5 × IQR rule; needs 8+ values).",
+            "recommendation": ""
+          },
+          {
+            "key": "summary",
+            "name": "Summary accuracy",
+            "status": "pass",
+            "detail": "Every figure in the written answer matches the query result.",
+            "recommendation": ""
+          },
+          {
+            "key": "performance",
+            "name": "Query performance",
+            "status": "pass",
+            "detail": "Query took 146 ms.",
+            "recommendation": ""
+          }
+        ],
+        "confidence": 95,
+        "label": "High",
+        "passed": 7,
+        "total": 8
+      },
+      "performance": {
+        "query_ms": 146.5,
+        "rows_returned": 4,
+        "truncated": false,
+        "total_ms": 22370.3,
+        "ai_calls": 2,
+        "ai_ms": 21382.3
+      },
+      "sql": "SELECT channel AS channel, ROUND(SUM(profit), 2) AS total_profit, ROUND(100 * SUM(profit) / NULLIF(SUM(CASE WHEN NOT profit IS NULL THEN amount_sold END), 0), 2) AS margin_percent FROM `excel`.`records` GROUP BY channel ORDER BY total_profit DESC LIMIT 200",
+      "excel": true,
+      "processing": "Processed with external Azure OpenAI.",
+      "sources": [
+        "sh_sales_enriched · data (Parquet)"
+      ],
+      "display_mode": "chat"
+    }
+  }
+]

@@ -51,6 +51,24 @@ Sage Pilot accepts `.csv` / `.xlsx` / `.xls` uploads up to **50 MB**. `sales.csv
 builds upload-ready extracts, and every number Sage Pilot reports is **re-checked by script** against the control
 totals before it goes into `reports/`. Only Oracle's public sample data is uploaded.
 
+## Sage Pilot AI Audit Trail
+
+**[→ Sage_Pilot_Audit_Trail/](Sage_Pilot_Audit_Trail/)** is an evidence-based record of what Sage Pilot actually did,
+when, what it produced and how it was validated. Each activity is **VERIFIED** from Sage Pilot's own records or marked
+**NOT VERIFIED**; nothing is reconstructed.
+
+| | Summary (audit of 2026-12-18) |
+|---|---|
+| **Verified Sage Pilot activities** | **21**, all on 2026-12-17 23:36 to 2026-12-18 00:11: 3 extracts loaded (SHA-256 identical to `outputs/sage_pilot/`) and 18 questions answered in 3 sessions. 17 had Sage-generated SQL; 1 (inventory) was correctly declined. 13 planned activities are **NOT VERIFIED**. |
+| **Project stages supported** | M1 data foundation: loading extracts, yearly-total check. M2 analysis: growth, products, categories, customers, unit prices, declines, margin by channel. M3 and M4: none recorded. |
+| **AI-generated recommendations** | 56 actions in 15 answers: 22 validation/definition, 21 further analysis, 13 business actions |
+| **Implemented recommendations** | Margin definition corrected in Sage Pilot before session 3 (Internet 19.21% → 19.33%). The 22 validation requests were answered by the audit re-computation. No analysis or business recommendation has been implemented, and no Sage output is in `reports/` yet. |
+| **Human validation** | Python checks 46/46 and extract reconciliation (M1). **Independent re-computation of every Sage number from the raw data: 18/18 reports (356 values) and 17/17 derived figures match.** No Sage answer approved yet. |
+| **Evidence** | [activity log (CSV)](Sage_Pilot_Audit_Trail/sage_activity_log.csv) · [prompts & responses](Sage_Pilot_Audit_Trail/prompts_and_responses.md) · [validation](Sage_Pilot_Audit_Trail/validation_results.md) · [data lineage](Sage_Pilot_Audit_Trail/data_processing_evidence.md) · [human interventions](Sage_Pilot_Audit_Trail/human_intervention_log.md) · [summary](Sage_Pilot_Audit_Trail/audit_summary.md) · [raw evidence](Sage_Pilot_Audit_Trail/evidence/) |
+
+Future Sage Pilot activity can be recorded with Sage Pilot's opt-in, hash-chained audit log (`SAGE_AUDIT_LOG=true`):
+see [Recording future activity](Sage_Pilot_Audit_Trail/README.md#recording-future-activity).
+
 ## Architecture
 
 ```mermaid
@@ -86,6 +104,7 @@ return `NOT FOUND`.
 ├── src/                   pipeline: load/validate · Sage Pilot extracts · results checker · retrieval
 ├── eval/                  golden document questions, assistant test set, hand-labelled comments
 ├── reports/               data-quality log · Sage Pilot analyses + dashboard · memo · evaluations
+├── Sage_Pilot_Audit_Trail/  evidence of what Sage Pilot did, when, and how it was validated
 ├── outputs/               generated database, indexes and charts (git-ignored)
 ├── check_environment.py   environment + data integrity check
 └── get_oracle_sh_data.py  re-download data and documents if needed

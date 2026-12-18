@@ -1,0 +1,24 @@
+# SHA-256 of the project's Sage Pilot extracts (outputs/sage_pilot/), captured 2026-12-18T12:12:17-0500
+2026-12-17T23:26:51-0500  3159 bytes  MANIFEST.txt
+2026-12-17T23:26:46-0500  5257 bytes  sh_comments.csv
+2026-12-17T23:26:46-0500  791353 bytes  sh_customers.csv
+2026-12-17T23:26:45-0500  107937 bytes  sh_customers.parquet
+2026-12-17T23:26:46-0500  34879871 bytes  sh_sales_2019.csv
+2026-12-17T23:26:48-0500  48657712 bytes  sh_sales_2020.csv
+2026-12-17T23:26:48-0500  45548201 bytes  sh_sales_2021.csv
+2026-12-17T23:26:49-0500  50616467 bytes  sh_sales_2022.csv
+2026-12-17T23:26:46-0500  9569544 bytes  sh_sales_cube.csv
+2026-12-17T23:26:45-0500  974963 bytes  sh_sales_cube.parquet
+2026-12-17T23:26:45-0500  4623785 bytes  sh_sales_enriched.parquet
+
+80e2a7b88ec5404f14c4de8405ee29c380cf30e4d2b1733ecc215ea374169348  MANIFEST.txt
+0ff6e1e851c5cb6b77662f4f2c1cfb87f5fb81ff71173433e22997237fe530fc  sh_comments.csv
+6d0354d199b6098bbc81149204cad4bc541f1fddb7876e6d3b6ebd8e44e8bdec  sh_customers.csv
+4cbfc42745fafe794688717e63b1bf8462505ed8c11c69e4ffc741b712510d1f  sh_customers.parquet
+810e36023638cf00e5b5d21ea1df89635d4c21d2183efb56eaf1d8a7b38d9c48  sh_sales_2019.csv
+a6e69ac19ed319cd0865dc6d5840e5669efeeb1aabd919cf7469885103c4fb12  sh_sales_2020.csv
+6bc424ebe9f4f8791fa815d7ac88f90cc39bb2c8e3d80b62de1727716114539c  sh_sales_2021.csv
+3fbf9b589dfbcf81f2e0fa778ebf6179d8edd84374e04cc72420770b799cc93f  sh_sales_2022.csv
+ed5d4ad2a2cb8232b847a25038b1124def238e3663d15e4f78cb22b32d9a25ef  sh_sales_cube.csv
+ffee40d3d00a597f93496e81479a82a0b2f6acf6c21aefa848c5bd956ec9b3bb  sh_sales_cube.parquet
+abe8f59f0f39c1fb7e9af939fe2dbda43443cad541b2fbee661bb23b6f8a7438  sh_sales_enriched.parquet

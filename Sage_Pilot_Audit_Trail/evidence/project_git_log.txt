@@ -1,0 +1,51 @@
+# git log of github.com/philipjohnkp-stack/Oracle-SH-AI-Data-Docs-Analytics (all branches), captured 2026-12-18T12:13:22-0500
+# outputs/ is git-ignored, so the Sage Pilot extracts are not in any commit. A commit shows a repository change, not who or what did the work.
+
+commit 7671f559976a5d845b795fd6549d2d2321017169
+Date:   2026-12-17 09:37:28 -0500
+Author: Philip John
+
+    feat: data foundation — load, validation and reconciled Sage Pilot extracts
+
+
+ 4 files changed, 406 insertions(+), 1 deletion(-)
+commit 25db42461a6610e32415bcdc511e161b8bb838bb
+Date:   2026-12-16 17:34:27 -0500
+Author: Philip John
+
+    docs: Sage Pilot is the AI tool for analysis; Python verifies its numbers
+
+
+ 2 files changed, 44 insertions(+), 25 deletions(-)
+commit d91b604605df3d21c1851e17e117fb5ab9d86e19
+Date:   2026-12-16 17:26:16 -0500
+Author: Philip John
+
+    feat: project scaffold — Oracle SH data, source documents, evaluation sets and plan
+
+
+ 25 files changed, 1080156 insertions(+)
+commit 7a40b7d437f41db6a39c02a649ee4efbde37528b
+Date:   2026-12-16 17:19:43 -0500
+Author: Philip John
+
+    refactor: restructure as a portfolio project
+
+
+ 31 files changed, 168 insertions(+), 2752 deletions(-)
+commit f12537896c8e12099280ae953694435a6c7a8e33
+Date:   2026-12-16 17:05:32 -0500
+Author: Philip John
+
+    chore: use the GitHub Copilot agent instead of Ollama
+
+
+ 4 files changed, 9 insertions(+), 14 deletions(-)
+commit 94cd1b88ef0c5cd31d90f5587e29383fe2fc01d0
+Date:   2026-12-16 17:02:36 -0500
+Author: Philip John
+
+    chore: add Oracle AI Data + Docs bootcamp kit (SH sample data, docs, starters)
+
+
+ 42 files changed, 1082745 insertions(+)

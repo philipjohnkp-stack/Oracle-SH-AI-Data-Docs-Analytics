@@ -1,0 +1,185 @@
+[
+  {
+    "chat_id": "155ba5fc690f40f59cc6ba939fbf7a82",
+    "source": "parquet:b8866db0c5e2492aaa69d58ca73203cc:0",
+    "last_updated_local": "2026-12-17T23:45:01-05:00",
+    "messages": [
+      {
+        "role": "user",
+        "content": "What were total sales by year?"
+      },
+      {
+        "role": "assistant",
+        "content": "Total sales by year are: 2019 — 24,083,914.95; 2020 — 22,219,947.66; 2021 — 23,765,506.62; 2022 — 28,136,461.98.",
+        "report_id": "760ef252ede54ccd8fc4172f86b86235"
+      },
+      {
+        "role": "user",
+        "content": "What were total sales in 2019?"
+      },
+      {
+        "role": "assistant",
+        "content": "Total sales in 2019: 24083914.94999838 (value returned in the provided result).",
+        "report_id": "1fced36ce55a4b2688bfb289e958fc7c"
+      },
+      {
+        "role": "user",
+        "content": "Which 10 products generated the highest revenue?"
+      },
+      {
+        "role": "assistant",
+        "content": "Here are the ten products with the highest reported total_revenue from the supplied result.",
+        "report_id": "4df13d88fcca472da0dea9d47037c775"
+      },
+      {
+        "role": "user",
+        "content": "Which product categories performed best by total sales?"
+      },
+      {
+        "role": "assistant",
+        "content": "Baseball led total sales with 31,163,988.410002057, followed by Golf (20,647,605.599999987), Soccer / Football (17,961,865.9000009), Tennis (14,597,515.620000511), and Cricket (13,834,855.679999033).",
+        "report_id": "b8df0f2f372f46de89742feadb55f4df"
+      },
+      {
+        "role": "user",
+        "content": "What were the monthly sales trends? Show total sales by year_month."
+      },
+      {
+        "role": "assistant",
+        "content": "Monthly total sales are provided for each month from 2019-01 through 2022-12. Key statistics and annual totals are reported below.",
+        "report_id": "adee5525787e4854a04c3a8aace15cd2"
+      },
+      {
+        "role": "user",
+        "content": "Which 10 customers contributed the most revenue?"
+      },
+      {
+        "role": "assistant",
+        "content": "Top 10 customers by total_revenue (customer_id: total_revenue, order_count, source_table) — 11407: 103412.66, 248, Source 1; 10747: 99578.09, 256, Source 1; 42167: 98585.96, 266, Source 1; 4974: 98006.16, 235, Source 1; 12783: 97573.55, 240, Source 1; 6395: 97010.48, 268, Source 1; 2994: 94862.61, 227, Source 1; 429: 94819.41, 231, Source 1; 1743: 94786.13, 238, Source 1; 4759: 93644.32, 250, Source 1.",
+        "report_id": "6356bdfb6c4b49c1a2ae3d5270d37bf5"
+      },
+      {
+        "role": "user",
+        "content": "How did product unit prices change by year? Show average unit_price per year."
+      },
+      {
+        "role": "assistant",
+        "content": "Average unit prices by year were: 2019 = 134.68, 2020 = 89.62, 2021 = 102.09, 2022 = 108.46. Prices fell sharply in 2020 then partially recovered through 2022.",
+        "report_id": "5b5ab1f83c10479ba0ff905ca7fd7798"
+      },
+      {
+        "role": "user",
+        "content": "What relationships exist between sales and inventory?"
+      },
+      {
+        "role": "assistant",
+        "content": "I can’t analyze relationships with inventory because the supplied dataset has transaction-level sales data but no inventory or stock-level fields. Do you want me to (A) compare sales-only proxies (sales velocity, turnover by product/month), or (B) proceed once you provide an inventory dataset (on-hand, receipts, or stock movements)?",
+        "report_id": "55c2d670116347a9aef5877c5a4be88a"
+      },
+      {
+        "role": "user",
+        "content": "Which products show declining performance? Compare 2022 sales with 2021 sales by product and list the biggest declines."
+      },
+      {
+        "role": "assistant",
+        "content": "All 26 listed products declined in 2022 versus 2021; the largest absolute declines are Limited Edition Racquet (-833217.25, -43.02%), Speed Trainer Bats and Training Program (-438145.88, -24.96%), and Match Used Autograph Racquet (-415354.42, -19.86%).",
+        "report_id": "7ece919898e141819fc8df6b0ee0e85f"
+      },
+      {
+        "role": "user",
+        "content": "What were profit and margin percent by channel?"
+      },
+      {
+        "role": "assistant",
+        "content": "Direct Sales: profit 12286217.970000837, margin 21.228790752093015%. Partners: profit 5202815.730000173, margin 19.747772449044955%. Internet: profit 2632961.1700000055, margin 19.209157352949177%. Tele Sales: profit and margin not provided (revenue 277426.2600000012).",
+        "report_id": "df0121dcab3d46c9a7ce972eb68f6a61"
+      }
+    ]
+  },
+  {
+    "chat_id": "aa45556637eb41e1875203f285098bc0",
+    "source": "parquet:b8866db0c5e2492aaa69d58ca73203cc:0",
+    "last_updated_local": "2026-12-17T23:52:49-05:00",
+    "messages": [
+      {
+        "role": "user",
+        "content": "What were total sales by year?"
+      },
+      {
+        "role": "assistant",
+        "content": "Total sales by year were: 2019 — 24083914.94999838; 2020 — 22219947.660001323; 2021 — 23765506.619998716; 2022 — 28136461.979999848.",
+        "report_id": "05e23c1c949c4a9d904e26e45dafdb75"
+      },
+      {
+        "role": "user",
+        "content": "What were the monthly sales trends? Show total sales by year_month."
+      },
+      {
+        "role": "assistant",
+        "content": "Monthly totals are provided for 2019-01 through 2022-12 (48 months). Observed range: minimum 1,573,272.66 in 2020-04 and maximum 2,547,042.11 in 2022-12; mean ≈ 2,045,954.82 and total = 98205831.2100005776.",
+        "report_id": "db495c2aa93e4f43a946267d8a39c031"
+      },
+      {
+        "role": "user",
+        "content": "Which 10 customers contributed the most revenue?"
+      },
+      {
+        "role": "assistant",
+        "content": "Top 10 customers by total_revenue are: 11407 (103412.66), 10747 (99578.09), 42167 (98585.96), 4974 (98006.16), 12783 (97573.55), 6395 (97010.48), 2994 (94862.61), 429 (94819.41), 1743 (94786.13), 4759 (93644.32).",
+        "report_id": "82801e0e17ff44d08b12b67a573276da"
+      },
+      {
+        "role": "user",
+        "content": "What were profit and margin percent by channel?"
+      },
+      {
+        "role": "assistant",
+        "content": "Direct Sales: profit 12286217.970001746, margin 21.228790752095637%; Partners: profit 5202815.730000045, margin 19.747772449044824%; Internet: profit 2632961.1700000754, margin 19.209157352949894%; Tele Sales: profit and margin not reported (sales 277426.2600000012).",
+        "report_id": "a6762659947f42258b57fac6e5e16f48"
+      }
+    ]
+  },
+  {
+    "chat_id": "b987852c8938478b8b5d04ac9e94bda8",
+    "source": "parquet:b8866db0c5e2492aaa69d58ca73203cc:0",
+    "last_updated_local": "2026-12-18T00:11:12-05:00",
+    "messages": [
+      {
+        "role": "user",
+        "content": "What were total sales by year?"
+      },
+      {
+        "role": "assistant",
+        "content": "Total sales by year: 2019 = 24083914.95; 2020 = 22219947.66; 2021 = 23765506.62; 2022 = 28136461.98.",
+        "report_id": "bc29bd1ac8f24a79910d4942c16f9a7b"
+      },
+      {
+        "role": "user",
+        "content": "What were the monthly sales trends? Show total sales by year_month."
+      },
+      {
+        "role": "assistant",
+        "content": "The supplied table reports monthly totals for 2019-01 through 2022-12; the sum across all 48 months is 98,205,831.21. Annual totals were 2019: 24,083,914.95; 2020: 22,219,947.66; 2021: 23,765,506.62; 2022: 28,136,461.98.",
+        "report_id": "e146dc3604d5494ab46032357ed24e02"
+      },
+      {
+        "role": "user",
+        "content": "Which 10 customers contributed the most revenue?"
+      },
+      {
+        "role": "assistant",
+        "content": "Top 10 customers by revenue (customer_id: total_revenue) are: 11407: 103412.66; 10747: 99578.09; 42167: 98585.96; 4974: 98006.16; 12783: 97573.55; 6395: 97010.48; 2994: 94862.61; 429: 94819.41; 1743: 94786.13; 4759: 93644.32.",
+        "report_id": "4e0cd5997e7d4db1be1711f1654a5eeb"
+      },
+      {
+        "role": "user",
+        "content": "What were profit and margin percent by channel?"
+      },
+      {
+        "role": "assistant",
+        "content": "By channel: Direct Sales — total_profit 12286217.97, margin_percent 21.23; Partners — total_profit 5202815.73, margin_percent 19.75; Internet — total_profit 2632961.17, margin_percent 19.33; Tele Sales — total_profit and margin_percent are missing. The provided results cover four channels with Tele Sales showing null values.",
+        "report_id": "07ba73c3e6814bffbce7b116f7062bf7"
+      }
+    ]
+  }
+]

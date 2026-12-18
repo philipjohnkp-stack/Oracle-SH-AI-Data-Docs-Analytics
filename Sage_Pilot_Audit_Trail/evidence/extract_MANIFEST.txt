@@ -1,0 +1,58 @@
+ORACLE SH EXTRACTS FOR SAGE PILOT
+Generated 2026-12-17 23:26 by src/build_sage_extracts.py from /Users/philipjohn/Projects/Oracle-SH-AI-Data-Docs-Analytics/data/oracle_sh
+Source control totals: 918,843 sales rows · $98,205,831.21 AMOUNT_SOLD · 2019-01-01 to 2022-12-31
+Status: ALL FILES RECONCILED
+
+FILES
+File                              Rows      Size  Use
+sh_sales_enriched.parquet      918,843     4.6 MB  Local Desktop loader: full sale-level dataset
+sh_sales_cube.parquet           77,277     1.0 MB  Local Desktop loader: fast aggregate questions
+sh_customers.parquet             7,059     0.1 MB  Local Desktop loader: customer analysis
+sh_sales_cube.csv               77,277     9.6 MB  Web upload: most business questions
+sh_customers.csv                 7,059     0.8 MB  Web upload: customer analysis
+sh_comments.csv                     44     0.0 MB  Web upload: comment sentiment/themes
+sh_sales_2019.csv              178,834    34.9 MB  Web upload: 2019 sale-level detail
+sh_sales_2020.csv              247,945    48.7 MB  Web upload: 2020 sale-level detail
+sh_sales_2021.csv              232,646    45.5 MB  Web upload: 2021 sale-level detail
+sh_sales_2022.csv              259,418    50.6 MB  Web upload: 2022 sale-level detail
+
+Every file was re-read after writing: sale-level files and the cube add back to the source row count
+and total AMOUNT_SOLD; the customer file's spend adds back to the total; each yearly CSV matches its year.
+
+ANNUAL SALES (computed from sh_sales_enriched.parquet) vs BENCHMARK
+Year        Rows  Sales $M  Benchmark  Result
+2019     178,834     24.08      24.08  match
+2020     247,945     22.22      22.22  match
+2021     232,646     23.77      23.77  match
+2022     259,418     28.14      28.14  match
+
+COLUMNS of sh_sales_enriched (and the yearly CSVs)
+  sale_date            DATE
+  year                 BIGINT
+  month                BIGINT
+  year_month           VARCHAR
+  product              VARCHAR
+  subcategory          VARCHAR
+  category             VARCHAR
+  channel              VARCHAR
+  customer_id          BIGINT
+  country              VARCHAR
+  region               VARCHAR
+  promotion            VARCHAR
+  amount_sold          DOUBLE
+  cost                 DOUBLE
+  profit               DOUBLE
+  product_id           BIGINT
+  product_description  VARCHAR
+  unit_price           DOUBLE
+  list_price           DOUBLE
+
+DATA-QUALITY NOTES (all records kept)
+  DQ-04  2,804 sales ($366,554.96) have no cost row: cost, profit and unit_price are empty.
+  DQ-11  1,097 sales differ from the recorded unit_price (4 products on 48 days: the same product sold at more than one price that day). amount_sold is the revenue truth.
+  DQ-12  6 products share the name 'Team shirt'; product = name + description keeps them apart.
+         Use product_id to group exactly (72 products sold).
+  Dups   0 identical sales rows found.
+  Buyers 7,059 customers bought something (of 55,500 in the customer table).
+  Inventory: the SH schema has no inventory or stock table, so stock-level questions cannot be answered.
+  promotion is 'No promotion' for PROMO_ID 999 (DQ-03). household_size is a text category (DQ-09).

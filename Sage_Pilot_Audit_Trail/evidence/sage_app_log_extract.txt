@@ -1,0 +1,51 @@
+2026-12-16T17:43:26-0500 INFO user=anonymous session_id=41ba314701bb7ed9 action=desktop.scan status=success __main__: files=0 truncated=False
+2026-12-17T12:48:15-0500 INFO user=system session_id=- action=application.start status=ready __main__: Application logging initialized
+2026-12-17T23:27:20-0500 INFO user=anonymous session_id=ac7b3d1a01481a48 action=desktop.scan status=success __main__: files=0 truncated=False
+2026-12-17T23:35:20-0500 INFO user=system session_id=- action=application.start status=ready __main__: Application logging initialized
+2026-12-17T23:36:24-0500 INFO user=anonymous session_id=534a15c67800edcb action=desktop.scan status=success __main__: files=11 truncated=False
+2026-12-17T23:36:40-0500 INFO user=anonymous session_id=0924550a09aa3bdd action=parquet.convert status=success __main__: sheets=1 source_kb=4515 parquet_kb=4515
+2026-12-17T23:36:40-0500 INFO user=anonymous session_id=0924550a09aa3bdd action=desktop.load status=success __main__: http_status=201 suffix=.parquet
+2026-12-17T23:36:46-0500 INFO user=anonymous session_id=0924550a09aa3bdd action=parquet.convert status=success __main__: sheets=1 source_kb=952 parquet_kb=952
+2026-12-17T23:36:46-0500 INFO user=anonymous session_id=0924550a09aa3bdd action=desktop.load status=success __main__: http_status=201 suffix=.parquet
+2026-12-17T23:36:46-0500 INFO user=anonymous session_id=0924550a09aa3bdd action=parquet.convert status=success __main__: sheets=1 source_kb=105 parquet_kb=105
+2026-12-17T23:36:46-0500 INFO user=anonymous session_id=0924550a09aa3bdd action=desktop.load status=success __main__: http_status=201 suffix=.parquet
+2026-12-17T23:39:34-0500 INFO user=anonymous session_id=196c7fe415c7463b action=answer.timing status=finished __main__: elapsed_ms=20508.8 ai_calls=2 ai_ms=19989.1
+2026-12-17T23:39:34-0500 INFO user=anonymous session_id=196c7fe415c7463b action=report.generate status=success __main__: http_status=200 report_id=760ef252ede54ccd8fc4172f86b86235
+2026-12-17T23:40:04-0500 INFO user=anonymous session_id=196c7fe415c7463b action=answer.timing status=finished __main__: elapsed_ms=16008.3 ai_calls=2 ai_ms=15707.3
+2026-12-17T23:40:04-0500 INFO user=anonymous session_id=196c7fe415c7463b action=report.generate status=success __main__: http_status=200 report_id=1fced36ce55a4b2688bfb289e958fc7c
+2026-12-17T23:40:40-0500 INFO user=anonymous session_id=196c7fe415c7463b action=answer.timing status=finished __main__: elapsed_ms=21819.8 ai_calls=2 ai_ms=21416.2
+2026-12-17T23:40:40-0500 INFO user=anonymous session_id=196c7fe415c7463b action=report.generate status=success __main__: http_status=200 report_id=4df13d88fcca472da0dea9d47037c775
+2026-12-17T23:41:16-0500 INFO user=anonymous session_id=196c7fe415c7463b action=answer.timing status=finished __main__: elapsed_ms=22040.0 ai_calls=2 ai_ms=21851.2
+2026-12-17T23:41:16-0500 INFO user=anonymous session_id=196c7fe415c7463b action=report.generate status=success __main__: http_status=200 report_id=b8df0f2f372f46de89742feadb55f4df
+2026-12-17T23:42:00-0500 INFO user=anonymous session_id=196c7fe415c7463b action=answer.timing status=finished __main__: elapsed_ms=29570.7 ai_calls=2 ai_ms=29349.9
+2026-12-17T23:42:00-0500 INFO user=anonymous session_id=196c7fe415c7463b action=report.generate status=success __main__: http_status=200 report_id=adee5525787e4854a04c3a8aace15cd2
+2026-12-17T23:42:36-0500 INFO user=anonymous session_id=196c7fe415c7463b action=answer.timing status=finished __main__: elapsed_ms=21484.1 ai_calls=2 ai_ms=21306.3
+2026-12-17T23:42:36-0500 INFO user=anonymous session_id=196c7fe415c7463b action=report.generate status=success __main__: http_status=200 report_id=6356bdfb6c4b49c1a2ae3d5270d37bf5
+2026-12-17T23:43:06-0500 INFO user=anonymous session_id=196c7fe415c7463b action=answer.timing status=finished __main__: elapsed_ms=16082.0 ai_calls=2 ai_ms=15868.5
+2026-12-17T23:43:06-0500 INFO user=anonymous session_id=196c7fe415c7463b action=report.generate status=success __main__: http_status=200 report_id=5b5ab1f83c10479ba0ff905ca7fd7798
+2026-12-17T23:43:31-0500 INFO user=anonymous session_id=196c7fe415c7463b action=answer.timing status=finished __main__: elapsed_ms=11081.0 ai_calls=1 ai_ms=10997.1
+2026-12-17T23:43:31-0500 INFO user=anonymous session_id=196c7fe415c7463b action=report.generate status=success __main__: http_status=200 report_id=55c2d670116347a9aef5877c5a4be88a
+2026-12-17T23:44:23-0500 INFO user=anonymous session_id=196c7fe415c7463b action=answer.timing status=finished __main__: elapsed_ms=37946.1 ai_calls=2 ai_ms=37360.9
+2026-12-17T23:44:23-0500 INFO user=anonymous session_id=196c7fe415c7463b action=report.generate status=success __main__: http_status=200 report_id=7ece919898e141819fc8df6b0ee0e85f
+2026-12-17T23:45:01-0500 INFO user=anonymous session_id=196c7fe415c7463b action=answer.timing status=finished __main__: elapsed_ms=23740.8 ai_calls=2 ai_ms=23474.9
+2026-12-17T23:45:01-0500 INFO user=anonymous session_id=196c7fe415c7463b action=report.generate status=success __main__: http_status=200 report_id=df0121dcab3d46c9a7ce972eb68f6a61
+2026-12-17T23:46:16-0500 WARNING user=anonymous session_id=ccfd8928366d4526 action=http.error status=failed __main__: http_status=404
+2026-12-17T23:46:17-0500 WARNING user=anonymous session_id=ccfd8928366d4526 action=http.error status=failed __main__: http_status=404
+2026-12-17T23:50:59-0500 INFO user=anonymous session_id=3130b4f568f821a9 action=answer.timing status=finished __main__: elapsed_ms=20608.8 ai_calls=2 ai_ms=19404.5
+2026-12-17T23:50:59-0500 INFO user=anonymous session_id=3130b4f568f821a9 action=report.generate status=success __main__: http_status=200 report_id=05e23c1c949c4a9d904e26e45dafdb75
+2026-12-17T23:51:36-0500 INFO user=anonymous session_id=3130b4f568f821a9 action=answer.timing status=finished __main__: elapsed_ms=22737.4 ai_calls=2 ai_ms=21683.8
+2026-12-17T23:51:36-0500 INFO user=anonymous session_id=3130b4f568f821a9 action=report.generate status=success __main__: http_status=200 report_id=db495c2aa93e4f43a946267d8a39c031
+2026-12-17T23:52:12-0500 INFO user=anonymous session_id=3130b4f568f821a9 action=answer.timing status=finished __main__: elapsed_ms=21853.5 ai_calls=2 ai_ms=21425.3
+2026-12-17T23:52:12-0500 INFO user=anonymous session_id=3130b4f568f821a9 action=report.generate status=success __main__: http_status=200 report_id=82801e0e17ff44d08b12b67a573276da
+2026-12-17T23:52:49-0500 INFO user=anonymous session_id=3130b4f568f821a9 action=answer.timing status=finished __main__: elapsed_ms=22776.0 ai_calls=2 ai_ms=21712.1
+2026-12-17T23:52:49-0500 INFO user=anonymous session_id=3130b4f568f821a9 action=report.generate status=success __main__: http_status=200 report_id=a6762659947f42258b57fac6e5e16f48
+2026-12-18T00:08:41-0500 INFO user=system session_id=- action=application.start status=ready __main__: Application logging initialized
+2026-12-18T00:09:14-0500 INFO user=anonymous session_id=fb2c5134eec9f12b action=answer.timing status=finished __main__: elapsed_ms=21070.4 ai_calls=2 ai_ms=19201.5
+2026-12-18T00:09:14-0500 INFO user=anonymous session_id=fb2c5134eec9f12b action=report.generate status=success __main__: http_status=200 report_id=bc29bd1ac8f24a79910d4942c16f9a7b
+2026-12-18T00:10:00-0500 INFO user=anonymous session_id=fb2c5134eec9f12b action=answer.timing status=finished __main__: elapsed_ms=32188.2 ai_calls=2 ai_ms=29516.1
+2026-12-18T00:10:00-0500 INFO user=anonymous session_id=fb2c5134eec9f12b action=report.generate status=success __main__: http_status=200 report_id=e146dc3604d5494ab46032357ed24e02
+2026-12-18T00:10:36-0500 INFO user=anonymous session_id=fb2c5134eec9f12b action=answer.timing status=finished __main__: elapsed_ms=21042.7 ai_calls=2 ai_ms=18113.1
+2026-12-18T00:10:36-0500 INFO user=anonymous session_id=fb2c5134eec9f12b action=report.generate status=success __main__: http_status=200 report_id=4e0cd5997e7d4db1be1711f1654a5eeb
+2026-12-18T00:11:12-0500 INFO user=anonymous session_id=fb2c5134eec9f12b action=answer.timing status=finished __main__: elapsed_ms=22394.9 ai_calls=2 ai_ms=21382.3
+2026-12-18T00:11:12-0500 INFO user=anonymous session_id=fb2c5134eec9f12b action=report.generate status=success __main__: http_status=200 report_id=07ba73c3e6814bffbce7b116f7062bf7
+2026-12-18T00:17:41-0500 INFO user=system session_id=- action=application.start status=ready __main__: Application logging initialized

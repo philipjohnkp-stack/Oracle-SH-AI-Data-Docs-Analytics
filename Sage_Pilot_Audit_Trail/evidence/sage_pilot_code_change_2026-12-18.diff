@@ -1,0 +1,254 @@
+# Uncommitted Sage Pilot changes in ~/ai_sql_assistant, captured 2026-12-18T12:12:16-0500 by the audit
+# HEAD: 39f0bb3229a831f18867e5919f58a3e5aace4ba5 2026-12-08 19:51:09 -0500 Add portfolio README and PJDATAPLUS agent knowledge files
+# File modification times:
+#   2026-12-18T00:06:08-0500 parquet_assistant.py
+#   2026-12-18T00:12:59-0500 analysis_reports.py
+#   2026-12-18T00:15:00-0500 tests/test_parquet.py
+# Author of these edits: NOT VERIFIED (uncommitted; no record of who made them)
+
+diff --git a/analysis_reports.py b/analysis_reports.py
+index 924b8409..cdcf8c7e 100644
+--- a/analysis_reports.py
++++ b/analysis_reports.py
+@@ -83,11 +83,23 @@ def profile_data(result: QueryResult) -> dict[str, Any]:
+     return {"result_rows": len(result.rows), "columns": columns}
+ 
+ 
++def blank_note(blanks: Mapping[str, int], total: int, sql: str) -> str:
++    """Name the source columns used by the query that have blanks, so totals and ratios are read correctly."""
++    used = [(name, count) for name, count in blanks.items()
++            if re.search(rf"(?<![\w]){re.escape(name)}(?![\w])", sql or "", re.IGNORECASE)]
++    if not used or not total:
++        return ""
++    listed = "; ".join(f"{name.replace('_', ' ')} is blank in {count:,} of {total:,} rows" for name, count in used)
++    return f"{listed}. Totals and ratios that use these values leave those rows out."
++
++
+ def choose_chart(result: QueryResult, profile: dict[str, Any]) -> dict[str, Any] | None:
+     numeric = [index for index, column in enumerate(profile["columns"]) if column["numeric"]]
+     if len(result.rows) < 2 or not numeric:
+         return None
+     dimensions = [index for index in range(len(result.columns)) if index not in numeric and result.columns[index] not in result.redacted_columns]
++    # A label that is the same on every row (for example a source name) cannot tell the bars apart.
++    dimensions = [index for index in dimensions if len({str(row[index]) for row in result.rows}) > 1]
+     metric = numeric[0]
+     if dimensions:
+         dimension = dimensions[0]
+@@ -95,7 +107,11 @@ def choose_chart(result: QueryResult, profile: dict[str, Any]) -> dict[str, Any]
+         dimension, metric = numeric[:2]
+     else:
+         dimension = None
+-    selected = result.rows[:20]
++    dimension_name = result.columns[dimension] if dimension is not None else ""
++    temporal = any(word in dimension_name.lower() for word in ("date", "month", "year", "week", "day"))
++    # A time series is shown whole (up to 10 years of months); a comparison keeps the top 20.
++    limit = 120 if temporal else 20
++    selected = result.rows[:limit]
+     labels, values = [], []
+     for index, row in enumerate(selected):
+         if row[metric] is None or row[metric] == MASK:
+@@ -108,13 +124,11 @@ def choose_chart(result: QueryResult, profile: dict[str, Any]) -> dict[str, Any]
+         values.append(value)
+     if len(values) < 2:
+         return None
+-    dimension_name = result.columns[dimension] if dimension is not None else ""
+-    temporal = any(word in dimension_name.lower() for word in ("date", "month", "year", "week", "day"))
+     return {
+         "kind": "line" if temporal else "bar",
+         "title": "Trend" if temporal else "Comparison",
+         "labels": labels, "values": values,
+-        "note": "Chart shows the first 20 returned rows." if len(result.rows) > 20 else "",
++        "note": f"Chart shows the first {limit} returned rows." if len(result.rows) > limit else "",
+     }
+ 
+ 
+@@ -225,6 +239,9 @@ def analyze(
+         document[key] = [plain_answer(item) for item in value]
+     if bounded["truncated"]:
+         document["limitations"].append("The result is limited; conclusions may not cover all matching data.")
++    blanks = blank_note(getattr(assistant, "source_blanks", {}), getattr(assistant, "source_rows", 0), result.sql)
++    if blanks:
++        document["limitations"].append(blanks)
+     document.update(
+         question=question, created_at=datetime.now(timezone.utc).isoformat(),
+         data={"columns": bounded["columns"], "rows": bounded["rows"]},
+@@ -285,12 +302,17 @@ def chart_drawing(chart: dict[str, Any]) -> Drawing:
+     plot = HorizontalLineChart() if chart["kind"] == "line" else VerticalBarChart()
+     plot.x, plot.y, plot.width, plot.height = 55, 90, 395, 145
+     plot.data = [chart["values"]]
+-    plot.categoryAxis.categoryNames = chart["labels"]
++    # Label every nth category so a long time series (e.g. 48 months) stays readable.
++    step = max(1, math.ceil(len(chart["labels"]) / 24))
++    plot.categoryAxis.categoryNames = [label if index % step == 0 else "" for index, label in enumerate(chart["labels"])]
+     plot.categoryAxis.labels.angle = 35
+     plot.categoryAxis.labels.boxAnchor = "ne"
+     plot.categoryAxis.labels.fontSize = 7
+     plot.valueAxis.labels.fontSize = 8
++    plot.valueAxis.labelTextFormat = lambda value: f"{value:,.0f}" if abs(value) >= 100 else f"{value:,.2f}".rstrip("0").rstrip(".")
+     if chart["kind"] == "bar":
++        # Bars compare lengths, so they must start at zero or the smallest bar can vanish.
++        plot.valueAxis.valueMin = min(0, min(chart["values"]))
+         plot.bars[0].fillColor = colors.HexColor("#B54834")
+     else:
+         plot.lines[0].strokeColor = colors.HexColor("#B54834")
+diff --git a/parquet_assistant.py b/parquet_assistant.py
+index cf68b56c..33242864 100644
+--- a/parquet_assistant.py
++++ b/parquet_assistant.py
+@@ -2,6 +2,7 @@
+ from __future__ import annotations
+ 
+ import logging
++import math
+ import threading
+ import time
+ from pathlib import Path
+@@ -21,6 +22,11 @@ LOGGER = logging.getLogger(__name__)
+ TYPE_NAMES = {"double": "real", "float": "real", "int64": "real", "string": "text", "large_string": "text"}
+ 
+ 
++def tidy_number(value: Any) -> Any:
++    """Drop binary floating-point noise left by summing many doubles (24083914.94999838 -> 24083914.95)."""
++    return float(f"{value:.12g}") if isinstance(value, float) and math.isfinite(value) else value
++
++
+ class ParquetAssistant(ExcelAssistant):
+     """Reuses the worksheet prompts and safeguards; the table is excel.records backed by Parquet."""
+ 
+@@ -28,6 +34,8 @@ class ParquetAssistant(ExcelAssistant):
+         super().__init__(settings, {"filename": label, "sheet": label})
+         self.parquet_folder = folder
+         self.connection: duckdb.DuckDBPyConnection | None = None
++        self.source_rows = 0
++        self.source_blanks: dict[str, int] = {}
+ 
+     def close(self) -> None:
+         if self.connection is not None:
+@@ -49,16 +57,32 @@ class ParquetAssistant(ExcelAssistant):
+             {"name": field.name, "type": TYPE_NAMES.get(str(field.type), "text"), "key": ""} for field in source.schema
+         ]}}
+         rows = source.count_rows()
++        names = [field.name for field in source.schema]
++        # One pass over the dataset: blank counts per column, so answers can say what a total leaves out.
++        quoted = ", ".join('COUNT(*) - COUNT("{}")'.format(name.replace('"', '""')) for name in names)
++        counts = self.connection.execute(f"SELECT {quoted} FROM records").fetchone() if names else ()
++        self.source_rows = rows
++        self.source_blanks = {name: int(count) for name, count in zip(names, counts) if count}
+         self.warnings = [f"Large-file analysis runs directly on an optimized Parquet copy ({rows:,} rows)."]
+         return self.schema
+ 
+     def query_context(self) -> str:
+-        return (
++        context = (
+             "The selected source is ONE large dataset stored as Parquet and exposed as excel.records. "
+             "Use only these records. Aggregate in SQL (SUM, COUNT, AVG, GROUP BY) rather than listing rows. "
+             "Plan in MySQL SELECT syntax; it will be translated for the analytics engine. "
+-            "Blank cells are NULL, not zero. Warnings: " + " ".join(self.warnings)
++            "Blank cells are NULL, not zero. "
++            "Round money and percentages to 2 decimals with ROUND(). "
+         )
++        if self.source_blanks:
++            listed = ", ".join(f"{name} {count:,}" for name, count in self.source_blanks.items())
++            context += (
++                f"Columns with blank values (of {self.source_rows:,} rows): {listed}. "
++                "For a ratio or percentage that uses one of these columns, compute the numerator and the "
++                "denominator over the same rows, for example "
++                "SUM(profit) / SUM(CASE WHEN profit IS NOT NULL THEN amount END). "
++            )
++        return context + "Warnings: " + " ".join(self.warnings)
+ 
+     def execute(self, sql: str, schema: Schema) -> QueryResult:
+         if self.connection is None:
+@@ -85,7 +109,7 @@ class ParquetAssistant(ExcelAssistant):
+         finally:
+             timer.cancel()
+         cleaned, private_columns, count = redact_rows(
+-            safe_sql, columns, [list(row) for row in rows[:MAX_ROWS]], credential_only=True
++            safe_sql, columns, [[tidy_number(value) for value in row] for row in rows[:MAX_ROWS]], credential_only=True
+         )
+         return QueryResult(
+             [protect_text(name) for name in columns], cleaned, len(rows) > MAX_ROWS,
+diff --git a/tests/test_parquet.py b/tests/test_parquet.py
+index 1ff713ca..c5f3367a 100644
+--- a/tests/test_parquet.py
++++ b/tests/test_parquet.py
+@@ -11,12 +11,14 @@ import jwt
+ import pyarrow.parquet as pq
+ from cryptography.hazmat.primitives.asymmetric import rsa
+ from openpyxl import Workbook
++from reportlab.graphics.charts.barcharts import VerticalBarChart
+ 
+ import data_story as story
+ import parquet_store
++from analysis_reports import blank_note, chart_drawing, chart_svg, choose_chart, profile_data
+ from app import create_app
+ from parquet_assistant import ParquetAssistant
+-from sql_assistant import AssistantError, QueryRejected, Settings
++from sql_assistant import AssistantError, QueryRejected, QueryResult, Settings
+ 
+ SETTINGS = Settings("https://example.invalid", "key", "2024-01-01", "deployment", "", 3306, "", "")
+ TENANT = "11111111-1111-4111-8111-111111111111"
+@@ -111,6 +113,63 @@ class ParquetQueryTests(unittest.TestCase):
+             self.assistant.connection.execute("SELECT * FROM read_csv('/etc/hosts')").fetchall()
+ 
+ 
++class ParquetNumberTests(unittest.TestCase):
++    def setUp(self):
++        folder = Path(tempfile.mkdtemp())
++        # 0.1 summed ten times is 0.9999999999999999 in binary floating point; cost is blank on one row.
++        (folder / "s.csv").write_text("channel,amount,cost\n" + "Web,0.1,0.05\n" * 10 + "Phone,7.5,\n")
++        parquet_store.convert(folder / "s.csv", folder / "out")
++        self.assistant = ParquetAssistant(SETTINGS, folder / "out" / "data", "sales")
++        self.addCleanup(self.assistant.close)
++        self.schema = self.assistant.discover_schema()
++
++    def test_sums_are_free_of_floating_point_noise(self):
++        result = self.assistant.timed_execute(
++            "SELECT `channel`, SUM(`amount`) AS total FROM `excel`.`records` GROUP BY `channel` ORDER BY `channel`", self.schema)
++        self.assertEqual(result.rows, [["Phone", 7.5], ["Web", 1.0]])
++
++    def test_blank_columns_are_counted_and_given_to_the_planner(self):
++        self.assertEqual((self.assistant.source_rows, self.assistant.source_blanks), (11, {"cost": 1}))
++        context = self.assistant.query_context()
++        self.assertIn("cost 1", context)
++        self.assertIn("same rows", context)
++        self.assertIn("ROUND()", context)
++
++    def test_answers_that_use_a_blank_column_say_so(self):
++        note = blank_note(self.assistant.source_blanks, self.assistant.source_rows, "SELECT SUM(cost) FROM records")
++        self.assertEqual(note, "cost is blank in 1 of 11 rows. Totals and ratios that use these values leave those rows out.")
++        self.assertEqual(blank_note(self.assistant.source_blanks, 11, "SELECT SUM(amount) FROM records"), "")
++        self.assertEqual(blank_note(self.assistant.source_blanks, 11, "SELECT SUM(unit_cost) FROM records"), "")
++
++
++class ChartChoiceTests(unittest.TestCase):
++    def chart(self, columns, rows):
++        result = QueryResult(columns, rows, False)
++        return choose_chart(result, profile_data(result))
++
++    def test_a_constant_label_column_is_not_used_for_bars(self):
++        chart = self.chart(["source_table", "channel", "profit"],
++                           [["Source 1", "Direct", 12.0], ["Source 1", "Partners", 5.0], ["Source 1", "Internet", 2.5]])
++        self.assertEqual(chart["labels"], ["Direct", "Partners", "Internet"])
++
++    def test_a_long_time_series_is_charted_whole(self):
++        months = [[f"{2019 + i // 12}-{i % 12 + 1:02d}", float(i)] for i in range(48)]
++        chart = self.chart(["year_month", "total_sales"], months)
++        self.assertEqual((chart["kind"], len(chart["values"]), chart["note"]), ("line", 48, ""))
++        self.assertTrue(chart_svg({"chart": chart}).startswith(b"<?xml"))
++
++    def test_comparisons_still_keep_the_top_twenty(self):
++        chart = self.chart(["product", "sales"], [[f"P{i}", float(100 - i)] for i in range(30)])
++        self.assertEqual((len(chart["values"]), chart["note"]), (20, "Chart shows the first 20 returned rows."))
++
++    def test_bars_start_at_zero_and_axis_numbers_are_grouped(self):
++        chart = self.chart(["channel", "profit"], [["Direct", 12286217.97], ["Partners", 5202815.73], ["Internet", 2632961.17]])
++        plot = next(item for item in chart_drawing(chart).contents if isinstance(item, VerticalBarChart))
++        self.assertEqual(plot.valueAxis.valueMin, 0)
++        self.assertEqual(plot.valueAxis.labelTextFormat(12000000), "12,000,000")
++        self.assertIn(b">10,000,000</text>", chart_svg({"chart": chart}))
++
++
+ class ParquetAppTests(unittest.TestCase):
+     @classmethod
+     def setUpClass(cls):

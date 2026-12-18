@@ -1,0 +1,11 @@
+# Sage Pilot source files hashed at evidence capture, 2026-12-18T12:15:18-0500, before any audit-logging change
+# app.log is append-only; later lines (e.g. test runs) do not change the bytes hashed here (first N bytes).
+10378225 bytes  fa6ec6e80272c716118097e159651be1e1ef80240e89b69671b250fec4875f29  logs/app.log
+2736128 bytes  2a2d7b10161b7eb93dcece5f0a0ef3d1b983b48a69b3fe23dcb868eccbffd645  instance/studio.sqlite3
+
+# Re-checked 2026-12-18T15:42:54-0500 after the audit ran Sage Pilot's test suite (to test the new audit logger).
+# Some existing Sage tests log to logs/app.log, which pushed it past 10 MB, so Sage's RotatingFileHandler renamed it:
+#   logs/app.log -> logs/app.log.1 (and older files shifted to .2/.3). No line was edited or removed.
+# Proof: the first 10378225 bytes of logs/app.log.1 have the same SHA-256 as logs/app.log above:
+fa6ec6e80272c716118097e159651be1e1ef80240e89b69671b250fec4875f29  logs/app.log.1 (first 10378225 bytes)
+2a2d7b10161b7eb93dcece5f0a0ef3d1b983b48a69b3fe23dcb868eccbffd645  instance/studio.sqlite3 (unchanged)
