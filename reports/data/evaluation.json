@@ -1,0 +1,173 @@
+{
+  "score": 14,
+  "total": 15,
+  "by_route": {
+    "data": [
+      7,
+      8
+    ],
+    "docs": [
+      7,
+      7
+    ]
+  },
+  "rows": [
+    {
+      "id": "D1",
+      "route": "data",
+      "source": "Sage Pilot",
+      "question": "What is the total amount sold across all years?",
+      "expected": "98205831",
+      "answer": "Total amount sold across all years: 98205831.21 (value taken from the provided result).",
+      "seconds": 19.2,
+      "correct": true
+    },
+    {
+      "id": "D2",
+      "route": "data",
+      "source": "Sage Pilot",
+      "question": "Which year had the highest total sales?",
+      "expected": "2022",
+      "answer": "2022 had the highest total sales of 28,136,461.98 (units not specified). Only one year was returned in the result, so this is the maximum among the provided data.",
+      "seconds": 14.2,
+      "correct": true
+    },
+    {
+      "id": "D3",
+      "route": "data",
+      "source": "Sage Pilot",
+      "question": "Which channel had the highest total sales?",
+      "expected": "Direct Sales",
+      "answer": "Direct Sales had the highest total sales in the supplied result: 57,875,260.6.",
+      "seconds": 16.0,
+      "correct": true
+    },
+    {
+      "id": "D4",
+      "route": "data",
+      "source": "Sage Pilot",
+      "question": "Which product category had the highest total sales?",
+      "expected": "Baseball",
+      "answer": "Baseball had the highest total sales in the supplied result: 31,163,988.41. Only one category row was returned, so this may not represent the full dataset.",
+      "seconds": 15.8,
+      "correct": true
+    },
+    {
+      "id": "D5",
+      "route": "data",
+      "source": "Sage Pilot",
+      "question": "Which country had the highest total sales?",
+      "expected": "United States of America",
+      "answer": "United States of America had the highest total sales: 52910773.15.",
+      "seconds": 15.8,
+      "correct": true
+    },
+    {
+      "id": "D6",
+      "route": "data",
+      "source": "Sage Pilot",
+      "question": "Which product had the highest total sales?",
+      "expected": "Lithium Electric Golf Caddy",
+      "answer": "Lithium Electric Golf Caddy had the highest total sales: 15011642.52.",
+      "seconds": 12.2,
+      "correct": true
+    },
+    {
+      "id": "D7",
+      "route": "data",
+      "source": "Sage Pilot",
+      "question": "How many distinct customers bought something?",
+      "expected": "7059",
+      "answer": "7059 distinct customers bought something according to the supplied result. This value is taken directly from the returned aggregate.",
+      "seconds": 11.7,
+      "correct": true
+    },
+    {
+      "id": "D8",
+      "route": "data",
+      "source": "Sage Pilot",
+      "question": "What percentage of sales rows had no promotion?",
+      "expected": "96.6",
+      "answer": "0% of sales rows had no promotion \u2014 0 out of 918,843 rows in the returned result.",
+      "seconds": 15.3,
+      "correct": false
+    },
+    {
+      "id": "R1",
+      "route": "docs",
+      "source": "Document Q&A",
+      "question": "Which SH tables are partitioned?",
+      "expected": "costs|sales",
+      "answer": "`sales_prod_bix`, `sales_promo_bix`, `sales_time_bix` |\n| Materialized View | `cal_month_sales_mv`, `fweek_pscat_sales_mv` |\n| Table             | `channels`, `countries`, `customers`, `products`, `promotions`, `times` |\n| Partitioned Table | `costs`, `sales` |\n| View              | `profits` |\n\n### Table Descriptions\n\n#### `CHANNELS`\n\n| Name               | Null       | Type           | Relationships |\n| ------------------ | ---------- | -------------- | ------------- |\n| `CHANNEL_ID`       | `NOT NULL` | `NUMBER`       | relates rows of the table `channels` to one or more [SH-0002]",
+      "seconds": 0.02,
+      "correct": true
+    },
+    {
+      "id": "R4",
+      "route": "docs",
+      "source": "Document Q&A",
+      "question": "What database version and tool does the SH install need?",
+      "expected": "19c|SQLcl",
+      "answer": "You are prompted for:\n   1. `password` - enter an Oracle Database compliant password\n   2. `tablespace` - if you do not enter a tablespace, the default database tablespace is used\n\n**Note:** If the `SH` schema already exists, it is removed/dropped and\na fresh `SH` schema is installed\n\n### Dependencies and Requirements\n\n- Oracle Database 19c and higher\n- **Requires [SQLcl](https://oracle.com/sqlcl) command prompt!**\n- Access to `sh_install.sql`, `sh_create.sql`, `sh_populate.sql`\n- Scripts need to be run as a privileged user with rights to create and drop another user (`SYSTEM`, `ADMIN`, etc.).\n\n## Uninstall [SH-0001]",
+      "seconds": 0.02,
+      "correct": true
+    },
+    {
+      "id": "K1",
+      "route": "docs",
+      "source": "Document Q&A",
+      "question": "What were Oracle's total revenues in fiscal 2026?",
+      "expected": "67",
+      "answer": "Americas 66% 63% EMEA 23% 25% Asia Pacific 11% 12% Total Revenues by Business : Cloud and software $ 58,530 19% 17% $ 49,230 Hardware 3,084 5% 3% 2,936 Services 5,743 10% 8% 5,233 Total revenues $ 67,357 17% 16% $ 57,399 % Revenues by Business : Cloud and software 87% 86% Hardware 5% 5% Services 8% 9% (1) Comprises Europe, the Middle East and Africa Total revenues increased by $10.0 billion in reported currency in fiscal 2026 relative to fiscal 2025 due to a $9.3 billion increase in cloud and software revenues, a $510 million increase in services revenues and a $148 million increase in hardware revenues, in each case during [10K-0213]",
+      "seconds": 0.03,
+      "correct": true
+    },
+    {
+      "id": "K2",
+      "route": "docs",
+      "source": "Document Q&A",
+      "question": "How many full-time employees did Oracle have as of May 31, 2026?",
+      "expected": "141,000",
+      "answer": "Workforce As of May 31, 2026, we employed approximately 141,000 full-time employees, of which approximately 49,000 were employed in the U.S. and approximately 92,000 were employed internationally. Our approximate employee counts by lines of business are: 26,000 Cloud and software 34,000 Services 25,000 Sales and marketing 43,000 Research and development 2,000 Hardware 11,000 General and administrative The average tenure of our employees is approximately eight years and 31% of our employees have been employed [10K-0050]",
+      "seconds": 0.02,
+      "correct": true
+    },
+    {
+      "id": "K3",
+      "route": "docs",
+      "source": "Document Q&A",
+      "question": "What were Oracle's remaining performance obligations as of May 31, 2026?",
+      "expected": "638",
+      "answer": "Remaining Performance Obligations from Contracts with Customers Remaining performance obligations were $638 billion and $138 billion as of May 31, 2026 and 2025, respectively. The increase in remaining performance obligations as of May 31, 2026 in comparison to May 31, 2025 was [10K-0251]",
+      "seconds": 0.02,
+      "correct": true
+    },
+    {
+      "id": "K5",
+      "route": "docs",
+      "source": "Document Q&A",
+      "question": "Where are Oracle's principal executive offices?",
+      "expected": "Austin",
+      "answer": "Employer Identification No.) 2300 Oracle Way Austin , Texas (Address of principal executive offices) 78741 (Zip Code) ( 737 ) 867-1000 (Registrant\u2019s telephone number, including area code) Securities registered pursuant to Section 12(b) of the Act: Title of each class Trading Symbol(s) Name of each exchange on which registered Common Stock, par value $0.01 per share ORCL New York Stock Exchange Depositary Shares, each representing a 1/2,000th interest in a share of 6.50% Series D Mandatory Convertible Preferred Stock, par value $0.01 per share ORCL-PRD New York Stock Exchange Securities registered pursuant to Section 12(g) of [10K-0000]",
+      "seconds": 0.02,
+      "correct": true
+    },
+    {
+      "id": "X1",
+      "route": "docs",
+      "source": "Document Q&A",
+      "question": "Who is the CEO of the fictional SH sample company?",
+      "expected": "NOT_FOUND",
+      "answer": "NOT FOUND",
+      "seconds": 0.01,
+      "correct": true
+    }
+  ],
+  "seconds": {
+    "sage_median": 15.55,
+    "sage_max": 19.2,
+    "docs_median": 0.02,
+    "docs_max": 0.03
+  },
+  "acceptance_12_of_15": true
+}

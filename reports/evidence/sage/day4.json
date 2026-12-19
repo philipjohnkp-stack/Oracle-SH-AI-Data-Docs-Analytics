@@ -1,0 +1,310 @@
+{
+  "task": "day4",
+  "sage_url": "http://127.0.0.1:8502",
+  "run_at": "2026-12-18T16:51:59-05:00",
+  "records": [
+    {
+      "question": "What is the total amount sold across all years?",
+      "asked_at": "2026-12-18T16:50:17-05:00",
+      "seconds": 19.2,
+      "http_status": 200,
+      "answer": "Total amount sold across all years: 98205831.21 (value taken from the provided result).",
+      "report_id": "31ddaac959a3458b98ca594f92323a19",
+      "title": "Total amount sold (all years)",
+      "sql": "SELECT ROUND(SUM(amount_sold), 2) AS total_amount_sold, 'Source 1' AS source_table FROM `excel`.`records` LIMIT 201",
+      "findings": [],
+      "actions": [],
+      "limitations": [
+        "The value comes from the single provided result row (result_rows = 1); this may not represent the full underlying dataset.",
+        "Currency or unit is not specified in the supplied result.",
+        "No year-by-year breakdown or details of the aggregation method were provided, so inclusions/exclusions are unknown.",
+        "Source provenance and completeness cannot be validated from the supplied data.",
+        "Large-file analysis runs directly on an optimized Parquet copy (918,843 rows)."
+      ],
+      "sources": [
+        "sh_sales_enriched · data (Parquet)"
+      ],
+      "processing": "Processed with external Azure OpenAI.",
+      "validation": {
+        "label": "High",
+        "passed": 8,
+        "total": 8,
+        "not_passed": []
+      },
+      "performance": {
+        "ai_calls": 2,
+        "ai_ms": 11998.7,
+        "query_ms": 253.8,
+        "rows_returned": 1,
+        "total_ms": 18993.8,
+        "truncated": false
+      }
+    },
+    {
+      "question": "Which year had the highest total sales?",
+      "asked_at": "2026-12-18T16:50:31-05:00",
+      "seconds": 14.2,
+      "http_status": 200,
+      "answer": "2022 had the highest total sales of 28,136,461.98 (units not specified). Only one year was returned in the result, so this is the maximum among the provided data.",
+      "report_id": "81feb45263784125944ebd82fabbfdcf",
+      "title": "Year with Highest Total Sales",
+      "sql": "SELECT `year` AS year, ROUND(SUM(amount_sold), 2) AS total_amount_sold FROM `excel`.`records` GROUP BY `year` ORDER BY SUM(amount_sold) DESC LIMIT 1",
+      "findings": [],
+      "actions": [],
+      "limitations": [
+        "The result contains only one year (2022); no other years were returned for comparison.",
+        "A single result row does not guarantee the dataset includes all years or full historical coverage.",
+        "The monetary unit or currency is not specified in the result.",
+        "No breakdown by product, region, or other dimensions is available in the supplied result.",
+        "Evidence is insufficient to infer trends, causes, or year-over-year changes beyond the returned row.",
+        "Large-file analysis runs directly on an optimized Parquet copy (918,843 rows)."
+      ],
+      "sources": [
+        "sh_sales_enriched · data (Parquet)"
+      ],
+      "processing": "Processed with external Azure OpenAI.",
+      "validation": {
+        "label": "High",
+        "passed": 8,
+        "total": 8,
+        "not_passed": []
+      },
+      "performance": {
+        "ai_calls": 2,
+        "ai_ms": 11790.3,
+        "query_ms": 153.8,
+        "rows_returned": 1,
+        "total_ms": 13750.8,
+        "truncated": false
+      }
+    },
+    {
+      "question": "Which channel had the highest total sales?",
+      "asked_at": "2026-12-18T16:50:48-05:00",
+      "seconds": 16.0,
+      "http_status": 200,
+      "answer": "Direct Sales had the highest total sales in the supplied result: 57,875,260.6.",
+      "report_id": "59f5f15657064d8c85b281f6ca73c5fb",
+      "title": "Channel with highest total sales",
+      "sql": "SELECT channel, ROUND(SUM(amount_sold), 2) AS total_sales, 'Source 1' AS source_table FROM `excel`.`records` GROUP BY channel ORDER BY SUM(amount_sold) DESC LIMIT 1",
+      "findings": [],
+      "actions": [],
+      "limitations": [
+        "The supplied result contains only one channel row (result_rows = 1); no other channels were returned, so this does not confirm Direct Sales is highest across all possible channels.",
+        "The business context for the total (currency, time period, and how sales are defined) is not provided in the result.",
+        "Aggregated result rows may summarize multiple underlying the relevant the relevant records; the row count is not necessarily the underlying data population.",
+        "Only values present in the supplied result were used; additional data sources or queries would be needed to verify completeness.",
+        "Large-file analysis runs directly on an optimized Parquet copy (918,843 rows)."
+      ],
+      "sources": [
+        "sh_sales_enriched · data (Parquet)"
+      ],
+      "processing": "Processed with external Azure OpenAI.",
+      "validation": {
+        "label": "High",
+        "passed": 8,
+        "total": 8,
+        "not_passed": []
+      },
+      "performance": {
+        "ai_calls": 2,
+        "ai_ms": 12830.3,
+        "query_ms": 299.0,
+        "rows_returned": 1,
+        "total_ms": 15810.9,
+        "truncated": false
+      }
+    },
+    {
+      "question": "Which product category had the highest total sales?",
+      "asked_at": "2026-12-18T16:51:03-05:00",
+      "seconds": 15.8,
+      "http_status": 200,
+      "answer": "Baseball had the highest total sales in the supplied result: 31,163,988.41. Only one category row was returned, so this may not represent the full dataset.",
+      "report_id": "7769e4de0b954bafaab1beb2b1ce36a8",
+      "title": "Highest-selling product category",
+      "sql": "SELECT category AS category, ROUND(SUM(amount_sold), 2) AS total_sales, 'Source 1' AS source_table FROM `excel`.`records` GROUP BY category ORDER BY SUM(amount_sold) DESC LIMIT 1",
+      "findings": [],
+      "actions": [],
+      "limitations": [
+        "The result contains a single category row (result_rows = 1); there is insufficient evidence to confirm this is the highest across all categories in the full data.",
+        "Total sales value reported for that category is 31,163,988.41 as provided in the result.",
+        "The single returned row may be an aggregate or a filtered subset; result-row count does not guarantee complete coverage of all categories.",
+        "A dataset source label was present in the result but is not disclosed here; source provenance is therefore not shown.",
+        "Large-file analysis runs directly on an optimized Parquet copy (918,843 rows)."
+      ],
+      "sources": [
+        "sh_sales_enriched · data (Parquet)"
+      ],
+      "processing": "Processed with external Azure OpenAI.",
+      "validation": {
+        "label": "High",
+        "passed": 8,
+        "total": 8,
+        "not_passed": []
+      },
+      "performance": {
+        "ai_calls": 2,
+        "ai_ms": 13225.7,
+        "query_ms": 458.5,
+        "rows_returned": 1,
+        "total_ms": 15607.5,
+        "truncated": false
+      }
+    },
+    {
+      "question": "Which country had the highest total sales?",
+      "asked_at": "2026-12-18T16:51:19-05:00",
+      "seconds": 15.8,
+      "http_status": 200,
+      "answer": "United States of America had the highest total sales: 52910773.15.",
+      "report_id": "fc0bb99e6adb498e9424fe4ca62434da",
+      "title": "Top country by total sales",
+      "sql": "SELECT country AS country, ROUND(SUM(amount_sold), 2) AS total_sales FROM `excel`.`records` GROUP BY country ORDER BY SUM(amount_sold) DESC LIMIT 1",
+      "findings": [],
+      "actions": [],
+      "limitations": [
+        "The provided result set contains only one country row (United States of America); no other countries were returned to compare against.",
+        "The monetary unit or currency for the reported total_sales value is not specified in the result.",
+        "A result-row count of 1 does not necessarily reflect the full underlying dataset or other aggregations that may exist.",
+        "Large-file analysis runs directly on an optimized Parquet copy (918,843 rows)."
+      ],
+      "sources": [
+        "sh_sales_enriched · data (Parquet)"
+      ],
+      "processing": "Processed with external Azure OpenAI.",
+      "validation": {
+        "label": "High",
+        "passed": 8,
+        "total": 8,
+        "not_passed": []
+      },
+      "performance": {
+        "ai_calls": 2,
+        "ai_ms": 13047.7,
+        "query_ms": 404.7,
+        "rows_returned": 1,
+        "total_ms": 15597.8,
+        "truncated": false
+      }
+    },
+    {
+      "question": "Which product had the highest total sales?",
+      "asked_at": "2026-12-18T16:51:32-05:00",
+      "seconds": 12.2,
+      "http_status": 200,
+      "answer": "Lithium Electric Golf Caddy had the highest total sales: 15011642.52.",
+      "report_id": "e1b57ad8f36743c7a34a9b2beddecdb6",
+      "title": "Top-selling product",
+      "sql": "SELECT product, ROUND(SUM(amount_sold), 2) AS total_sales FROM `excel`.`records` WHERE NOT product IS NULL GROUP BY product ORDER BY total_sales DESC LIMIT 1",
+      "findings": [],
+      "actions": [],
+      "limitations": [
+        "The result contains only one product row; no other products are shown in this result set.",
+        "The reported value is an aggregate from the supplied result; the underlying record population or other product totals are not visible here.",
+        "Currency, time period, and units are not provided in the result, so the monetary context is unknown.",
+        "Large-file analysis runs directly on an optimized Parquet copy (918,843 rows)."
+      ],
+      "sources": [
+        "sh_sales_enriched · data (Parquet)"
+      ],
+      "processing": "Processed with external Azure OpenAI.",
+      "validation": {
+        "label": "High",
+        "passed": 8,
+        "total": 8,
+        "not_passed": []
+      },
+      "performance": {
+        "ai_calls": 2,
+        "ai_ms": 8982.9,
+        "query_ms": 402.0,
+        "rows_returned": 1,
+        "total_ms": 12051.3,
+        "truncated": false
+      }
+    },
+    {
+      "question": "How many distinct customers bought something?",
+      "asked_at": "2026-12-18T16:51:43-05:00",
+      "seconds": 11.7,
+      "http_status": 200,
+      "answer": "7059 distinct customers bought something according to the supplied result. This value is taken directly from the returned aggregate.",
+      "report_id": "165f806eec374632b0b2e7c02343ba77",
+      "title": "Distinct customers who purchased",
+      "sql": "SELECT COUNT(DISTINCT customer_id) AS distinct_customers FROM `excel`.`records` WHERE NOT customer_id IS NULL AND amount_sold > 0 LIMIT 201",
+      "findings": [],
+      "actions": [],
+      "limitations": [
+        "The query/definition used to determine 'bought something' (time range, transaction status, returns/refunds) is not provided.",
+        "The value is an aggregate result row and may summarize many source the relevant the relevant records; it does not by itself prove the full underlying dataset population.",
+        "No additional breakdowns (period, region, product) were returned, so further segmentation is not available from this result.",
+        "Large-file analysis runs directly on an optimized Parquet copy (918,843 rows)."
+      ],
+      "sources": [
+        "sh_sales_enriched · data (Parquet)"
+      ],
+      "processing": "Processed with external Azure OpenAI.",
+      "validation": {
+        "label": "High",
+        "passed": 8,
+        "total": 8,
+        "not_passed": []
+      },
+      "performance": {
+        "ai_calls": 2,
+        "ai_ms": 9661.5,
+        "query_ms": 300.9,
+        "rows_returned": 1,
+        "total_ms": 11588.4,
+        "truncated": false
+      }
+    },
+    {
+      "question": "What percentage of sales rows had no promotion?",
+      "asked_at": "2026-12-18T16:51:59-05:00",
+      "seconds": 15.3,
+      "http_status": 200,
+      "answer": "0% of sales rows had no promotion — 0 out of 918,843 rows in the returned result.",
+      "report_id": "32f9685f456d42ccb59bb5dc9263aeb8",
+      "title": "Percent of sales rows without promotion",
+      "sql": "SELECT 'Source 1' AS source_table, COUNT(*) AS total_rows, SUM(CASE WHEN promotion IS NULL THEN 1 ELSE 0 END) AS rows_no_promotion, ROUND(100 * SUM(CASE WHEN promotion IS NULL THEN 1 ELSE 0 END) / COUNT(*), 2) AS pct_no_promotion FROM `excel`.`records` ORDER BY source_table LIMIT 201",
+      "findings": [
+        "The reported percentage with no promotion (pct_no_promotion) is 0.0.",
+        "rows_no_promotion = 0 and total_rows = 918,843 in the provided aggregation.",
+        "Only one aggregated row was returned in the result.",
+        "The pct_no_promotion field is numeric and its value is exactly zero in the supplied statistics."
+      ],
+      "actions": [
+        "If you expected non-promoted sales, verify how 'no promotion' is defined and whether nulls or alternate flags count as 'no promotion'.",
+        "Check the query/filters that produced this aggregation to ensure no rows were excluded (for example, by date, channel, or promotion-flag conditions).",
+        "Run a row-level audit on a sample of sales the relevant the relevant records to confirm every record has a promotion value as implied by this result.",
+        "Re-run the aggregation across any other relevant datasets or sources if this result was intended to cover all sales data."
+      ],
+      "limitations": [
+        "The output is a single aggregated row and may not represent the entire underlying dataset or other sources.",
+        "The result does not show how 'no promotion' was defined or whether missing/unknown values were treated as promoted.",
+        "I cannot access external systems to validate completeness; conclusions are limited to the supplied aggregation.",
+        "Large-file analysis runs directly on an optimized Parquet copy (918,843 rows)."
+      ],
+      "sources": [
+        "sh_sales_enriched · data (Parquet)"
+      ],
+      "processing": "Processed with external Azure OpenAI.",
+      "validation": {
+        "label": "High",
+        "passed": 8,
+        "total": 8,
+        "not_passed": []
+      },
+      "performance": {
+        "ai_calls": 2,
+        "ai_ms": 13246.3,
+        "query_ms": 338.7,
+        "rows_returned": 1,
+        "total_ms": 15032.3,
+        "truncated": false
+      }
+    }
+  ]
+}

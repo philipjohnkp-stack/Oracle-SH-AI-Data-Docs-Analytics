@@ -1,0 +1,103 @@
+{
+  "method": "seasonal_naive",
+  "band_pct": 12.194475488631646,
+  "backtest": {
+    "seasonal_naive": {
+      "mape_total_pct": 12.194475488631646,
+      "mape_by_fold": [
+        8.98001133051835,
+        15.40893964674494
+      ],
+      "mape_by_channel_pct": {
+        "Direct Sales": 9.110304194349972,
+        "Partners": 19.88422824311551,
+        "Internet": 97.16426501273614
+      }
+    },
+    "naive_x_growth": {
+      "mape_total_pct": 11.081107847735783,
+      "mape_by_fold": [
+        13.165897319932874,
+        8.996318375538692
+      ],
+      "mape_by_channel_pct": {
+        "Direct Sales": 9.23963097522762,
+        "Partners": 34.09016893440365,
+        "Internet": 81.28283532904446
+      }
+    },
+    "sage_method": {
+      "mape_total_pct": 14.19382730538276,
+      "mape_by_fold": [
+        12.550766675442748,
+        15.836887935322771
+      ],
+      "mape_by_channel_pct": {
+        "Direct Sales": 7.6576217847185575,
+        "Partners": 23.992091254994754,
+        "Internet": 79.9547000162379
+      }
+    },
+    "share_x_trend": {
+      "mape_total_pct": 15.842754487926003,
+      "mape_by_fold": [
+        13.185203291984251,
+        18.500305683867754
+      ],
+      "mape_by_channel_pct": {
+        "Direct Sales": 7.735541508055327,
+        "Partners": 21.52268591936595,
+        "Internet": 77.44628284501047
+      }
+    }
+  },
+  "tele_sales_years_with_sales": [
+    2019
+  ],
+  "methods_within_2pts_of_best": [
+    "seasonal_naive",
+    "naive_x_growth"
+  ],
+  "implied_change_vs_2022": {
+    "seasonal_naive": 0.0,
+    "naive_x_growth": 0.598136797375133
+  },
+  "scenario_internet_h2_run_rate": {
+    "internet_2023": 7458972.32,
+    "total_2023": 28885937.64
+  },
+  "forecast_2023_by_channel": {
+    "Direct Sales": 13388435.360000001,
+    "Partners": 8038529.960000001,
+    "Internet": 6709496.66,
+    "Tele Sales": 0.0
+  },
+  "forecast_2023_monthly_total": [
+    2113709.13,
+    2103124.54,
+    2330263.77,
+    2379957.23,
+    2187022.11,
+    2355489.05,
+    2347845.35,
+    2428415.2800000003,
+    2419738.0,
+    2449167.91,
+    2474687.5,
+    2547042.1100000003
+  ],
+  "forecast_2023_total": 28136461.98,
+  "actual_2022_total": 28136461.98,
+  "sage_method_2023_by_channel_python": {
+    "Direct Sales": 12733119.52391651,
+    "Partners": 9320793.001421474,
+    "Internet": 11601753.651624987
+  },
+  "sage_reported_2023_by_channel": {
+    "Direct Sales": 12733119.53,
+    "Internet": 11601753.64,
+    "Partners": 9320793.0,
+    "Tele Sales": 416139.42
+  },
+  "growth_vs_2022_pct": 0.0
+}

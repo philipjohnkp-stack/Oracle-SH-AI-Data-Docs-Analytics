@@ -1,0 +1,58 @@
+{
+  "task": "forecast",
+  "sage_url": "http://127.0.0.1:8502",
+  "run_at": "2026-12-18T16:52:46-05:00",
+  "records": [
+    {
+      "question": "Forecast 2023 monthly sales by channel.",
+      "asked_at": "2026-12-18T16:52:45-05:00",
+      "seconds": 46.5,
+      "http_status": 200,
+      "answer": "Monthly forecasts for 2023 are provided for four channels; annual totals are Direct Sales $12,733,119.53, Internet $11,601,753.64, Partners $9,320,793.00, and Tele Sales $416,139.42.",
+      "report_id": "eecfff4824b04632adbf40a90c3cb668",
+      "title": "2023 Monthly Sales Forecast by Channel",
+      "sql": "WITH yearly AS (SELECT channel, CAST(year AS SIGNED) AS yr, SUM(amount_sold) AS year_amount FROM `excel`.`records` WHERE NOT year IS NULL AND year < 2023 GROUP BY channel, CAST(year AS SIGNED)), monthly AS (SELECT channel, CAST(year AS SIGNED) AS yr, CAST(month AS SIGNED) AS mon, SUM(amount_sold) AS month_amount FROM `excel`.`records` WHERE NOT year IS NULL AND year < 2023 GROUP BY channel, CAST(year AS SIGNED), CAST(month AS SIGNED)), season AS (SELECT m.channel, m.mon AS month, AVG(CASE WHEN y.year_amount > 0 THEN m.month_amount / y.year_amount END) AS season_share FROM monthly AS m JOIN yearly AS y ON m.channel = y.channel AND m.yr = y.yr GROUP BY m.channel, m.mon), growth AS (SELECT channel, AVG(CASE WHEN lag_amount > 0 THEN (year_amount / lag_amount - 1) END) AS avg_growth FROM (SELECT channel, yr, year_amount, LAG(year_amount) OVER (PARTITION BY channel ORDER BY yr) AS lag_amount FROM yearly) AS t GROUP BY channel), latest AS (SELECT y.channel, y.year_amount AS latest_amount FROM yearly AS y JOIN (SELECT channel, MAX(yr) AS maxy FROM yearly GROUP BY channel) AS m ON y.channel = m.channel AND y.yr = m.maxy), channels AS (SELECT DISTINCT channel FROM yearly), months AS (SELECT 1 AS month UNION ALL SELECT 2 UNION ALL SELECT 3 UNION ALL SELECT 4 UNION ALL SELECT 5 UNION ALL SELECT 6 UNION ALL SELECT 7 UNION ALL SELECT 8 UNION ALL SELECT 9 UNION ALL SELECT 10 UNION ALL SELECT 11 UNION ALL SELECT 12), channel_month AS (SELECT c.channel, m.month FROM channels AS c CROSS JOIN months AS m) SELECT cm.channel AS channel, cm.month AS month, ROUND((COALESCE(l.latest_amount, 0) * (1 + COALESCE(g.avg_growth, 0)) * COALESCE(s.season_share, 1.0 / 12)), 2) AS forecast_2023_amount FROM channel_month AS cm LEFT JOIN season AS s ON cm.channel = s.channel AND cm.month = s.month LEFT JOIN growth AS g ON cm.channel = g.channel LEFT JOIN latest AS l ON cm.channel = l.channel ORDER BY cm.channel, cm.month LIMIT 201",
+      "findings": [
+        "All 48 monthly forecasts (12 months × 4 channels) are present in the result.",
+        "Direct Sales is the largest channel by annual forecast ($12,733,119.53), followed by Internet ($11,601,753.64), Partners ($9,320,793.00), and Tele Sales ($416,139.42).",
+        "The single largest monthly forecast is Internet in month 9 ($1,358,595.88); Internet shows a pronounced increase in late year (months 8–12).",
+        "Direct Sales is relatively stable month-to-month (~$966k–$1.25M), while Partners are steady with a peak in month 10 ($890,490.06).",
+        "Tele Sales contributes minimally and irregularly, with a peak in month 10 ($59,726.93) and many months near ~$23k."
+      ],
+      "actions": [
+        "Prepare capacity, inventory, and digital support for the Internet channel in months 8–12 to handle the late-year peak.",
+        "Ensure Direct Sales staffing and fulfillment remain strong in early-year months where forecasts are higher (months 1–2).",
+        "Review Partner program activity driving the month-10 spike to determine if it can be replicated or optimized.",
+        "Evaluate Tele Sales ROI given its small annual contribution (~$416k) and consider reallocating spend if justified."
+      ],
+      "limitations": [
+        "Forecasts are model outputs with no method, confidence intervals, or historical accuracy provided; reliability cannot be assessed from the supplied data.",
+        "Months are numeric (1–12) with no explicit mapping to calendar month names; analysis assumes standard Jan–Dec ordering.",
+        "No currency, unit definitions, margins, transaction counts, or customer-segment details were supplied; financial interpretation is limited.",
+        "The result contains 48 aggregated rows; this may summarize underlying the relevant the relevant records and does not reveal the source population or aggregation rules.",
+        "Numbers in the written answer not found in the query result: 12,733,119.53, 11,601,753.64, 9,320,793.00, 416,139.42.",
+        "Large-file analysis runs directly on an optimized Parquet copy (918,843 rows)."
+      ],
+      "sources": [
+        "sh_sales_enriched · data (Parquet)"
+      ],
+      "processing": "Processed with external Azure OpenAI.",
+      "validation": {
+        "label": "Medium",
+        "passed": 7,
+        "total": 8,
+        "not_passed": [
+          "Summary accuracy: warn"
+        ]
+      },
+      "performance": {
+        "ai_calls": 2,
+        "ai_ms": 41253.6,
+        "query_ms": 1799.0,
+        "rows_returned": 48,
+        "total_ms": 45551.9,
+        "truncated": false
+      }
+    }
+  ]
+}
