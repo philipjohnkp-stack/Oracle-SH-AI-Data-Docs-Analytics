@@ -1,0 +1,110 @@
+{
+  "task": "customers",
+  "sage_url": "http://127.0.0.1:8502",
+  "run_at": "2026-12-18T16:49:49-05:00",
+  "records": [
+    {
+      "question": "Segment buyers by recency, frequency and spend; compare affinity-card holders.",
+      "asked_at": "2026-12-18T16:49:15-05:00",
+      "seconds": 40.6,
+      "http_status": 200,
+      "answer": "Affinity-card holders are concentrated in three specific RFM segments and, within those segments, show substantially lower average spend than non-affinity customers. Overall affinity-card holders represent about 940 of 7,059 customers (≈13.3%).",
+      "report_id": "12b5ed8d0a464045b40aef6ea46abe17",
+      "title": "RFM buyer segmentation and affinity-card comparison",
+      "sql": "WITH base AS (SELECT customer_id, days_since_last_purchase, purchases, spend, AFFINITY_CARD FROM `excel`.`records` WHERE NOT days_since_last_purchase IS NULL AND NOT purchases IS NULL AND NOT spend IS NULL), scored AS (SELECT *, 6 - NTILE(5) OVER (ORDER BY days_since_last_purchase ASC) AS r_score, NTILE(5) OVER (ORDER BY purchases DESC) AS f_score, NTILE(5) OVER (ORDER BY spend DESC) AS m_score FROM base) SELECT CONCAT('R', r_score, 'F', f_score, 'M', m_score) AS rfm_segment, r_score, f_score, m_score, COUNT(*) AS customers, ROUND(AVG(spend), 2) AS avg_spend, ROUND(AVG(purchases), 2) AS avg_purchases, ROUND(AVG(days_since_last_purchase), 2) AS avg_days_since_last_purchase, SUM(CASE WHEN NOT AFFINITY_CARD IS NULL THEN 1 ELSE 0 END) AS affinity_holders, ROUND(100.0 * SUM(CASE WHEN NOT AFFINITY_CARD IS NULL THEN 1 ELSE 0 END) / COUNT(*), 2) AS pct_affinity_holders, ROUND(AVG(CASE WHEN NOT AFFINITY_CARD IS NULL THEN spend END), 2) AS avg_spend_affinity_holders, ROUND(AVG(CASE WHEN AFFINITY_CARD IS NULL THEN spend END), 2) AS avg_spend_non_affinity_holders, 'Source 1' AS source_table FROM scored GROUP BY r_score, f_score, m_score ORDER BY r_score DESC, f_score DESC, m_score DESC LIMIT 200",
+      "findings": [
+        "All recorded affinity-card holders appear in three segments: R1F5M5 (703 holders; 95.26% of that segment, 738 customers), R2F5M5 (214 holders; 74.05% of 289 customers), and R3F5M5 (23 holders; 21.3% of 108 customers).",
+        "Total affinity-card holders in the dataset = 940; total customers = 7,059 → affinity-card penetration ≈ 13.3%.",
+        "In each of the three segments with affinity holders, affinity holders have much lower average spend than non-affinity holders: R1F5M5 (394.63 vs 1,588.28; -1,193.65), R2F5M5 (355.17 vs 1,503.41; -1,148.24), R3F5M5 (570.53 vs 1,542.09; -971.56).",
+        "Highest average spend segments overall are (by avg_spend): R1F1M1 = 50,366.45 (70 customers), R4F1M1 = 38,172.71 (224 customers), R5F1M1 = 37,703.03 (291 customers).",
+        "Largest customer counts by segment: R1F5M5 = 738 customers, R5F1M1 = 291 customers, R4F1M1 = 224 customers."
+      ],
+      "actions": [
+        "Investigate the affinity program uptake and benefit structure in R1F5M5/R2F5M5/R3F5M5 since affinity holders in those segments spend materially less than non-holders—confirm whether card benefits or enrollment criteria align with high-value behavior.",
+        "Consider targeted outreach to high average-spend non-affinity segments (e.g., R1F1M1, R4F1M1, R5F1M1) to test whether affinity enrollment and benefits increase retention or spend.",
+        "Validate and complete affinity-holder spend metrics across segments (only 3 of 95 segments report avg_spend_affinity_holders) before making broad program-level decisions.",
+        "Prioritize analysis of recency patterns: affinity holders are concentrated in the high-frequency/high-monetary F5M5 group but span recency scores R1–R3; examine lifecycle/engagement differences by recency within F5M5."
+      ],
+      "limitations": [
+        "avg_spend_affinity_holders is present for only 3 of 95 segments (92 segments missing that value), so comparisons are limited to those segments and not generalizable across the population.",
+        "Affinity-holder counts are heavily concentrated in three segments; observed differences may reflect segment composition rather than program effects—evidence is insufficient to claim causation.",
+        "The result is a summarized view (95 result rows, total customers 7,059); row count may not reflect the underlying full data model or additional cross-segment relationships.",
+        "Segment labels and scoring direction/definitions are not provided here, so interpretation assumes labels identify mutually exclusive RFM groups but does not assume score meaning beyond the presented labels.",
+        "AFFINITY CARD is blank in 6,119 of 7,059 rows. Totals and ratios that use these values leave those rows out.",
+        "Numbers in the written answer not found in the query result: -1,193.65, -1,148.24, -971.56.",
+        "Large-file analysis runs directly on an optimized Parquet copy (7,059 rows)."
+      ],
+      "sources": [
+        "sh_customers · data (Parquet)"
+      ],
+      "processing": "Processed with external Azure OpenAI.",
+      "validation": {
+        "label": "Medium",
+        "passed": 5,
+        "total": 8,
+        "not_passed": [
+          "Null values: warn",
+          "Outliers: warn",
+          "Summary accuracy: warn"
+        ]
+      },
+      "performance": {
+        "ai_calls": 2,
+        "ai_ms": 38887.4,
+        "query_ms": 851.0,
+        "rows_returned": 95,
+        "total_ms": 40307.0,
+        "truncated": false
+      }
+    },
+    {
+      "question": "Average spend and number of purchases for affinity-card holders vs non-holders.",
+      "asked_at": "2026-12-18T16:49:49-05:00",
+      "seconds": 33.7,
+      "http_status": 200,
+      "answer": "Affinity-card holders have an average spend of 356.93 and average purchases of 2.94 (223 customers); explicit non-holders have an average spend of 400.22 and average purchases of 3.00 (717 customers). A large 'Unknown (missing AFFINITY_CARD)' group (6,119 customers) shows much higher averages (15,989.42 spend; 149.7 purchases) and dominates total spend and purchases.",
+      "report_id": "582e4774446b4877b09d91b642568dea",
+      "title": "Average spend and purchases: affinity holders vs non-holders",
+      "sql": "SELECT CASE WHEN AFFINITY_CARD = 1 THEN 'Affinity holder' WHEN AFFINITY_CARD = 0 THEN 'No affinity card' WHEN AFFINITY_CARD IS NULL THEN 'Unknown (missing AFFINITY_CARD)' ELSE 'Other AFFINITY_CARD value' END AS affinity_status, COUNT(*) AS customers, ROUND(AVG(spend), 2) AS avg_spend, ROUND(AVG(purchases), 2) AS avg_purchases, ROUND(SUM(spend), 2) AS total_spend, ROUND(SUM(purchases), 2) AS total_purchases FROM `excel`.`records` GROUP BY affinity_status ORDER BY customers DESC LIMIT 201",
+      "findings": [
+        "Affinity holder group: 223 customers; average spend 356.93; average purchases 2.94; total spend 79,594.45; total purchases 655.",
+        "No affinity card group: 717 customers; average spend 400.22; average purchases 3.00; total spend 286,960.51; total purchases 2,149.",
+        "Unknown (missing AFFINITY_CARD): 6,119 customers; average spend 15,989.42; average purchases 149.70; total spend 97,839,276.25; total purchases 916,039.",
+        "The 'Unknown' group accounts for about 99.63% of the combined total spend and about 99.71% of combined total purchases in these results, so it dominates the aggregated totals.",
+        "Average spend and average purchase counts for documented holders vs documented non-holders are similar (356.93 vs 400.22 spend; 2.94 vs 3.00 purchases)."
+      ],
+      "actions": [
+        "Investigate and resolve the 'Unknown (missing AFFINITY_CARD)' the relevant the relevant records to determine whether they should be assigned a status or excluded; re-run the comparison after data correction.",
+        "Validate aggregation logic and time window to confirm the very large averages in the Unknown group are expected and not an artifact.",
+        "If corrected data still shows similar averages between documented holders and non-holders, consider analyzing other behavioral or demographic segments for differentiation.",
+        "Report results both including and excluding the Unknown group to stakeholders so comparisons are not biased by the dominant missing-status segment."
+      ],
+      "limitations": [
+        "A large portion of spend and purchases are in the 'Unknown (missing AFFINITY_CARD)' category, which materially affects comparisons between documented holders and non-holders.",
+        "The dataset provides no time window or business-unit context for the spend and purchase amounts; interpretation depends on those definitions.",
+        "Result rows are aggregated summaries; the reported row count does not necessarily reflect the full underlying population.",
+        "Values and labels were provided as-is; further verification of data quality and label meaning is required before making definitive business decisions.",
+        "AFFINITY CARD is blank in 6,119 of 7,059 rows. Totals and ratios that use these values leave those rows out.",
+        "Large-file analysis runs directly on an optimized Parquet copy (7,059 rows)."
+      ],
+      "sources": [
+        "sh_customers · data (Parquet)"
+      ],
+      "processing": "Processed with external Azure OpenAI.",
+      "validation": {
+        "label": "High",
+        "passed": 8,
+        "total": 8,
+        "not_passed": []
+      },
+      "performance": {
+        "ai_calls": 2,
+        "ai_ms": 32683.6,
+        "query_ms": 394.2,
+        "rows_returned": 3,
+        "total_ms": 33525.8,
+        "truncated": false
+      }
+    }
+  ]
+}

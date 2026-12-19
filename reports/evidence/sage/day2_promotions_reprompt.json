@@ -1,0 +1,59 @@
+{
+  "task": "day2_promotions_reprompt",
+  "run_at": "2026-12-18T17:46:15-05:00",
+  "records": [
+    {
+      "question": "Compare sales rows where promotion = 'No promotion' with all other rows: share of rows (%) and average amount_sold per row for each group.",
+      "asked_at": "2026-12-18T17:46:14-05:00",
+      "seconds": 105.3,
+      "http_status": 200,
+      "answer": "No promotion rows = 887,837 (96.63%) with average amount_sold per row = 106.44; Other rows = 31,006 (3.37%) with average amount_sold per row = 119.37.",
+      "report_id": "277116f0da2f441bb9cb278f084a060b",
+      "title": "No promotion vs Other rows — share and average amount_sold",
+      "sql": "SELECT CASE WHEN promotion = 'No promotion' THEN 'No promotion' ELSE 'Other rows' END AS promotion_group, COUNT(*) AS row_count, ROUND(100.0 * COUNT(*) / (SELECT COUNT(*) FROM `excel`.`records`), 2) AS row_share_pct, ROUND(SUM(amount_sold) / COUNT(*), 2) AS avg_amount_sold_per_row FROM `excel`.`records` GROUP BY promotion_group ORDER BY row_share_pct DESC LIMIT 201",
+      "findings": [
+        "No promotion: 887,837 rows (96.63% of the result) with average amount_sold per row = 106.44.",
+        "Other rows: 31,006 rows (3.37% of the result) with average amount_sold per row = 119.37.",
+        "Total rows in the result = 918,843 (sum of both groups).",
+        "Difference in averages: Other rows are 12.93 higher per row than No promotion, which is about a 12.15% increase relative to No promotion."
+      ],
+      "actions": [
+        "Confirm how 'promotion' and the 'Other rows' group are defined and the time range covered so comparisons are apples-to-apples.",
+        "Obtain per-row distribution (variance, counts by segment) and run a statistical test to assess whether the 12.93 difference is significant.",
+        "Break the comparison down by product, channel, and time period to see where the higher average for Other rows is concentrated.",
+        "If the difference holds and is economically meaningful, design controlled experiments or targeted offers to test whether replicating Other-rows conditions increases average amount_sold."
+      ],
+      "limitations": [
+        "The result does not include definitions for promotion groups or the time range, which materially affects interpretation.",
+        "Units or currency for amount_sold are not provided in the result.",
+        "The output is aggregated; reported row counts may not represent the underlying dataset's full population.",
+        "No measures of dispersion or confidence intervals are present, so statistical significance cannot be determined from these numbers alone.",
+        "Numbers in the written answer not found in the query result: 12.93.",
+        "Large-file analysis runs directly on an optimized Parquet copy (918,843 rows)."
+      ],
+      "sources": [
+        "sh_sales_enriched · data (Parquet)"
+      ],
+      "processing": "Processed with external Azure OpenAI.",
+      "validation": {
+        "label": "Medium",
+        "passed": 6,
+        "total": 8,
+        "not_passed": [
+          "Summary accuracy: warn",
+          "Query performance: warn"
+        ]
+      },
+      "performance": {
+        "ai_calls": 2,
+        "ai_ms": 21040.7,
+        "query_ms": 49701.3,
+        "rows_returned": 2,
+        "total_ms": 102941.1,
+        "truncated": false
+      },
+      "reprompt_of": "Share of rows and average ticket with vs without a promotion.",
+      "reprompt_reason": "First prompt returned HTTP 422 (Sage could not plan the query); reworded by the analyst to name the promotion column value."
+    }
+  ]
+}

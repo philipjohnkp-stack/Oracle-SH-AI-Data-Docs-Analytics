@@ -1,0 +1,35 @@
+{
+  "task": "sql_assistant",
+  "sage_url": "http://127.0.0.1:8502",
+  "run_at": "2026-12-18T16:49:56-05:00",
+  "records": [
+    {
+      "question": "Write DuckDB SQL for yearly growth with LAG(): table sales(time_id DATE, amount_sold DECIMAL). Return year, total amount and growth % vs the previous year.",
+      "asked_at": "2026-12-18T16:49:56-05:00",
+      "seconds": 6.9,
+      "http_status": 200,
+      "answer": "This is general SQL help — no database or workbook is connected to this conversation. Below is a DuckDB SQL pattern you can run against your own data to compute yearly totals and year-over-year growth using LAG().\n\nExplanation: 1) Aggregate by year, 2) use LAG() over the ordered years to get the prior-year total, 3) compute growth% = (this - prior) / prior * 100. Use NULLIF to avoid divide-by-zero and ROUND to format.\n\nSQL:\nWITH yearly AS (\n  SELECT\n    CAST(EXTRACT(year FROM time_id) AS INTEGER) AS year,\n    SUM(amount_sold) AS total_amount\n  FROM sales\n  GROUP BY year\n)\nSELECT\n  year,\n  total_amount,\n  ROUND(\n    100.0 * (total_amount - LAG(total_amount) OVER (ORDER BY year))\n    / NULLIF(LAG(total_amount) OVER (ORDER BY year), 0),\n    2\n  ) AS growth_pct\nFROM yearly\nORDER BY year;\n\nNotes:\n- The first year will have NULL growth_pct because there is no prior year.\n- If you prefer 0 or a text label instead of NULL when prior total is missing or zero, wrap the expression in COALESCE or a CASE to substitute a value.",
+      "report_id": "2518441d2edf465caad35a2bf4bc4a09",
+      "title": "Sage answer",
+      "sql": null,
+      "findings": [],
+      "actions": [],
+      "limitations": [],
+      "sources": [],
+      "processing": null,
+      "validation": {
+        "label": "Not applicable",
+        "passed": 0,
+        "total": 0,
+        "not_passed": [
+          "Data checks: info"
+        ]
+      },
+      "performance": {
+        "ai_calls": 1,
+        "ai_ms": 6638.7,
+        "total_ms": 6708.3
+      }
+    }
+  ]
+}

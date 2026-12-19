@@ -7,3 +7,6 @@ rank_bm25>=0.2.2
 beautifulsoup4>=4.12
 streamlit>=1.40
 jupyter
+sqlglot>=30.0          # re-executes Sage Pilot's MySQL-style SQL on DuckDB (src/check_results.py)
+requests>=2.32         # Sage Pilot local API client (src/sage_client.py)
+python-pptx>=1.0       # slide deck (src/build_deck.py)

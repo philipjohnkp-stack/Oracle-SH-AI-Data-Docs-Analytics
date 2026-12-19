@@ -1,0 +1,310 @@
+{
+  "task": "day2",
+  "sage_url": "http://127.0.0.1:8502",
+  "run_at": "2026-12-18T16:48:34-05:00",
+  "records": [
+    {
+      "question": "Total amount by year and the growth % vs the previous year.",
+      "asked_at": "2026-12-18T16:46:14-05:00",
+      "seconds": 32.9,
+      "http_status": 200,
+      "answer": "Totals by year: 2019 = 24083914.95 (no prior-year comparison), 2020 = 22219947.66 (-7.74% vs 2019), 2021 = 23765506.62 (+6.96% vs 2020), 2022 = 28136461.98 (+18.39% vs 2021). The four-year aggregate is 98205831.21 and 2022 shows the largest year-over-year increase.",
+      "report_id": "bc2a2a40889a4f5592c351406ad0841f",
+      "title": "Total amount by year and year-over-year growth",
+      "sql": "WITH yearly AS (SELECT year, SUM(amount_sold) AS total_amount FROM excel.records WHERE NOT year IS NULL GROUP BY year) SELECT year AS year, ROUND(total_amount, 2) AS total_amount, ROUND((total_amount - LAG(total_amount) OVER (ORDER BY year)) / NULLIF(LAG(total_amount) OVER (ORDER BY year), 0) * 100, 2) AS growth_pct_vs_prev_year FROM yearly ORDER BY year LIMIT 201",
+      "findings": [
+        "2019 total: 24083914.95 (growth vs previous year not available).",
+        "2020 total: 22219947.66, a -7.74% change versus 2019.",
+        "2021 total: 23765506.62, a +6.96% change versus 2020.",
+        "2022 total: 28136461.98, a +18.39% change versus 2021 and the highest single-year total in the set.",
+        "Aggregate total across the four reported years: 98205831.21.",
+        "Trend: rising, about +1,370,320.00 per period (+16.8% from 2019 to 2022); fit R² 0.49. If the trend continues: 2023: 27,977,257.82, 2024: 29,347,577.82, 2025: 30,717,897.83. This is a simple statistical projection, not a guarantee."
+      ],
+      "actions": [
+        "Investigate drivers behind the strong increase in 2022 (+18.39%) to identify repeatable factors or one-time events.",
+        "Analyze causes of the 2020 decline (-7.74%) to determine if risks persist or were transient.",
+        "Confirm the definition and units/currency used for 'total amount' and the method used to calculate year-over-year growth.",
+        "Monitor year-to-date data beyond 2022 to see whether the 2022 increase represents a sustained trend."
+      ],
+      "limitations": [
+        "Growth is not available for 2019 (no prior-year comparison provided).",
+        "The result covers only 2019–2022; longer-term trends cannot be assessed from these four years alone.",
+        "No metadata provided about units/currency or how 'total amount' and growth were computed.",
+        "The four result rows are aggregated values and may summarize many underlying the relevant the relevant records; the row count does not indicate the underlying dataset size.",
+        "Insufficient evidence in the supplied results to attribute causes for increases or decreases—additional operational or contextual data is required.",
+        "Large-file analysis runs directly on an optimized Parquet copy (918,843 rows)."
+      ],
+      "sources": [
+        "sh_sales_enriched · data (Parquet)"
+      ],
+      "processing": "Processed with external Azure OpenAI.",
+      "validation": {
+        "label": "High",
+        "passed": 6,
+        "total": 9,
+        "not_passed": [
+          "Null values: warn",
+          "Query performance: warn",
+          "Forecast reliability: warn"
+        ]
+      },
+      "performance": {
+        "ai_calls": 2,
+        "ai_ms": 23526.9,
+        "query_ms": 2855.5,
+        "rows_returned": 4,
+        "total_ms": 32627.7,
+        "truncated": false
+      }
+    },
+    {
+      "question": "Sales by channel with % share of total sales.",
+      "asked_at": "2026-12-18T16:46:32-05:00",
+      "seconds": 18.4,
+      "http_status": 200,
+      "answer": "Direct Sales: $57,875,260.60 (58.93%); Partners: $26,346,342.32 (26.83%); Internet: $13,706,802.03 (13.96%); Tele Sales: $277,426.26 (0.28%). Reported total = $98,205,831.21.",
+      "report_id": "541915a88242428f9d407fb0c0736cc6",
+      "title": "Sales by Channel and Share",
+      "sql": "SELECT channel AS channel, ROUND(SUM(amount_sold), 2) AS total_sales, ROUND(100 * SUM(amount_sold) / (SELECT SUM(amount_sold) FROM excel.records), 2) AS pct_share FROM excel.records GROUP BY channel ORDER BY total_sales DESC LIMIT 200",
+      "findings": [
+        "Direct Sales is the largest channel with $57,875,260.60 (58.93%).",
+        "Partners is the second-largest channel with $26,346,342.32 (26.83%).",
+        "Internet contributes $13,706,802.03 (13.96%).",
+        "Tele Sales contributes $277,426.26 (0.28%) and is a very small share of total.",
+        "The channel shares sum to 100% and the reported total sales across channels is $98,205,831.21."
+      ],
+      "actions": [
+        "Confirm the currency and time period covered before making budget or performance decisions.",
+        "Evaluate Direct Sales and Partners for continued investment given they account for 85.76% of sales (58.93% + 26.83%).",
+        "Assess the cost-effectiveness and role of Tele Sales given its 0.28% contribution.",
+        "Consider investigating growth or conversion opportunities in the Internet channel given its mid-level share."
+      ],
+      "limitations": [
+        "Currency and reporting period are not provided; amounts may not be comparable across reports.",
+        "These rows are an aggregated result set; the returned row count may not reflect the underlying data population.",
+        "No cost, margin, or volume information is available, so profitability cannot be assessed.",
+        "No historical or trend context is provided to indicate whether shares are stable or changing.",
+        "Large-file analysis runs directly on an optimized Parquet copy (918,843 rows)."
+      ],
+      "sources": [
+        "sh_sales_enriched · data (Parquet)"
+      ],
+      "processing": "Processed with external Azure OpenAI.",
+      "validation": {
+        "label": "High",
+        "passed": 8,
+        "total": 8,
+        "not_passed": []
+      },
+      "performance": {
+        "ai_calls": 2,
+        "ai_ms": 16387.1,
+        "query_ms": 348.2,
+        "rows_returned": 4,
+        "total_ms": 18344.9,
+        "truncated": false
+      }
+    },
+    {
+      "question": "Sales by category with % share of total sales.",
+      "asked_at": "2026-12-18T16:47:02-05:00",
+      "seconds": 30.4,
+      "http_status": 200,
+      "answer": "Reported sales by category: Baseball — 31,163,988.41 (31.73%); Golf — 20,647,605.60 (21.02%); Soccer / Football — 17,961,865.90 (18.29%); Tennis — 14,597,515.62 (14.86%); Cricket — 13,834,855.68 (14.09%). Total across these rows: 98,205,831.21; percentage shares sum to 99.99%.",
+      "report_id": "62428d61e0f342e4afc957a878d84ff1",
+      "title": "Sales by Category and Percentage Share",
+      "sql": "SELECT COALESCE(category, '(blank)') AS category, ROUND(SUM(amount_sold), 2) AS total_sales, ROUND(100.0 * SUM(amount_sold) / NULLIF((SELECT SUM(amount_sold) FROM `excel`.`records`), 0), 2) AS pct_share, 'Source 1' AS source_table FROM `excel`.`records` GROUP BY category ORDER BY total_sales DESC LIMIT 200",
+      "findings": [
+        "Baseball is the largest category at 31,163,988.41, representing 31.73% of the reported sales for these rows.",
+        "Golf is the second-largest category at 20,647,605.60 (21.02%).",
+        "Soccer / Football is third at 17,961,865.90 (18.29%); Tennis and Cricket are close to each other at 14.86% and 14.09%, respectively.",
+        "Top two categories (Baseball + Golf) together account for 52.75% of the reported sales in these rows.",
+        "The sum of reported sales for these five rows is 98,205,831.21 and the reported percentage shares total 99.99% (0.01 percentage point short of 100%)."
+      ],
+      "actions": [
+        "Investigate drivers of Baseball and Golf performance (e.g., marketing, pricing, inventory) to sustain or optimize revenue from the top categories.",
+        "Assess growth opportunities for mid/low-share categories (Soccer/Football, Tennis, Cricket) such as targeted promotions or assortment changes.",
+        "Confirm whether these five categories represent the full portfolio or only a subset before making portfolio-level decisions.",
+        "Reconcile the 0.01 percentage-point gap and validate rounding/aggregation rules used to compute percent shares."
+      ],
+      "limitations": [
+        "The result includes only the five categories returned; it may not represent the full product set or total company sales.",
+        "No time period or currency unit was supplied with the results, limiting temporal and monetary interpretation.",
+        "Percentages sum to 99.99% (0.01 pp short of 100%), indicating minor rounding or aggregation differences.",
+        "The reported result-row count (5) is not necessarily the underlying dataset population; aggregates may summarize additional the relevant the relevant records.",
+        "Numbers in the written answer not found in the query result: 0.01.",
+        "Large-file analysis runs directly on an optimized Parquet copy (918,843 rows)."
+      ],
+      "sources": [
+        "sh_sales_enriched · data (Parquet)"
+      ],
+      "processing": "Processed with external Azure OpenAI.",
+      "validation": {
+        "label": "Medium",
+        "passed": 7,
+        "total": 8,
+        "not_passed": [
+          "Summary accuracy: warn"
+        ]
+      },
+      "performance": {
+        "ai_calls": 3,
+        "ai_ms": 27989.2,
+        "query_ms": 460.7,
+        "rows_returned": 5,
+        "total_ms": 30199.2,
+        "truncated": false
+      }
+    },
+    {
+      "question": "Sales by region with % share of total sales.",
+      "asked_at": "2026-12-18T16:47:21-05:00",
+      "seconds": 18.3,
+      "http_status": 200,
+      "answer": "Americas: 55,647,981.76 (56.66%); Europe: 28,319,579.56 (28.84%); Asia: 10,274,801.98 (10.46%); Oceania: 3,962,564.08 (4.03%); Middle East: 903.83 (0.0%). Reported total sales (sum) = 98,205,831.21.",
+      "report_id": "034f891517d9492bb5179bc91e7b0108",
+      "title": "Sales by Region with Percentage Share",
+      "sql": "SELECT `region` AS region, ROUND(SUM(`amount_sold`), 2) AS total_sales, ROUND(100 * SUM(`amount_sold`) / (SELECT SUM(`amount_sold`) FROM `excel`.`records`), 2) AS pct_share_of_total FROM `excel`.`records` GROUP BY `region` ORDER BY SUM(`amount_sold`) DESC LIMIT 201",
+      "findings": [
+        "Americas is the largest region by sales at 55,647,981.76, representing 56.66% of the reported total.",
+        "Europe is the second-largest at 28,319,579.56 (28.84%).",
+        "Asia contributes 10,274,801.98 (10.46%) and Oceania 3,962,564.08 (4.03%).",
+        "Middle East shows 903.83 and a reported share of 0.0% (share rounded to one decimal).",
+        "The region percentage column sums to 99.99%, indicating minor rounding differences versus 100%."
+      ],
+      "actions": [
+        "Prioritize performance monitoring and resource allocation for Americas and Europe given their combined ~85.5% share of reported sales.",
+        "Investigate data quality, reporting thresholds, or market conditions for the Middle East entry to explain the very small reported sales.",
+        "Assess growth opportunities in Asia and Oceania relative to their current shares and strategic targets.",
+        "Confirm aggregation method and rounding rules used to produce the percentages before making distribution decisions."
+      ],
+      "limitations": [
+        "Values are from the supplied result set and reflect aggregated rows; underlying transaction counts or time periods are not provided.",
+        "Units or currency are not specified in the data and were not inferred.",
+        "The percentage column rounds values (total of percentages = 99.99%), so small rounding discrepancies exist.",
+        "No causal factors, time context, or population coverage are available, so business causes or trends cannot be determined from this output alone.",
+        "Large-file analysis runs directly on an optimized Parquet copy (918,843 rows)."
+      ],
+      "sources": [
+        "sh_sales_enriched · data (Parquet)"
+      ],
+      "processing": "Processed with external Azure OpenAI.",
+      "validation": {
+        "label": "High",
+        "passed": 8,
+        "total": 8,
+        "not_passed": []
+      },
+      "performance": {
+        "ai_calls": 2,
+        "ai_ms": 15991.9,
+        "query_ms": 605.2,
+        "rows_returned": 5,
+        "total_ms": 17710.9,
+        "truncated": false
+      }
+    },
+    {
+      "question": "Top 5 countries by amount.",
+      "asked_at": "2026-12-18T16:47:45-05:00",
+      "seconds": 23.7,
+      "http_status": 200,
+      "answer": "Top 5 countries by total amount are: United States of America — 52,910,773.15; Germany — 9,210,129.22; Japan — 7,207,880.09; United Kingdom — 6,393,762.94; Italy — 4,854,505.28. Combined total for these five countries is 80,577,050.68.",
+      "report_id": "0f7d8caa4c3749b6932cb1a8f97761b4",
+      "title": "Top 5 countries by total amount",
+      "sql": "SELECT country AS country, ROUND(SUM(amount_sold), 2) AS total_amount, 'Source 1' AS source_table FROM `excel`.`records` WHERE NOT country IS NULL GROUP BY country ORDER BY SUM(amount_sold) DESC LIMIT 5",
+      "findings": [
+        "Combined total of the five countries = 80,577,050.68 (as reported).",
+        "The United States of America accounts for about 65.7% of that five-country total (52,910,773.15 / 80,577,050.68).",
+        "The top three countries (United States, Germany, Japan) together account for about 86.0% of the five-country total.",
+        "Reported central tendency for these five values: mean ≈ 16,115,410.14 and median = 7,207,880.09 (from the supplied statistics)."
+      ],
+      "actions": [
+        "Confirm the currency/unit for the reported amounts before downstream use.",
+        "Validate whether these five rows are an aggregated summary of a larger dataset (if so, obtain the underlying transaction-level data to analyze drivers).",
+        "Drill into the United States the relevant the relevant records to identify concentration drivers and any risk or opportunity tied to that large share."
+      ],
+      "limitations": [
+        "The result contains exactly five aggregated rows; this may summarize many underlying the relevant the relevant records and is not necessarily the full population.",
+        "No currency or unit was provided in the result, so monetary interpretation is incomplete without that context.",
+        "Source detail is summarized in the result but full original source identifiers or dataset provenance are not included here.",
+        "Large-file analysis runs directly on an optimized Parquet copy (918,843 rows)."
+      ],
+      "sources": [
+        "sh_sales_enriched · data (Parquet)"
+      ],
+      "processing": "Processed with external Azure OpenAI.",
+      "validation": {
+        "label": "High",
+        "passed": 8,
+        "total": 8,
+        "not_passed": []
+      },
+      "performance": {
+        "ai_calls": 2,
+        "ai_ms": 20851.2,
+        "query_ms": 561.3,
+        "rows_returned": 5,
+        "total_ms": 23600.3,
+        "truncated": false
+      }
+    },
+    {
+      "question": "Profit and margin % by category.",
+      "asked_at": "2026-12-18T16:48:12-05:00",
+      "seconds": 27.0,
+      "http_status": 200,
+      "answer": "Baseball leads in total profit (6421817.14) with a 20.84% margin; Soccer / Football has the highest margin (25.28%) with profit 4540556.0. Total profit across these five categories is 20121994.87.",
+      "report_id": "27dad5a75057483182753b13449dd5d1",
+      "title": "Profit and Margin by Category",
+      "sql": "SELECT category, ROUND(SUM(profit), 2) AS total_profit, ROUND(SUM(profit) / NULLIF(SUM(CASE WHEN NOT profit IS NULL THEN amount_sold END), 0) * 100, 2) AS margin_pct FROM `excel`.`records` WHERE NOT category IS NULL GROUP BY category ORDER BY total_profit DESC LIMIT 200",
+      "findings": [
+        "Baseball — profit 6421817.14; margin 20.84% (largest profit among the five categories).",
+        "Soccer / Football — profit 4540556.0; margin 25.28% (highest margin percentage).",
+        "Golf — profit 4396834.74; margin 21.30% (second-largest profit and above the mean margin).",
+        "Tennis — profit 2167846.04; margin 14.85% (lowest profit and lowest margin).",
+        "Aggregate across returned categories: total profit 20121994.87; mean margin 20.21%."
+      ],
+      "actions": [
+        "Review Baseball performance to protect and potentially grow the largest profit contribution (pricing, assortment, promotion), while confirming the underlying drivers before acting.",
+        "Analyze why Soccer / Football achieves the highest margin to determine whether successful practices can be replicated in other categories.",
+        "Investigate Tennis for margin improvement opportunities (cost structure, pricing, or product mix) given its relatively low margin and profit.",
+        "Obtain supporting data (sales volume, cost breakdown, time period, and currency) to validate findings and prioritize interventions."
+      ],
+      "limitations": [
+        "No time period or currency specified; amounts lack temporal and monetary context.",
+        "Only five category rows are returned; this may not represent the full product set or complete dataset.",
+        "No sales-volume or cost-component detail provided, so drivers of profit and margin cannot be determined from these results alone.",
+        "Result-row count is 5; that count is not necessarily the underlying table's population.",
+        "Data quality, exclusions, or aggregation logic are not provided and could materially affect interpretation.",
+        "profit is blank in 2,804 of 918,843 rows. Totals and ratios that use these values leave those rows out.",
+        "Large-file analysis runs directly on an optimized Parquet copy (918,843 rows)."
+      ],
+      "sources": [
+        "sh_sales_enriched · data (Parquet)"
+      ],
+      "processing": "Processed with external Azure OpenAI.",
+      "validation": {
+        "label": "High",
+        "passed": 8,
+        "total": 8,
+        "not_passed": []
+      },
+      "performance": {
+        "ai_calls": 2,
+        "ai_ms": 25201.5,
+        "query_ms": 201.2,
+        "rows_returned": 5,
+        "total_ms": 26969.1,
+        "truncated": false
+      }
+    },
+    {
+      "question": "Share of rows and average ticket with vs without a promotion.",
+      "asked_at": "2026-12-18T16:48:34-05:00",
+      "seconds": 22.4,
+      "http_status": 422,
+      "error": "I couldn't retrieve that information safely. Please be more specific or check database access."
+    }
+  ]
+}

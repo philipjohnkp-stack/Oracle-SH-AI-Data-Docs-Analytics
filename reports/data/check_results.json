@@ -1,0 +1,759 @@
+{
+  "A_analysis": {
+    "checks": 73,
+    "matched": 73,
+    "items": [
+      {
+        "check": "revenue",
+        "reported": 98205831.21001767,
+        "truth": 98205831.21,
+        "result": "MATCH"
+      },
+      {
+        "check": "sales rows",
+        "reported": 918843,
+        "truth": 918843.0,
+        "result": "MATCH"
+      },
+      {
+        "check": "profit (costed rows)",
+        "reported": 20121994.87000612,
+        "truth": 20121994.87,
+        "result": "MATCH"
+      },
+      {
+        "check": "margin % (costed rows)",
+        "reported": 20.5663774725669,
+        "truth": 20.5664,
+        "result": "MATCH"
+      },
+      {
+        "check": "uncosted rows (DQ-04)",
+        "reported": 2804,
+        "truth": 2804.0,
+        "result": "MATCH"
+      },
+      {
+        "check": "buyers",
+        "reported": 7059,
+        "truth": 7059.0,
+        "result": "MATCH"
+      },
+      {
+        "check": "revenue 2019",
+        "reported": 24083914.949998185,
+        "truth": 24083914.95,
+        "result": "MATCH"
+      },
+      {
+        "check": "revenue 2020",
+        "reported": 22219947.660000872,
+        "truth": 22219947.66,
+        "result": "MATCH"
+      },
+      {
+        "check": "growth % 2020",
+        "reported": -7.739469657932229,
+        "truth": -7.7395,
+        "result": "MATCH"
+      },
+      {
+        "check": "revenue 2021",
+        "reported": 23765506.61999973,
+        "truth": 23765506.62,
+        "result": "MATCH"
+      },
+      {
+        "check": "growth % 2021",
+        "reported": 6.955727275546586,
+        "truth": 6.9557,
+        "result": "MATCH"
+      },
+      {
+        "check": "revenue 2022",
+        "reported": 28136461.980000164,
+        "truth": 28136461.98,
+        "result": "MATCH"
+      },
+      {
+        "check": "growth % 2022",
+        "reported": 18.392014232602484,
+        "truth": 18.392,
+        "result": "MATCH"
+      },
+      {
+        "check": "channel Direct Sales revenue",
+        "reported": 57875260.599994615,
+        "truth": 57875260.6,
+        "result": "MATCH"
+      },
+      {
+        "check": "channel Direct Sales share %",
+        "reported": 58.93261111576864,
+        "truth": 58.9326,
+        "result": "MATCH"
+      },
+      {
+        "check": "channel Direct Sales margin %",
+        "reported": 21.228790752090482,
+        "truth": 21.2288,
+        "result": "MATCH"
+      },
+      {
+        "check": "channel Partners revenue",
+        "reported": 26346342.320000295,
+        "truth": 26346342.32,
+        "result": "MATCH"
+      },
+      {
+        "check": "channel Partners share %",
+        "reported": 26.82767611188328,
+        "truth": 26.8277,
+        "result": "MATCH"
+      },
+      {
+        "check": "channel Partners margin %",
+        "reported": 19.74777244904581,
+        "truth": 19.7478,
+        "result": "MATCH"
+      },
+      {
+        "check": "channel Internet revenue",
+        "reported": 13706802.030000275,
+        "truth": 13706802.03,
+        "result": "MATCH"
+      },
+      {
+        "check": "channel Internet share %",
+        "reported": 13.957218080758144,
+        "truth": 13.9572,
+        "result": "MATCH"
+      },
+      {
+        "check": "channel Internet margin %",
+        "reported": 19.334882738003763,
+        "truth": 19.3349,
+        "result": "MATCH"
+      },
+      {
+        "check": "channel Tele Sales revenue",
+        "reported": 277426.26000000205,
+        "truth": 277426.26,
+        "result": "MATCH"
+      },
+      {
+        "check": "channel Tele Sales share %",
+        "reported": 0.2824946915899289,
+        "truth": 0.2825,
+        "result": "MATCH"
+      },
+      {
+        "check": "category Baseball revenue",
+        "reported": 31163988.410002667,
+        "truth": 31163988.41,
+        "result": "MATCH"
+      },
+      {
+        "check": "category Baseball share %",
+        "reported": 31.73333805745358,
+        "truth": 31.7333,
+        "result": "MATCH"
+      },
+      {
+        "check": "category Baseball margin %",
+        "reported": 20.83580470982868,
+        "truth": 20.8358,
+        "result": "MATCH"
+      },
+      {
+        "check": "category Golf revenue",
+        "reported": 20647605.60000012,
+        "truth": 20647605.6,
+        "result": "MATCH"
+      },
+      {
+        "check": "category Golf share %",
+        "reported": 21.02482647476121,
+        "truth": 21.0248,
+        "result": "MATCH"
+      },
+      {
+        "check": "category Golf margin %",
+        "reported": 21.299392233271266,
+        "truth": 21.2994,
+        "result": "MATCH"
+      },
+      {
+        "check": "category Soccer / Football revenue",
+        "reported": 17961865.900000535,
+        "truth": 17961865.9,
+        "result": "MATCH"
+      },
+      {
+        "check": "category Soccer / Football share %",
+        "reported": 18.29001972560148,
+        "truth": 18.29,
+        "result": "MATCH"
+      },
+      {
+        "check": "category Soccer / Football margin %",
+        "reported": 25.27886593340868,
+        "truth": 25.2789,
+        "result": "MATCH"
+      },
+      {
+        "check": "category Tennis revenue",
+        "reported": 14597515.620000351,
+        "truth": 14597515.62,
+        "result": "MATCH"
+      },
+      {
+        "check": "category Tennis share %",
+        "reported": 14.864204538715223,
+        "truth": 14.8642,
+        "result": "MATCH"
+      },
+      {
+        "check": "category Tennis margin %",
+        "reported": 14.853181875077192,
+        "truth": 14.8532,
+        "result": "MATCH"
+      },
+      {
+        "check": "category Cricket revenue",
+        "reported": 13834855.679999819,
+        "truth": 13834855.68,
+        "result": "MATCH"
+      },
+      {
+        "check": "category Cricket share %",
+        "reported": 14.087611203468501,
+        "truth": 14.0876,
+        "result": "MATCH"
+      },
+      {
+        "check": "category Cricket margin %",
+        "reported": 18.77918575311641,
+        "truth": 18.7792,
+        "result": "MATCH"
+      },
+      {
+        "check": "region Americas revenue",
+        "reported": 55647981.75999376,
+        "truth": 55647981.76,
+        "result": "MATCH"
+      },
+      {
+        "check": "region Americas share %",
+        "reported": 56.66464106494925,
+        "truth": 56.6646,
+        "result": "MATCH"
+      },
+      {
+        "check": "region Americas margin %",
+        "reported": 20.466693231697253,
+        "truth": 20.4667,
+        "result": "MATCH"
+      },
+      {
+        "check": "region Europe revenue",
+        "reported": 28319579.560001533,
+        "truth": 28319579.56,
+        "result": "MATCH"
+      },
+      {
+        "check": "region Europe share %",
+        "reported": 28.83696335652947,
+        "truth": 28.837,
+        "result": "MATCH"
+      },
+      {
+        "check": "region Europe margin %",
+        "reported": 20.688272566710218,
+        "truth": 20.6883,
+        "result": "MATCH"
+      },
+      {
+        "check": "region Asia revenue",
+        "reported": 10274801.980000079,
+        "truth": 10274801.98,
+        "result": "MATCH"
+      },
+      {
+        "check": "region Asia share %",
+        "reported": 10.462517198219402,
+        "truth": 10.4625,
+        "result": "MATCH"
+      },
+      {
+        "check": "region Asia margin %",
+        "reported": 20.658176360219542,
+        "truth": 20.6582,
+        "result": "MATCH"
+      },
+      {
+        "check": "region Oceania revenue",
+        "reported": 3962564.079999963,
+        "truth": 3962564.08,
+        "result": "MATCH"
+      },
+      {
+        "check": "region Oceania share %",
+        "reported": 4.034958037804028,
+        "truth": 4.035,
+        "result": "MATCH"
+      },
+      {
+        "check": "region Oceania margin %",
+        "reported": 20.849435152547183,
+        "truth": 20.8494,
+        "result": "MATCH"
+      },
+      {
+        "check": "region Middle East revenue",
+        "reported": 903.8299999999999,
+        "truth": 903.83,
+        "result": "MATCH"
+      },
+      {
+        "check": "region Middle East share %",
+        "reported": 0.0009203424978577125,
+        "truth": 0.0009,
+        "result": "MATCH"
+      },
+      {
+        "check": "region Middle East margin %",
+        "reported": 19.36109653516513,
+        "truth": 19.3611,
+        "result": "MATCH"
+      },
+      {
+        "check": "country #1 United States of America",
+        "reported": 52910773.149997085,
+        "truth": 52910773.15,
+        "result": "MATCH"
+      },
+      {
+        "check": "country #2 Germany",
+        "reported": 9210129.220000124,
+        "truth": 9210129.22,
+        "result": "MATCH"
+      },
+      {
+        "check": "country #3 Japan",
+        "reported": 7207880.09000009,
+        "truth": 7207880.09,
+        "result": "MATCH"
+      },
+      {
+        "check": "country #4 United Kingdom",
+        "reported": 6393762.9400000125,
+        "truth": 6393762.94,
+        "result": "MATCH"
+      },
+      {
+        "check": "country #5 Italy",
+        "reported": 4854505.280000003,
+        "truth": 4854505.28,
+        "result": "MATCH"
+      },
+      {
+        "check": "top product revenue",
+        "reported": 15011642.519999906,
+        "truth": 15011642.52,
+        "result": "MATCH"
+      },
+      {
+        "check": "No promotion row share %",
+        "reported": 96.6255388570191,
+        "truth": 96.6255,
+        "result": "MATCH"
+      },
+      {
+        "check": "No promotion average ticket",
+        "reported": 106.44354852297225,
+        "truth": 106.4435,
+        "result": "MATCH"
+      },
+      {
+        "check": "Promotion row share %",
+        "reported": 3.374461142980901,
+        "truth": 3.3745,
+        "result": "MATCH"
+      },
+      {
+        "check": "Promotion average ticket",
+        "reported": 119.37400567632098,
+        "truth": 119.374,
+        "result": "MATCH"
+      },
+      {
+        "check": "affinity Card holder buyers",
+        "reported": 223,
+        "truth": 223.0,
+        "result": "MATCH"
+      },
+      {
+        "check": "affinity Card holder average spend",
+        "reported": 356.9257847533633,
+        "truth": 356.9258,
+        "result": "MATCH"
+      },
+      {
+        "check": "affinity No card buyers",
+        "reported": 717,
+        "truth": 717.0,
+        "result": "MATCH"
+      },
+      {
+        "check": "affinity No card average spend",
+        "reported": 400.2238633193863,
+        "truth": 400.2239,
+        "result": "MATCH"
+      },
+      {
+        "check": "affinity Unknown buyers",
+        "reported": 6119,
+        "truth": 6119.0,
+        "result": "MATCH"
+      },
+      {
+        "check": "affinity Unknown average spend",
+        "reported": 15989.422495505767,
+        "truth": 15989.4225,
+        "result": "MATCH"
+      },
+      {
+        "check": "2022 vs 2021 change Internet",
+        "reported": 4827519.899999917,
+        "truth": 4827519.9,
+        "result": "MATCH"
+      },
+      {
+        "check": "2022 vs 2021 change Partners",
+        "reported": 412425.94999992196,
+        "truth": 412425.95,
+        "result": "MATCH"
+      },
+      {
+        "check": "2022 vs 2021 change Direct Sales",
+        "reported": -868990.4899997767,
+        "truth": -868990.49,
+        "result": "MATCH"
+      }
+    ]
+  },
+  "B_sage": [
+    {
+      "file": "comments.json",
+      "question": "Label each customer comment below with a sentiment (positive, neutral or negative) and one theme (price, privacy, affinity card, service or other). Reply with exactly one line per comment in the form `<number> | <sentiment> | <theme>` and nothing else.\n\n1. Affinity card is great. I think it is a hassle to have to remember to bring it in every time though.\n2. I love shopping with my Affinity Card! Thank you. I used it to purchase a new item. It is amazing. Thank you again!\n3. Thanks a lot for my new affinity card. I love the discounts and have since started shopping at your store for everything.\n4. I am not going to waste my time filling up this three page form. Lousy idea.\n5. Can I use my Affinity card to buy bulk purchases and ship them to my mother in Arizona?\n6. Forget it. I'm not giving you all my personal information.  I wish you'd give up and respect a customer's privacy.\n7. Shopping at your store is a hassle. I rarely shop there and usually forget to bring your new loyalty card and hence never get the items at the sale price.  Can a store manager look up my account on-line?\n8. My brother uses the affinity card a lot. I think the competitor has better prices without it.\n9. I purchased a new item from your store recently and then received the new discount membership card.  Could I speak with a store manager about getting discounts for my past purchases?\n10. Thanks but even with your discounts, your products are too expensive. Sorry.\n11. I purchased a new model recently, but the instructions weren't included.  Could you ship them to me directly?\n12. I purchased the new model and love it. I also purchased one for my sister and one for my brother.\n13. Thank you, But please remove my name from your list.\n14. Affinity card is a great idea. But your store is still too expensive. I am tired of your lousy junk mail.\n15. I used to shop at your store, but have stopped now. I tried to return some electronic items and your store manager was a pain to deal with.",
+      "seconds": 9.9,
+      "report_id": "66c17e1ef03d4e8aa3010465e438ee3e",
+      "status": "NO SQL",
+      "detail": "answer without a query (scored elsewhere)"
+    },
+    {
+      "file": "comments.json",
+      "question": "Label each customer comment below with a sentiment (positive, neutral or negative) and one theme (price, privacy, affinity card, service or other). Reply with exactly one line per comment in the form `<number> | <sentiment> | <theme>` and nothing else.\n\n16. I love the new on-line documentation.\n17. Don't send me any more promotions.  I get too much lousy junk mail already\n18. Dear store manager, please do not send me any more Affinity cards. I do not shop at your store very often and I feel that your new card imposes an invasion on my privacy.\n19. I am unhappy with the service at your store. Do not consider me a loyal customer just because I use your Affinity Card\n20. Great program.  Love the discount. Signed happy customer.\n21. I shop your store a lot.  I love your weekly specials.\n22. A great program but I have to complain just a bit. Why do you need to know how many children I have, where I shop, etc.?  Give us a discount for shopping at your store, but don't ask too many personal questions.\n23. How much would it cost to upgrade to the latest model you advertised this week?\n24. A lousy idea.  I threw your card away. If you want to know what I buy, I'll shop elsewhere.\n25. The new affinity card is great. Thank you. I do  have to say that it is a hassle to remember to bring it  with me when I shop as I only shop at your store  for sale items. Could you keep my record in your system?\n26. I just purchased the latest model from your store last month.  Why didn't you offer this discount then?\n27. It is a good way to attract new shoppers. After shopping at your store for more than a month, I am ready to move on though. Not enough variety\n28. The more times that I shop at your store, the more times I am impressed.  Don't change anything\n29. I love the discounts. But I mostly end upbuying  things I do not need.\n30. Affinity card makese sense only for bulk purchases. For all others, driving so far is not worth the discount. Either offer free shipping or build a store close by.",
+      "seconds": 10.9,
+      "report_id": "2afc0be68d2349c989bf75b9df3f325a",
+      "status": "NO SQL",
+      "detail": "answer without a query (scored elsewhere)"
+    },
+    {
+      "file": "comments.json",
+      "question": "Label each customer comment below with a sentiment (positive, neutral or negative) and one theme (price, privacy, affinity card, service or other). Reply with exactly one line per comment in the form `<number> | <sentiment> | <theme>` and nothing else.\n\n31. Why didn't you start a program like this before? Everyone else has been offering discounts like this for years.\n32. I don't like your new Affinity Card program.  Too little, too late.  I am very happy with your competitor's stores.\n33. If I forget my affinity card, can I still shop here and get the discount?\n34. This Affinity Card is great.I am delighted that you sent me one as I've only shopped at your store once. I was so pleased to be included in your program that I immediately purchased another item.\n35. I love it. Will never shop at other shops again!\n36. Could you send an Affinity Card to my mother in France?  Let me know and I'll send you here address.\n37. Even with the new 10% card, your prices are still too expensive. I am tired of your gimmicks.\n38. A great idea.  Thank you!  Signed, happy in Texas\n39. Can I apply my discount to a purchase I made last month? Excellent program.  Thanks\n40. My sister told me about your store and I was impressed. Now I use it for all my shopping here.\n41. I run a small convenience store. Any chance that I would be eligible for larger discounts if I purchase a large quantity of items (bulk purchase)?\n42. Thank you! But I am very unhappy with all the junk mail you keep sending.\n43. I wanted to write you to let you know that I've purchased several items at your store recently and have been very satisfied with my purchases. Keep up  the good work.\n44. Does this discount work if you live in Australia?I've moved and I would like to purchase a few items as gifts but want the discount.  Have you ever considered offering free shipping?",
+      "seconds": 10.4,
+      "report_id": "e0bba6394ec6462b89ab6f99a20559b0",
+      "status": "NO SQL",
+      "detail": "answer without a query (scored elsewhere)"
+    },
+    {
+      "file": "customers.json",
+      "question": "Segment buyers by recency, frequency and spend; compare affinity-card holders.",
+      "seconds": 40.6,
+      "report_id": "12b5ed8d0a464045b40aef6ea46abe17",
+      "rows_returned": 95,
+      "numbers_stated": 3,
+      "numbers_not_in_result": [
+        13.3
+      ],
+      "facts_checked": 0,
+      "facts_missing": null,
+      "status": "REVIEW",
+      "review": "Sage's summary says affinity-card holders are 'about 940 of 7,059 customers'. 940 is the number of buyers with a known AFFINITY_CARD value (223 holders + 717 non-holders); 6,119 buyers have no survey record. Semantic error."
+    },
+    {
+      "file": "customers.json",
+      "question": "Average spend and number of purchases for affinity-card holders vs non-holders.",
+      "seconds": 33.7,
+      "report_id": "582e4774446b4877b09d91b642568dea",
+      "rows_returned": 3,
+      "numbers_stated": 8,
+      "numbers_not_in_result": [],
+      "facts_checked": 6,
+      "facts_missing": [],
+      "status": "CORRECT",
+      "review": null
+    },
+    {
+      "file": "day2.json",
+      "question": "Total amount by year and the growth % vs the previous year.",
+      "seconds": 32.9,
+      "report_id": "bc2a2a40889a4f5592c351406ad0841f",
+      "rows_returned": 4,
+      "numbers_stated": 8,
+      "numbers_not_in_result": [],
+      "facts_checked": 7,
+      "facts_missing": [],
+      "status": "CORRECT",
+      "review": null
+    },
+    {
+      "file": "day2.json",
+      "question": "Sales by channel with % share of total sales.",
+      "seconds": 18.4,
+      "report_id": "541915a88242428f9d407fb0c0736cc6",
+      "rows_returned": 4,
+      "numbers_stated": 9,
+      "numbers_not_in_result": [],
+      "facts_checked": 8,
+      "facts_missing": [],
+      "status": "CORRECT",
+      "review": null
+    },
+    {
+      "file": "day2.json",
+      "question": "Sales by category with % share of total sales.",
+      "seconds": 30.4,
+      "report_id": "62428d61e0f342e4afc957a878d84ff1",
+      "rows_returned": 5,
+      "numbers_stated": 12,
+      "numbers_not_in_result": [],
+      "facts_checked": 10,
+      "facts_missing": [],
+      "status": "CORRECT",
+      "review": null
+    },
+    {
+      "file": "day2.json",
+      "question": "Sales by region with % share of total sales.",
+      "seconds": 18.3,
+      "report_id": "034f891517d9492bb5179bc91e7b0108",
+      "rows_returned": 5,
+      "numbers_stated": 10,
+      "numbers_not_in_result": [],
+      "facts_checked": 10,
+      "facts_missing": [],
+      "status": "CORRECT",
+      "review": null
+    },
+    {
+      "file": "day2.json",
+      "question": "Top 5 countries by amount.",
+      "seconds": 23.7,
+      "report_id": "0f7d8caa4c3749b6932cb1a8f97761b4",
+      "rows_returned": 5,
+      "numbers_stated": 6,
+      "numbers_not_in_result": [],
+      "facts_checked": 5,
+      "facts_missing": [],
+      "status": "CORRECT",
+      "review": null
+    },
+    {
+      "file": "day2.json",
+      "question": "Profit and margin % by category.",
+      "seconds": 27.0,
+      "report_id": "27dad5a75057483182753b13449dd5d1",
+      "rows_returned": 5,
+      "numbers_stated": 5,
+      "numbers_not_in_result": [],
+      "facts_checked": 10,
+      "facts_missing": [],
+      "status": "CORRECT",
+      "review": null
+    },
+    {
+      "file": "day2.json",
+      "question": "Share of rows and average ticket with vs without a promotion.",
+      "seconds": 22.4,
+      "report_id": null,
+      "status": "SAGE ERROR",
+      "detail": "I couldn't retrieve that information safely. Please be more specific or check database access."
+    },
+    {
+      "file": "day2_promotions_reprompt.json",
+      "question": "Compare sales rows where promotion = 'No promotion' with all other rows: share of rows (%) and average amount_sold per row for each group.",
+      "seconds": 105.3,
+      "report_id": "277116f0da2f441bb9cb278f084a060b",
+      "rows_returned": 2,
+      "numbers_stated": 6,
+      "numbers_not_in_result": [],
+      "facts_checked": 6,
+      "facts_missing": [],
+      "status": "CORRECT",
+      "review": null
+    },
+    {
+      "file": "day4.json",
+      "question": "What is the total amount sold across all years?",
+      "seconds": 19.2,
+      "report_id": "31ddaac959a3458b98ca594f92323a19",
+      "rows_returned": 1,
+      "numbers_stated": 1,
+      "numbers_not_in_result": [],
+      "facts_checked": 1,
+      "facts_missing": [],
+      "status": "CORRECT",
+      "review": null
+    },
+    {
+      "file": "day4.json",
+      "question": "Which year had the highest total sales?",
+      "seconds": 14.2,
+      "report_id": "81feb45263784125944ebd82fabbfdcf",
+      "rows_returned": 1,
+      "numbers_stated": 1,
+      "numbers_not_in_result": [],
+      "facts_checked": 2,
+      "facts_missing": [],
+      "status": "CORRECT",
+      "review": null
+    },
+    {
+      "file": "day4.json",
+      "question": "Which channel had the highest total sales?",
+      "seconds": 16.0,
+      "report_id": "59f5f15657064d8c85b281f6ca73c5fb",
+      "rows_returned": 1,
+      "numbers_stated": 1,
+      "numbers_not_in_result": [],
+      "facts_checked": 2,
+      "facts_missing": [],
+      "status": "CORRECT",
+      "review": null
+    },
+    {
+      "file": "day4.json",
+      "question": "Which product category had the highest total sales?",
+      "seconds": 15.8,
+      "report_id": "7769e4de0b954bafaab1beb2b1ce36a8",
+      "rows_returned": 1,
+      "numbers_stated": 1,
+      "numbers_not_in_result": [],
+      "facts_checked": 2,
+      "facts_missing": [],
+      "status": "CORRECT",
+      "review": null
+    },
+    {
+      "file": "day4.json",
+      "question": "Which country had the highest total sales?",
+      "seconds": 15.8,
+      "report_id": "fc0bb99e6adb498e9424fe4ca62434da",
+      "rows_returned": 1,
+      "numbers_stated": 1,
+      "numbers_not_in_result": [],
+      "facts_checked": 2,
+      "facts_missing": [],
+      "status": "CORRECT",
+      "review": null
+    },
+    {
+      "file": "day4.json",
+      "question": "Which product had the highest total sales?",
+      "seconds": 12.2,
+      "report_id": "e1b57ad8f36743c7a34a9b2beddecdb6",
+      "rows_returned": 1,
+      "numbers_stated": 1,
+      "numbers_not_in_result": [],
+      "facts_checked": 2,
+      "facts_missing": [],
+      "status": "CORRECT",
+      "review": null
+    },
+    {
+      "file": "day4.json",
+      "question": "How many distinct customers bought something?",
+      "seconds": 11.7,
+      "report_id": "165f806eec374632b0b2e7c02343ba77",
+      "rows_returned": 1,
+      "numbers_stated": 1,
+      "numbers_not_in_result": [],
+      "facts_checked": 1,
+      "facts_missing": [],
+      "status": "CORRECT",
+      "review": null
+    },
+    {
+      "file": "day4.json",
+      "question": "What percentage of sales rows had no promotion?",
+      "seconds": 15.3,
+      "report_id": "32f9685f456d42ccb59bb5dc9263aeb8",
+      "rows_returned": 1,
+      "numbers_stated": 1,
+      "numbers_not_in_result": [],
+      "facts_checked": 1,
+      "facts_missing": [
+        96.63
+      ],
+      "status": "WRONG",
+      "review": null
+    },
+    {
+      "file": "forecast.json",
+      "question": "Forecast 2023 monthly sales by channel.",
+      "seconds": 46.5,
+      "report_id": "eecfff4824b04632adbf40a90c3cb668",
+      "rows_returned": 48,
+      "numbers_stated": 4,
+      "numbers_not_in_result": [],
+      "facts_checked": 0,
+      "facts_missing": null,
+      "status": "REVIEW",
+      "review": "Method: latest year x (1 + average annual growth) x seasonal share. The annual totals are correct sums of its monthly rows, but averaging growth rates lets Internet's one-off +257% (2022) drive a +73% forecast, and Tele Sales (no sales since 2019) is forecast at $416K. Compared with the backtested forecast in reports/04_evaluation.md."
+    },
+    {
+      "file": "sql_assistant.json",
+      "question": "Write DuckDB SQL for yearly growth with LAG(): table sales(time_id DATE, amount_sold DECIMAL). Return year, total amount and growth % vs the previous year.",
+      "seconds": 6.9,
+      "report_id": "2518441d2edf465caad35a2bf4bc4a09",
+      "status": "NO SQL",
+      "detail": "answer without a query (scored elsewhere)"
+    }
+  ],
+  "C_earlier_sage": {
+    "reports": 18,
+    "matched": 18,
+    "derived_matched": 17,
+    "derived_total": 17,
+    "run_at": "2026-12-18T17:11:48+00:00"
+  },
+  "D_sql_assistant": {
+    "sql": "WITH yearly AS (\n  SELECT\n    CAST(EXTRACT(year FROM time_id) AS INTEGER) AS year,\n    SUM(amount_sold) AS total_amount\n  FROM sales\n  GROUP BY year\n)\nSELECT\n  year,\n  total_amount,\n  ROUND(\n    100.0 * (total_amount - LAG(total_amount) OVER (ORDER BY year))\n    / NULLIF(LAG(total_amount) OVER (ORDER BY year), 0),\n    2\n  ) AS growth_pct\nFROM yearly\nORDER BY year;",
+    "rows": [
+      [
+        2019,
+        24083914.95,
+        null
+      ],
+      [
+        2020,
+        22219947.66,
+        -7.74
+      ],
+      [
+        2021,
+        23765506.62,
+        6.96
+      ],
+      [
+        2022,
+        28136461.98,
+        18.39
+      ]
+    ],
+    "matches_truth": true
+  }
+}
