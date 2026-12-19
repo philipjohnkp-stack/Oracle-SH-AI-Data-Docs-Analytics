@@ -138,7 +138,8 @@ FACTS = {   # question -> key facts (independent truth) that a correct answer's 
 REVIEW = {
     "Segment buyers by recency, frequency and spend; compare affinity-card holders.":
         "Sage's summary says affinity-card holders are 'about 940 of 7,059 customers'. 940 is the number of buyers with "
-        "a known AFFINITY_CARD value (223 holders + 717 non-holders); 6,119 buyers have no survey record. Semantic error.",
+        "a known AFFINITY_CARD value (223 holders + 717 non-holders); 6,119 buyers have no survey record. Semantic error. "
+        "Its NTILE ordering has no tie-breaker, so re-executing the SQL can return a different row count (95 or 96).",
     "Forecast 2023 monthly sales by channel.":
         "Method: latest year x (1 + average annual growth) x seasonal share. The annual totals are correct sums of its "
         "monthly rows, but averaging growth rates lets Internet's one-off +257% (2022) drive a +73% forecast, and Tele "

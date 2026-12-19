@@ -5,7 +5,7 @@
     "items": [
       {
         "check": "revenue",
-        "reported": 98205831.21001767,
+        "reported": 98205831.21,
         "truth": 98205831.21,
         "result": "MATCH"
       },
@@ -17,13 +17,13 @@
       },
       {
         "check": "profit (costed rows)",
-        "reported": 20121994.87000612,
+        "reported": 20121994.87,
         "truth": 20121994.87,
         "result": "MATCH"
       },
       {
         "check": "margin % (costed rows)",
-        "reported": 20.5663774725669,
+        "reported": 20.566377,
         "truth": 20.5664,
         "result": "MATCH"
       },
@@ -41,349 +41,349 @@
       },
       {
         "check": "revenue 2019",
-        "reported": 24083914.949998185,
+        "reported": 24083914.95,
         "truth": 24083914.95,
         "result": "MATCH"
       },
       {
         "check": "revenue 2020",
-        "reported": 22219947.660000872,
+        "reported": 22219947.66,
         "truth": 22219947.66,
         "result": "MATCH"
       },
       {
         "check": "growth % 2020",
-        "reported": -7.739469657932229,
+        "reported": -7.73947,
         "truth": -7.7395,
         "result": "MATCH"
       },
       {
         "check": "revenue 2021",
-        "reported": 23765506.61999973,
+        "reported": 23765506.62,
         "truth": 23765506.62,
         "result": "MATCH"
       },
       {
         "check": "growth % 2021",
-        "reported": 6.955727275546586,
+        "reported": 6.955727,
         "truth": 6.9557,
         "result": "MATCH"
       },
       {
         "check": "revenue 2022",
-        "reported": 28136461.980000164,
+        "reported": 28136461.98,
         "truth": 28136461.98,
         "result": "MATCH"
       },
       {
         "check": "growth % 2022",
-        "reported": 18.392014232602484,
+        "reported": 18.392014,
         "truth": 18.392,
         "result": "MATCH"
       },
       {
         "check": "channel Direct Sales revenue",
-        "reported": 57875260.599994615,
+        "reported": 57875260.6,
         "truth": 57875260.6,
         "result": "MATCH"
       },
       {
         "check": "channel Direct Sales share %",
-        "reported": 58.93261111576864,
+        "reported": 58.932611,
         "truth": 58.9326,
         "result": "MATCH"
       },
       {
         "check": "channel Direct Sales margin %",
-        "reported": 21.228790752090482,
+        "reported": 21.228791,
         "truth": 21.2288,
         "result": "MATCH"
       },
       {
         "check": "channel Partners revenue",
-        "reported": 26346342.320000295,
+        "reported": 26346342.32,
         "truth": 26346342.32,
         "result": "MATCH"
       },
       {
         "check": "channel Partners share %",
-        "reported": 26.82767611188328,
+        "reported": 26.827676,
         "truth": 26.8277,
         "result": "MATCH"
       },
       {
         "check": "channel Partners margin %",
-        "reported": 19.74777244904581,
+        "reported": 19.747772,
         "truth": 19.7478,
         "result": "MATCH"
       },
       {
         "check": "channel Internet revenue",
-        "reported": 13706802.030000275,
+        "reported": 13706802.03,
         "truth": 13706802.03,
         "result": "MATCH"
       },
       {
         "check": "channel Internet share %",
-        "reported": 13.957218080758144,
+        "reported": 13.957218,
         "truth": 13.9572,
         "result": "MATCH"
       },
       {
         "check": "channel Internet margin %",
-        "reported": 19.334882738003763,
+        "reported": 19.334883,
         "truth": 19.3349,
         "result": "MATCH"
       },
       {
         "check": "channel Tele Sales revenue",
-        "reported": 277426.26000000205,
+        "reported": 277426.26,
         "truth": 277426.26,
         "result": "MATCH"
       },
       {
         "check": "channel Tele Sales share %",
-        "reported": 0.2824946915899289,
+        "reported": 0.282495,
         "truth": 0.2825,
         "result": "MATCH"
       },
       {
         "check": "category Baseball revenue",
-        "reported": 31163988.410002667,
+        "reported": 31163988.41,
         "truth": 31163988.41,
         "result": "MATCH"
       },
       {
         "check": "category Baseball share %",
-        "reported": 31.73333805745358,
+        "reported": 31.733338,
         "truth": 31.7333,
         "result": "MATCH"
       },
       {
         "check": "category Baseball margin %",
-        "reported": 20.83580470982868,
+        "reported": 20.835805,
         "truth": 20.8358,
         "result": "MATCH"
       },
       {
         "check": "category Golf revenue",
-        "reported": 20647605.60000012,
+        "reported": 20647605.6,
         "truth": 20647605.6,
         "result": "MATCH"
       },
       {
         "check": "category Golf share %",
-        "reported": 21.02482647476121,
+        "reported": 21.024826,
         "truth": 21.0248,
         "result": "MATCH"
       },
       {
         "check": "category Golf margin %",
-        "reported": 21.299392233271266,
+        "reported": 21.299392,
         "truth": 21.2994,
         "result": "MATCH"
       },
       {
         "check": "category Soccer / Football revenue",
-        "reported": 17961865.900000535,
+        "reported": 17961865.9,
         "truth": 17961865.9,
         "result": "MATCH"
       },
       {
         "check": "category Soccer / Football share %",
-        "reported": 18.29001972560148,
+        "reported": 18.29002,
         "truth": 18.29,
         "result": "MATCH"
       },
       {
         "check": "category Soccer / Football margin %",
-        "reported": 25.27886593340868,
+        "reported": 25.278866,
         "truth": 25.2789,
         "result": "MATCH"
       },
       {
         "check": "category Tennis revenue",
-        "reported": 14597515.620000351,
+        "reported": 14597515.62,
         "truth": 14597515.62,
         "result": "MATCH"
       },
       {
         "check": "category Tennis share %",
-        "reported": 14.864204538715223,
+        "reported": 14.864205,
         "truth": 14.8642,
         "result": "MATCH"
       },
       {
         "check": "category Tennis margin %",
-        "reported": 14.853181875077192,
+        "reported": 14.853182,
         "truth": 14.8532,
         "result": "MATCH"
       },
       {
         "check": "category Cricket revenue",
-        "reported": 13834855.679999819,
+        "reported": 13834855.68,
         "truth": 13834855.68,
         "result": "MATCH"
       },
       {
         "check": "category Cricket share %",
-        "reported": 14.087611203468501,
+        "reported": 14.087611,
         "truth": 14.0876,
         "result": "MATCH"
       },
       {
         "check": "category Cricket margin %",
-        "reported": 18.77918575311641,
+        "reported": 18.779186,
         "truth": 18.7792,
         "result": "MATCH"
       },
       {
         "check": "region Americas revenue",
-        "reported": 55647981.75999376,
+        "reported": 55647981.76,
         "truth": 55647981.76,
         "result": "MATCH"
       },
       {
         "check": "region Americas share %",
-        "reported": 56.66464106494925,
+        "reported": 56.664641,
         "truth": 56.6646,
         "result": "MATCH"
       },
       {
         "check": "region Americas margin %",
-        "reported": 20.466693231697253,
+        "reported": 20.466693,
         "truth": 20.4667,
         "result": "MATCH"
       },
       {
         "check": "region Europe revenue",
-        "reported": 28319579.560001533,
+        "reported": 28319579.56,
         "truth": 28319579.56,
         "result": "MATCH"
       },
       {
         "check": "region Europe share %",
-        "reported": 28.83696335652947,
+        "reported": 28.836963,
         "truth": 28.837,
         "result": "MATCH"
       },
       {
         "check": "region Europe margin %",
-        "reported": 20.688272566710218,
+        "reported": 20.688273,
         "truth": 20.6883,
         "result": "MATCH"
       },
       {
         "check": "region Asia revenue",
-        "reported": 10274801.980000079,
+        "reported": 10274801.98,
         "truth": 10274801.98,
         "result": "MATCH"
       },
       {
         "check": "region Asia share %",
-        "reported": 10.462517198219402,
+        "reported": 10.462517,
         "truth": 10.4625,
         "result": "MATCH"
       },
       {
         "check": "region Asia margin %",
-        "reported": 20.658176360219542,
+        "reported": 20.658176,
         "truth": 20.6582,
         "result": "MATCH"
       },
       {
         "check": "region Oceania revenue",
-        "reported": 3962564.079999963,
+        "reported": 3962564.08,
         "truth": 3962564.08,
         "result": "MATCH"
       },
       {
         "check": "region Oceania share %",
-        "reported": 4.034958037804028,
+        "reported": 4.034958,
         "truth": 4.035,
         "result": "MATCH"
       },
       {
         "check": "region Oceania margin %",
-        "reported": 20.849435152547183,
+        "reported": 20.849435,
         "truth": 20.8494,
         "result": "MATCH"
       },
       {
         "check": "region Middle East revenue",
-        "reported": 903.8299999999999,
+        "reported": 903.83,
         "truth": 903.83,
         "result": "MATCH"
       },
       {
         "check": "region Middle East share %",
-        "reported": 0.0009203424978577125,
+        "reported": 0.00092,
         "truth": 0.0009,
         "result": "MATCH"
       },
       {
         "check": "region Middle East margin %",
-        "reported": 19.36109653516513,
+        "reported": 19.361097,
         "truth": 19.3611,
         "result": "MATCH"
       },
       {
         "check": "country #1 United States of America",
-        "reported": 52910773.149997085,
+        "reported": 52910773.15,
         "truth": 52910773.15,
         "result": "MATCH"
       },
       {
         "check": "country #2 Germany",
-        "reported": 9210129.220000124,
+        "reported": 9210129.22,
         "truth": 9210129.22,
         "result": "MATCH"
       },
       {
         "check": "country #3 Japan",
-        "reported": 7207880.09000009,
+        "reported": 7207880.09,
         "truth": 7207880.09,
         "result": "MATCH"
       },
       {
         "check": "country #4 United Kingdom",
-        "reported": 6393762.9400000125,
+        "reported": 6393762.94,
         "truth": 6393762.94,
         "result": "MATCH"
       },
       {
         "check": "country #5 Italy",
-        "reported": 4854505.280000003,
+        "reported": 4854505.28,
         "truth": 4854505.28,
         "result": "MATCH"
       },
       {
         "check": "top product revenue",
-        "reported": 15011642.519999906,
+        "reported": 15011642.52,
         "truth": 15011642.52,
         "result": "MATCH"
       },
       {
         "check": "No promotion row share %",
-        "reported": 96.6255388570191,
+        "reported": 96.625539,
         "truth": 96.6255,
         "result": "MATCH"
       },
       {
         "check": "No promotion average ticket",
-        "reported": 106.44354852297225,
+        "reported": 106.443549,
         "truth": 106.4435,
         "result": "MATCH"
       },
       {
         "check": "Promotion row share %",
-        "reported": 3.374461142980901,
+        "reported": 3.374461,
         "truth": 3.3745,
         "result": "MATCH"
       },
       {
         "check": "Promotion average ticket",
-        "reported": 119.37400567632098,
+        "reported": 119.374006,
         "truth": 119.374,
         "result": "MATCH"
       },
@@ -395,7 +395,7 @@
       },
       {
         "check": "affinity Card holder average spend",
-        "reported": 356.9257847533633,
+        "reported": 356.925785,
         "truth": 356.9258,
         "result": "MATCH"
       },
@@ -407,7 +407,7 @@
       },
       {
         "check": "affinity No card average spend",
-        "reported": 400.2238633193863,
+        "reported": 400.223863,
         "truth": 400.2239,
         "result": "MATCH"
       },
@@ -419,25 +419,25 @@
       },
       {
         "check": "affinity Unknown average spend",
-        "reported": 15989.422495505767,
+        "reported": 15989.422496,
         "truth": 15989.4225,
         "result": "MATCH"
       },
       {
         "check": "2022 vs 2021 change Internet",
-        "reported": 4827519.899999917,
+        "reported": 4827519.9,
         "truth": 4827519.9,
         "result": "MATCH"
       },
       {
         "check": "2022 vs 2021 change Partners",
-        "reported": 412425.94999992196,
+        "reported": 412425.95,
         "truth": 412425.95,
         "result": "MATCH"
       },
       {
         "check": "2022 vs 2021 change Direct Sales",
-        "reported": -868990.4899997767,
+        "reported": -868990.49,
         "truth": -868990.49,
         "result": "MATCH"
       }
@@ -473,7 +473,7 @@
       "question": "Segment buyers by recency, frequency and spend; compare affinity-card holders.",
       "seconds": 40.6,
       "report_id": "12b5ed8d0a464045b40aef6ea46abe17",
-      "rows_returned": 95,
+      "rows_returned": 96,
       "numbers_stated": 3,
       "numbers_not_in_result": [
         13.3
@@ -481,7 +481,7 @@
       "facts_checked": 0,
       "facts_missing": null,
       "status": "REVIEW",
-      "review": "Sage's summary says affinity-card holders are 'about 940 of 7,059 customers'. 940 is the number of buyers with a known AFFINITY_CARD value (223 holders + 717 non-holders); 6,119 buyers have no survey record. Semantic error."
+      "review": "Sage's summary says affinity-card holders are 'about 940 of 7,059 customers'. 940 is the number of buyers with a known AFFINITY_CARD value (223 holders + 717 non-holders); 6,119 buyers have no survey record. Semantic error. Its NTILE ordering has no tie-breaker, so re-executing the SQL can return a different row count (95 or 96)."
     },
     {
       "file": "customers.json",

@@ -5,7 +5,8 @@ data *and* from documents — always with its evidence, and refusing when it has
 
 **AI tool: [Sage Pilot](https://sage-ai.jollywave-2db11c20.canadacentral.azurecontainerapps.io/)** (my AI data assistant on Azure OpenAI) · `Python` · `DuckDB` · `pandas` · `BM25 + LSA retrieval`
 
-> 🚧 **Status:** in progress — see [Roadmap](#roadmap).
+> ✅ **Status:** complete. All four milestones are done; see [Results](#results) and the
+> [10-slide deck](reports/Oracle_SH_Review_2019-2022.pptx).
 
 ---
 
@@ -18,6 +19,27 @@ The SH company (Oracle's fictional sports-equipment retailer: baseball, golf, so
    promotions and the affinity-card programme work.
 2. **An assistant** that answers numeric questions from the sales database and definitional / financial questions
    from documents (the SH schema description and Oracle's FY2026 Form 10-K), and **never makes things up**.
+
+## Results
+
+**Internet drove a record 2022; the next growth has to come from keeping customers.**
+
+| | Finding | Evidence |
+|---|---|---|
+| 📈 | 2022 revenue **$28.14M (+18.4%)**. Internet added **+$4.83M (+257%)**, more than all of the growth, while Direct Sales (48% of revenue) fell 6.1% | [memo](reports/02_insights_memo.md) · [dashboard](reports/figures/dashboard.png) |
+| 💰 | Margin is stable at **20.6%** (costed sales). Soccer is the best category (25.3% margin, +46%); Tennis is the weakest (14.9%, −9.5%) | [memo §2](reports/02_insights_memo.md) |
+| 👥 | Buyers fell 30% (4,598 → 3,229) while revenue per buyer rose 69%. 1,327 lapsed high-value buyers account for 30% of revenue | [memo §3](reports/02_insights_memo.md) |
+| 🏷️ | Promotions: 3.4% of sales and **no like-for-like ticket lift** (−0.5%) | [memo §4](reports/02_insights_memo.md) |
+| 💬 | 47% of 4,295 commenting customers are negative, mostly about price and service. Sage Pilot's labels agree with all 12 hand labels | [Day 3 report §6](reports/03_retrieval_evaluation.md) |
+| 🔮 | 2023 base case **$28.1M (flat)**, range $24.7M–$31.6M, chosen by backtest | [evaluation §4](reports/04_evaluation.md) |
+
+| Quality gate | Result | Target |
+|---|---|---|
+| Data-quality checks (M1) | **46 / 46** | all pass |
+| Analysis numbers re-computed from the raw CSVs (M2) | **73 / 73** match | all match |
+| Sage Pilot answers independently checked | **33 / 34** correct (one wrong answer found and excluded) | every reported number re-checked |
+| Document Q&A golden set (M3) | **11 / 11**, hit@5 9/10, unanswerable question refused | ≥ 9/10 retrieved, X1 refused |
+| 15-question assistant test (M4) | **14 / 15** (data 7/8 via Sage Pilot, documents 7/7) | ≥ 12 / 15 |
 
 ## Data
 
@@ -69,6 +91,11 @@ when, what it produced and how it was validated. Each activity is **VERIFIED** f
 Future Sage Pilot activity can be recorded with Sage Pilot's opt-in, hash-chained audit log (`SAGE_AUDIT_LOG=true`):
 see [Recording future activity](Sage_Pilot_Audit_Trail/README.md#recording-future-activity).
 
+**Update (2026-12-18 evening):** with the audit log on, Sage Pilot did the Day 2–4 tasks. That adds 23 more VERIFIED
+activities (44 in total): 22 answers and 1 failed request, each matched to the project's evidence by report id and
+prompt hash. 15 checkable answers were correct and 1 wrong (D8). Details are in the
+[audit summary update](Sage_Pilot_Audit_Trail/audit_summary.md#update-2026-12-18-evening-day-24-sage-pilot-activity-recorded-by-the-audit-log).
+
 ## Architecture
 
 ```mermaid
@@ -101,9 +128,13 @@ return `NOT FOUND`.
 ```
 ├── data/oracle_sh/        source data (read-only)
 ├── docs/                  source documents for Q&A (read-only)
-├── src/                   pipeline: load/validate · Sage Pilot extracts · results checker · retrieval
+├── src/                   load_and_validate · build_sage_extracts · sage_client (Sage Pilot API) · analysis
+│                          check_results · retrieval · eval_retrieval · comment_labels · forecast · evaluate
+│                          build_deck · viz
 ├── eval/                  golden document questions, assistant test set, hand-labelled comments
-├── reports/               data-quality log · Sage Pilot analyses + dashboard · memo · evaluations
+├── reports/               01 data quality · 02 memo + results check · 03 document Q&A · 04 evaluation · deck
+│   ├── figures/           dashboard and charts       ├── data/  every reported number (JSON/CSV)
+│   └── evidence/sage/     each Sage Pilot prompt, answer, SQL, checks and timing
 ├── Sage_Pilot_Audit_Trail/  evidence of what Sage Pilot did, when, and how it was validated
 ├── outputs/               generated database, indexes and charts (git-ignored)
 ├── check_environment.py   environment + data integrity check
@@ -116,14 +147,43 @@ return `NOT FOUND`.
 python3.12 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 python check_environment.py
+
+python src/load_and_validate.py     # M1: DuckDB + 46 checks
+python src/build_sage_extracts.py   # M1: reconciled extracts for Sage Pilot
+python src/sage_client.py all       # M2-M4: Sage Pilot tasks (needs Sage Pilot running locally; answers are saved)
+python src/analysis.py              # M2: review numbers, charts, dashboard
+python src/forecast.py              # M4: backtested 2023 forecast
+python src/check_results.py         # re-check everything from the raw CSVs (exit 1 on a mismatch)
+python src/comment_labels.py        # M3: score Sage Pilot's comment labels
+python src/eval_retrieval.py        # M3: 3 methods x 3 chunk sizes
+python src/evaluate.py              # M4: 15-question test, failure analysis
+python src/build_deck.py            # the 10-slide deck
+python src/retrieval.py "Where are Oracle's principal executive offices?"
 ```
+
+Without Sage Pilot, everything except `sage_client.py` runs from the saved evidence in `reports/evidence/sage/`.
 
 ## Roadmap
 
 - [x] **M1 · Data foundation** — DuckDB load, 46 data-quality checks (`reports/01_data_quality_checks.md`), cleaned and enriched views, reconciled Sage Pilot extracts (`src/build_sage_extracts.py`)
-- [ ] **M2 · Analysis in Sage Pilot** — analyses, charts, dashboard and story; results checker; management memo
-- [ ] **M3 · Document Q&A** — hybrid retrieval, extractive grounded answers, evaluation report, comment labelling
-- [ ] **M4 · Evaluation & demo** — 15-question test (Sage Pilot + document Q&A), timings, failure analysis
+- [x] **M2 · Analysis in Sage Pilot.** Sage Pilot analyses through its API; independent results checker (73/73);
+  dashboard and charts; [insights memo](reports/02_insights_memo.md); [results check](reports/02_results_check.md).
+  Visualize, Dashboard and Story were not available in Sage Pilot (Power BI not configured), so they were built in Python.
+- [x] **M3 · Document Q&A.** Hybrid retrieval, extractive cited answers, refusal threshold;
+  [evaluation](reports/03_retrieval_evaluation.md) 11/11; Sage Pilot comment labels 12/12.
+- [x] **M4 · Evaluation & demo.** [15-question test](reports/04_evaluation.md) 14/15 with timings; top-3 failure
+  analysis; backtested forecast; [10-slide deck](reports/Oracle_SH_Review_2019-2022.pptx).
+
+## Limitations
+
+- **Fictional data:** the SH company is fictional sample data. The findings show the method, not real business facts.
+- **Margins and Tele Sales:** margins cover costed sales only (2,804 sales have no cost row). Tele Sales operated only
+  in 2019 and has no cost data.
+- **Affinity card:** card status is known for only 940 of 7,059 buyers, so the programme's effect cannot be measured.
+- **Small test sets:** the golden set (11 questions) and hand labels (12) are small. The document Q&A refusal
+  threshold was tuned on the golden set, and its margin is thin.
+- **Sage Pilot answers:** they depend on Azure OpenAI and are not deterministic. A rerun can phrase or plan
+  differently, which is why every answer is re-checked by script.
 
 ## Author
 

@@ -108,3 +108,40 @@ Sage Pilot generated **56 recommended actions** across 15 answers (full text in 
 | Protection of secrets and personal data | `app.log` redaction | The same redaction plus `privacy.redact_text`; result rows never written; off by default |
 
 How to switch it on and export the records: `README.md` → *Recording future activity*.
+
+---
+
+## Update 2026-12-18 (evening): Day 2–4 Sage Pilot activity, recorded by the audit log
+
+Appended after the original audit above, which stays unchanged.
+
+- **Audit log active:** Sage Pilot was restarted at 16:34:13 with `SAGE_AUDIT_LOG=true`, `SAGE_AUDIT_PROJECT=oracle-sh`,
+  `SAGE_AUDIT_CONTENT=metadata`. The user approved this ("1", 2026-12-18 16:31:59, interpreted as recorded in
+  `Oracle_AI_Bootcamp_Kit/Sage_Pilot/human_intervention_log.md` HI-08).
+- **New verified activities:** 23 (SP-022 to SP-044 in `sage_activity_log.csv`), 2026-12-18 16:46 to 17:46. These are
+  22 answers and 1 failed request (HTTP 422, "Share of rows and average ticket with vs without a promotion"). Status:
+  **VERIFIED (Sage audit log, hash chain intact)**.
+- **Cross-check:** each of the 22 answer events matches, by report id and SHA-256 of the prompt, a record in the
+  project's committed evidence (`reports/evidence/sage/*.json`, written by `src/sage_client.py`).
+- **Tasks covered:**
+  - Day 2: growth, mix by channel, category and region, top countries, category margin, promotions (failed once, then
+    re-prompted by the analyst), customer segments, affinity card, SQL Assistant.
+  - Day 3: labelling the 44 comments.
+  - Day 4: the 8 data test questions and the 2023 forecast.
+- **Independent validation** (`src/check_results.py`, `reports/02_results_check.md`):
+  - 15 checkable answers correct, 1 wrong (D8: "0% of rows had no promotion"; the truth is 96.6%).
+  - 2 method answers reviewed: the segmentation narrative mislabels 940 surveyed buyers as card holders; the forecast
+    extrapolates a one-off and was not used.
+  - The SQL Assistant query, run read-only, matches.
+  - Comment labels agree with all 12 hand labels.
+- **Previously NOT VERIFIED items now done, via the audit log:** NV-003 (mix), NV-004 (top countries), NV-005
+  (promotions, after a re-prompt), NV-006 (customers), NV-007 (SQL Assistant), NV-011 (comment labels), NV-012 (8 data
+  test questions), NV-013 (forecast).
+- **Still not performed in Sage Pilot:**
+  - NV-001: the "How many records" question.
+  - NV-002: hosted Azure uploads.
+  - NV-008 to NV-010: Visualize, Dashboard and Story. Power BI dashboards are not configured in this Sage instance
+    ("Power BI is not configured yet", `app.log` 16:35:48). The charts, dashboard and memo were produced in Python
+    instead (`src/analysis.py`, `reports/02_insights_memo.md`).
+- **Approval (PD-01):** the 18 earlier answers were approved for use, with S3 margins and no trend projections, per
+  HI-08. The new answers are used only where independently confirmed; D8 and the Sage forecast are excluded.

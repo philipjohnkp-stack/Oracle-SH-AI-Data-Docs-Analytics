@@ -11,6 +11,7 @@ src/check_results.py re-computes the headline numbers independently from the raw
 from __future__ import annotations
 
 import json
+from decimal import Decimal
 from pathlib import Path
 
 import duckdb
@@ -31,8 +32,8 @@ con = duckdb.connect(str(ROOT / "outputs" / "sh.duckdb"), read_only=True,
 con.execute("""CREATE TEMP VIEW base AS
     SELECT s.time_id, year(s.time_id) AS year, strftime(s.time_id, '%Y-%m') AS ym, s.cust_id, s.prod_id,
            p.prod_name, p.prod_category AS category, ch.channel_desc AS channel, co.country_name AS country,
-           co.country_region AS region, s.promo_id <> 999 AS promoted, s.amount_sold::DOUBLE AS amount,
-           c.unit_cost * s.quantity_sold AS cost
+           co.country_region AS region, s.promo_id <> 999 AS promoted, s.amount_sold AS amount,
+           c.unit_cost::DECIMAL(12, 2) * s.quantity_sold AS cost   -- DECIMAL: exact, run-to-run identical sums
     FROM sales s JOIN products p USING (prod_id) JOIN channels ch USING (channel_id)
     JOIN customers cu USING (cust_id) JOIN countries co ON co.country_id = cu.country_id
     LEFT JOIN costs c USING (prod_id, time_id, promo_id, channel_id)""")
@@ -41,11 +42,12 @@ con.execute("""CREATE TEMP VIEW base AS
 def rows(sql: str) -> list[dict]:
     cursor = con.execute(sql)
     names = [d[0] for d in cursor.description]
-    return [dict(zip(names, r)) for r in cursor.fetchall()]
+    return [{n: float(v) if isinstance(v, Decimal) else v for n, v in zip(names, r)} for r in cursor.fetchall()]
 
 
 def one(sql: str):
-    return con.execute(sql).fetchall()[0][0]
+    value = con.execute(sql).fetchall()[0][0]
+    return float(value) if isinstance(value, Decimal) else value
 
 
 # Control totals: stop if the base view does not reconcile to the source.
@@ -139,7 +141,18 @@ R["affinity"] = rows("""SELECT CASE affinity_card WHEN 1 THEN 'Card holder' WHEN
     COUNT(*) AS buyers, AVG(spend) AS avg_spend, AVG(purchases) AS avg_purchases, SUM(spend) / SUM(purchases) AS avg_ticket,
     MEDIAN(spend) AS median_spend FROM buyers GROUP BY 1 ORDER BY 1""")
 
-(DATA / "m2_results.json").write_text(json.dumps(R, indent=2, default=float) + "\n")
+def rounded(value):
+    """Ratios and averages are doubles; 6 decimals keeps the file byte-identical between runs."""
+    if isinstance(value, float):
+        return round(value, 6)
+    if isinstance(value, dict):
+        return {k: rounded(v) for k, v in value.items()}
+    if isinstance(value, list):
+        return [rounded(v) for v in value]
+    return value
+
+
+(DATA / "m2_results.json").write_text(json.dumps(rounded(R), indent=2, default=float) + "\n")
 
 # ------------------------------------------------------------------ charts
 k = R["kpi"]
@@ -176,7 +189,7 @@ axes[1].barh(cats[::-1], [c["margin_pct"] for c in R["category"]][::-1], color=v
 for i, c in enumerate(R["category"][::-1]):
     axes[1].text(c["margin_pct"], i, f" {c['margin_pct']:.1f}%", va="center", fontsize=9, color=viz.INK)
 axes[1].axvline(k["margin_pct"], color=viz.MUTED, linewidth=1, linestyle="--")
-axes[1].text(k["margin_pct"], -0.9, f"overall {k['margin_pct']:.1f}%", color=viz.INK_2, fontsize=8, ha="center")
+axes[1].text(k["margin_pct"] + 0.3, len(cats) - 0.45, f"overall {k['margin_pct']:.1f}%", color=viz.INK_2, fontsize=8, ha="left")
 axes[1].set_title("Margin % by category (costed rows)")
 axes[1].set_xlim(0, 30); viz.percent_axis(axes[1]); viz.clean(axes[1], "x")
 viz.save(fig, FIG / "category_revenue_margin.png")

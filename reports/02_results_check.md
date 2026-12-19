@@ -89,7 +89,7 @@ Each answer's own SQL was re-executed on the same extract. **Faithful** = every 
 | Label each customer comment below with a sentiment (positive, neutral or negative) and one | 9.9 | – | – | – | NO SQL: answer without a query (scored elsewhere) |
 | Label each customer comment below with a sentiment (positive, neutral or negative) and one | 10.9 | – | – | – | NO SQL: answer without a query (scored elsewhere) |
 | Label each customer comment below with a sentiment (positive, neutral or negative) and one | 10.4 | – | – | – | NO SQL: answer without a query (scored elsewhere) |
-| Segment buyers by recency, frequency and spend; compare affinity-card holders. | 40.6 | 95 | 13.3 | n/a (method choice) | **REVIEW** |
+| Segment buyers by recency, frequency and spend; compare affinity-card holders. | 40.6 | 96 | 13.3 | n/a (method choice) | **REVIEW** |
 | Average spend and number of purchases for affinity-card holders vs non-holders. | 33.7 | 3 | none | 6/6 | **CORRECT** |
 | Total amount by year and the growth % vs the previous year. | 32.9 | 4 | none | 7/7 | **CORRECT** |
 | Sales by channel with % share of total sales. | 18.4 | 4 | none | 8/8 | **CORRECT** |
@@ -111,7 +111,7 @@ Each answer's own SQL was re-executed on the same extract. **Faithful** = every 
 | Write DuckDB SQL for yearly growth with LAG(): table sales(time_id DATE, amount_sold DECIM | 6.9 | – | – | – | NO SQL: answer without a query (scored elsewhere) |
 
 Analyst review notes:
-- *Segment buyers by recency, frequency and spend; compare affinity-card holders.*: Sage's summary says affinity-card holders are 'about 940 of 7,059 customers'. 940 is the number of buyers with a known AFFINITY_CARD value (223 holders + 717 non-holders); 6,119 buyers have no survey record. Semantic error.
+- *Segment buyers by recency, frequency and spend; compare affinity-card holders.*: Sage's summary says affinity-card holders are 'about 940 of 7,059 customers'. 940 is the number of buyers with a known AFFINITY_CARD value (223 holders + 717 non-holders); 6,119 buyers have no survey record. Semantic error. Its NTILE ordering has no tie-breaker, so re-executing the SQL can return a different row count (95 or 96).
 - *Forecast 2023 monthly sales by channel.*: Method: latest year x (1 + average annual growth) x seasonal share. The annual totals are correct sums of its monthly rows, but averaging growth rates lets Internet's one-off +257% (2022) drive a +73% forecast, and Tele Sales (no sales since 2019) is forecast at $416K. Compared with the backtested forecast in reports/04_evaluation.md.
 
 ## C. Earlier Sage answers (2026-12-17/18 sessions)
