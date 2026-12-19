@@ -1,0 +1,1086 @@
+{
+  "configs": [
+    {
+      "chunk_size": 600,
+      "method": "bm25",
+      "chunks": 917,
+      "index_build_s": 18.0,
+      "hit@1": 7,
+      "hit@5": 8,
+      "mrr": 0.771,
+      "answers_correct": 9,
+      "x1_refused": true,
+      "total_correct": 10,
+      "avg_answer_s": 0.027
+    },
+    {
+      "chunk_size": 600,
+      "method": "lsa",
+      "chunks": 917,
+      "index_build_s": 18.0,
+      "hit@1": 7,
+      "hit@5": 9,
+      "mrr": 0.752,
+      "answers_correct": 8,
+      "x1_refused": true,
+      "total_correct": 9,
+      "avg_answer_s": 0.125
+    },
+    {
+      "chunk_size": 600,
+      "method": "hybrid",
+      "chunks": 917,
+      "index_build_s": 18.0,
+      "hit@1": 7,
+      "hit@5": 8,
+      "mrr": 0.744,
+      "answers_correct": 8,
+      "x1_refused": true,
+      "total_correct": 9,
+      "avg_answer_s": 0.157
+    },
+    {
+      "chunk_size": 1200,
+      "method": "bm25",
+      "chunks": 459,
+      "index_build_s": 10.5,
+      "hit@1": 5,
+      "hit@5": 9,
+      "mrr": 0.664,
+      "answers_correct": 9,
+      "x1_refused": true,
+      "total_correct": 10,
+      "avg_answer_s": 0.145
+    },
+    {
+      "chunk_size": 1200,
+      "method": "lsa",
+      "chunks": 459,
+      "index_build_s": 10.5,
+      "hit@1": 6,
+      "hit@5": 9,
+      "mrr": 0.728,
+      "answers_correct": 8,
+      "x1_refused": true,
+      "total_correct": 9,
+      "avg_answer_s": 0.434
+    },
+    {
+      "chunk_size": 1200,
+      "method": "hybrid",
+      "chunks": 459,
+      "index_build_s": 10.5,
+      "hit@1": 5,
+      "hit@5": 9,
+      "mrr": 0.671,
+      "answers_correct": 10,
+      "x1_refused": true,
+      "total_correct": 11,
+      "avg_answer_s": 0.2
+    },
+    {
+      "chunk_size": 2000,
+      "method": "bm25",
+      "chunks": 275,
+      "index_build_s": 6.1,
+      "hit@1": 6,
+      "hit@5": 8,
+      "mrr": 0.703,
+      "answers_correct": 8,
+      "x1_refused": true,
+      "total_correct": 9,
+      "avg_answer_s": 0.085
+    },
+    {
+      "chunk_size": 2000,
+      "method": "lsa",
+      "chunks": 275,
+      "index_build_s": 6.1,
+      "hit@1": 6,
+      "hit@5": 8,
+      "mrr": 0.729,
+      "answers_correct": 8,
+      "x1_refused": true,
+      "total_correct": 9,
+      "avg_answer_s": 0.389
+    },
+    {
+      "chunk_size": 2000,
+      "method": "hybrid",
+      "chunks": 275,
+      "index_build_s": 6.1,
+      "hit@1": 6,
+      "hit@5": 8,
+      "mrr": 0.706,
+      "answers_correct": 9,
+      "x1_refused": true,
+      "total_correct": 10,
+      "avg_answer_s": 0.152
+    }
+  ],
+  "best": {
+    "chunk_size": 1200,
+    "method": "hybrid",
+    "chunks": 459,
+    "index_build_s": 10.5,
+    "hit@1": 5,
+    "hit@5": 9,
+    "mrr": 0.671,
+    "answers_correct": 10,
+    "x1_refused": true,
+    "total_correct": 11,
+    "avg_answer_s": 0.2
+  },
+  "best_details": [
+    {
+      "id": "R1",
+      "rank": 1,
+      "correct": true,
+      "status": "answered",
+      "coverage": 1.0,
+      "answer": "`sales_prod_bix`, `sales_promo_bix`, `sales_time_bix` |\n| Materialized View | `cal_month_sales_mv`, `fweek_pscat_sales_mv` |\n| Table             | `channels`, `countries`, `customers`, `products`, `promotions`, `times` |\n| Partitioned Table | `costs`, `sales` |\n| View              | `profits` |\n\n### Table Descriptions\n\n#### `CHANNELS`\n\n| Name               | Null       | Type           | Relations"
+    },
+    {
+      "id": "R2",
+      "rank": 3,
+      "correct": true,
+      "status": "answered",
+      "coverage": 1.0,
+      "answer": "`sales_prod_bix`, `sales_promo_bix`, `sales_time_bix` |\n| Materialized View | `cal_month_sales_mv`, `fweek_pscat_sales_mv` |\n| Table             | `channels`, `countries`, `customers`, `products`, `promotions`, `times` |\n| Partitioned Table | `costs`, `sales` |\n| View              | `profits` |\n\n### Table Descriptions\n\n#### `CHANNELS`\n\n| Name               | Null       | Type           | Relations"
+    },
+    {
+      "id": "R3",
+      "rank": 1,
+      "correct": true,
+      "status": "answered",
+      "coverage": 1.0,
+      "answer": "`sales_prod_bix`, `sales_promo_bix`, `sales_time_bix` |\n| Materialized View | `cal_month_sales_mv`, `fweek_pscat_sales_mv` |\n| Table             | `channels`, `countries`, `customers`, `products`, `promotions`, `times` |\n| Partitioned Table | `costs`, `sales` |\n| View              | `profits` |\n\n### Table Descriptions\n\n#### `CHANNELS`\n\n| Name               | Null       | Type           | Relations"
+    },
+    {
+      "id": "R4",
+      "rank": 2,
+      "correct": true,
+      "status": "answered",
+      "coverage": 0.561,
+      "answer": "You are prompted for:\n   1. `password` - enter an Oracle Database compliant password\n   2. `tablespace` - if you do not enter a tablespace, the default database tablespace is used\n\n**Note:** If the `SH` schema already exists, it is removed/dropped and\na fresh `SH` schema is installed\n\n### Dependencies and Requirements\n\n- Oracle Database 19c and higher\n- **Requires [SQLcl](https://oracle.com/sqlcl)"
+    },
+    {
+      "id": "R5",
+      "rank": 1,
+      "correct": true,
+      "status": "answered",
+      "coverage": 1.0,
+      "answer": "# Sales History Sample Schema\n\n## Schema Description\n\nSales History `(SH)` schema models a company's sales transactions and reports. The sample company does a high volume of business, so it runs business\nstatistics reports to aid in decision making. [SH-0000]"
+    },
+    {
+      "id": "K1",
+      "rank": 2,
+      "correct": true,
+      "status": "answered",
+      "coverage": 1.0,
+      "answer": "Americas 66% 63% EMEA 23% 25% Asia Pacific 11% 12% Total Revenues by Business : Cloud and software $ 58,530 19% 17% $ 49,230 Hardware 3,084 5% 3% 2,936 Services 5,743 10% 8% 5,233 Total revenues $ 67,357 17% 16% $ 57,399 % Revenues by Business : Cloud and software 87% 86% Hardware 5% 5% Services 8% 9% (1) Comprises Europe, the Middle East and Africa Total revenues increased by $10.0 billion in rep"
+    },
+    {
+      "id": "K2",
+      "rank": 1,
+      "correct": true,
+      "status": "answered",
+      "coverage": 1.0,
+      "answer": "Workforce As of May 31, 2026, we employed approximately 141,000 full-time employees, of which approximately 49,000 were employed in the U.S. and approximately 92,000 were employed internationally. Our approximate employee counts by lines of business are: 26,000 Cloud and software 34,000 Services 25,000 Sales and marketing 43,000 Research and development 2,000 Hardware 11,000 General and administra"
+    },
+    {
+      "id": "K3",
+      "rank": 1,
+      "correct": true,
+      "status": "answered",
+      "coverage": 1.0,
+      "answer": "Remaining Performance Obligations from Contracts with Customers Remaining performance obligations were $638 billion and $138 billion as of May 31, 2026 and 2025, respectively. The increase in remaining performance obligations as of May 31, 2026 in comparison to May 31, 2025 was [10K-0251]"
+    },
+    {
+      "id": "K4",
+      "rank": 4,
+      "correct": true,
+      "status": "answered",
+      "coverage": 1.0,
+      "answer": "The proportion of our cloud revenues relative to our total revenues has increased and we expect this trend to continue. Cloud revenues represented 51% and 43% of our total revenues during fiscal 2026 and 2025, respectively. [10K-0192]"
+    },
+    {
+      "id": "K5",
+      "rank": 8,
+      "correct": true,
+      "status": "answered",
+      "coverage": 1.0,
+      "answer": "Employer Identification No.) 2300 Oracle Way Austin , Texas (Address of principal executive offices) 78741 (Zip Code) ( 737 ) 867-1000 (Registrant\u2019s telephone number, including area code) Securities registered pursuant to Section 12(b) of the Act: Title of each class Trading Symbol(s) Name of each exchange on which registered Common Stock, par value $0.01 per share ORCL New York Stock Exchange Dep"
+    },
+    {
+      "id": "X1",
+      "rank": null,
+      "correct": true,
+      "status": "refused",
+      "coverage": 0.47,
+      "answer": "NOT FOUND"
+    }
+  ],
+  "threshold": 0.52,
+  "threshold_sensitivity": [
+    {
+      "threshold": 0.4,
+      "total_correct": 10,
+      "refused": []
+    },
+    {
+      "threshold": 0.45,
+      "total_correct": 10,
+      "refused": []
+    },
+    {
+      "threshold": 0.5,
+      "total_correct": 11,
+      "refused": [
+        "X1"
+      ]
+    },
+    {
+      "threshold": 0.52,
+      "total_correct": 11,
+      "refused": [
+        "X1"
+      ]
+    },
+    {
+      "threshold": 0.55,
+      "total_correct": 11,
+      "refused": [
+        "X1"
+      ]
+    },
+    {
+      "threshold": 0.6,
+      "total_correct": 10,
+      "refused": [
+        "R4",
+        "X1"
+      ]
+    },
+    {
+      "threshold": 0.7,
+      "total_correct": 10,
+      "refused": [
+        "R4",
+        "X1"
+      ]
+    }
+  ],
+  "all_details": {
+    "bm25-600": [
+      {
+        "id": "R1",
+        "rank": 1,
+        "correct": true,
+        "status": "answered",
+        "coverage": 1.0,
+        "answer": "romo_pk`, `sup_text_idx`, `times_pk` |\n| Partitioned Index | `costs_prod_bix`, `costs_time_bix`, `sales_channel_bix`, `sales_cust_bix`, `sales_prod_bix`, `sales_promo_bix`, `sales_time_bix` |\n| Materialized View | `cal_month_sales_mv`, `fweek_pscat_sales_mv` |\n| Table             | `channels`, `countries`, `customers`, `products`, `promotions`, `times` |\n| Partitioned Table | `costs`, `sales` |\n| "
+      },
+      {
+        "id": "R2",
+        "rank": 2,
+        "correct": true,
+        "status": "answered",
+        "coverage": 1.0,
+        "answer": "romo_pk`, `sup_text_idx`, `times_pk` |\n| Partitioned Index | `costs_prod_bix`, `costs_time_bix`, `sales_channel_bix`, `sales_cust_bix`, `sales_prod_bix`, `sales_promo_bix`, `sales_time_bix` |\n| Materialized View | `cal_month_sales_mv`, `fweek_pscat_sales_mv` |\n| Table             | `channels`, `countries`, `customers`, `products`, `promotions`, `times` |\n| Partitioned Table | `costs`, `sales` |\n| "
+      },
+      {
+        "id": "R3",
+        "rank": 1,
+        "correct": true,
+        "status": "answered",
+        "coverage": 1.0,
+        "answer": "romo_pk`, `sup_text_idx`, `times_pk` |\n| Partitioned Index | `costs_prod_bix`, `costs_time_bix`, `sales_channel_bix`, `sales_cust_bix`, `sales_prod_bix`, `sales_promo_bix`, `sales_time_bix` |\n| Materialized View | `cal_month_sales_mv`, `fweek_pscat_sales_mv` |\n| Table             | `channels`, `countries`, `customers`, `products`, `promotions`, `times` |\n| Partitioned Table | `costs`, `sales` |\n| "
+      },
+      {
+        "id": "R4",
+        "rank": 1,
+        "correct": true,
+        "status": "answered",
+        "coverage": 0.552,
+        "answer": "You are prompted for:\n   1. `password` - enter an Oracle Database compliant password\n   2. `tablespace` - if you do not enter a tablespace, the default database tablespace is used\n\n**Note:** If the `SH` schema already exists, it is removed/dropped and\na fresh `SH` schema is installed\n\n### Dependencies and Requirements\n\n- Oracle Database 19c and higher\n- **Requires [SQLcl](https://oracle.com/sqlcl)"
+      },
+      {
+        "id": "R5",
+        "rank": 1,
+        "correct": true,
+        "status": "answered",
+        "coverage": 1.0,
+        "answer": "# Sales History Sample Schema\n\n## Schema Description\n\nSales History `(SH)` schema models a company's sales transactions and reports. The sample company does a high volume of business, so it runs business\nstatistics reports to aid in decision making. [SH-0000]"
+      },
+      {
+        "id": "K1",
+        "rank": 23,
+        "correct": false,
+        "status": "answered",
+        "coverage": 1.0,
+        "answer": "proportion of our cloud revenues relative to our total revenues has increased, and our cloud revenues represented 51%, 43% and 37% of our total revenues during fiscal 2026, 2025 and 2024, respectively. We expect these trends to continue. [10K-0032]"
+      },
+      {
+        "id": "K2",
+        "rank": 1,
+        "correct": true,
+        "status": "answered",
+        "coverage": 1.0,
+        "answer": "Workforce As of May 31, 2026, we employed approximately 141,000 full-time employees, of which approximately 49,000 were employed in the U.S. and approximately 92,000 were employed internationally. Our approximate employee counts [10K-0100]"
+      },
+      {
+        "id": "K3",
+        "rank": 1,
+        "correct": true,
+        "status": "answered",
+        "coverage": 1.0,
+        "answer": "Contracts with Customers Remaining performance obligations were $638 billion and $138 billion as of May 31, 2026 and 2025, respectively. The increase in remaining performance obligations as of May 31, 2026 in comparison to May 31, 2025 was primarily attributable to certain significant cloud contracts that were entered into during the period. [10K-0504]"
+      },
+      {
+        "id": "K4",
+        "rank": 1,
+        "correct": true,
+        "status": "answered",
+        "coverage": 1.0,
+        "answer": "proportion of our cloud revenues relative to our total revenues has increased, and our cloud revenues represented 51%, 43% and 37% of our total revenues during fiscal 2026, 2025 and 2024, respectively. We expect these trends to continue. [10K-0032]"
+      },
+      {
+        "id": "K5",
+        "rank": 6,
+        "correct": true,
+        "status": "answered",
+        "coverage": 1.0,
+        "answer": "Employer Identification No.) 2300 Oracle Way Austin , Texas (Address of principal executive offices) 78741 (Zip Code) ( 737 ) 867-1000 (Registrant\u2019s telephone number, including area code) Securities registered pursuant to Section 12(b) of the Act: Title of each class Trading Symbol(s) Name of each exchange on which registered Common Stock, par value $0.01 per share ORCL New York Stock Exchange Dep"
+      },
+      {
+        "id": "X1",
+        "rank": null,
+        "correct": true,
+        "status": "refused",
+        "coverage": 0.46,
+        "answer": "NOT FOUND"
+      }
+    ],
+    "lsa-600": [
+      {
+        "id": "R1",
+        "rank": 1,
+        "correct": true,
+        "status": "answered",
+        "coverage": 1.0,
+        "answer": "romo_pk`, `sup_text_idx`, `times_pk` |\n| Partitioned Index | `costs_prod_bix`, `costs_time_bix`, `sales_channel_bix`, `sales_cust_bix`, `sales_prod_bix`, `sales_promo_bix`, `sales_time_bix` |\n| Materialized View | `cal_month_sales_mv`, `fweek_pscat_sales_mv` |\n| Table             | `channels`, `countries`, `customers`, `products`, `promotions`, `times` |\n| Partitioned Table | `costs`, `sales` |\n| "
+      },
+      {
+        "id": "R2",
+        "rank": 5,
+        "correct": true,
+        "status": "answered",
+        "coverage": 1.0,
+        "answer": "romo_pk`, `sup_text_idx`, `times_pk` |\n| Partitioned Index | `costs_prod_bix`, `costs_time_bix`, `sales_channel_bix`, `sales_cust_bix`, `sales_prod_bix`, `sales_promo_bix`, `sales_time_bix` |\n| Materialized View | `cal_month_sales_mv`, `fweek_pscat_sales_mv` |\n| Table             | `channels`, `countries`, `customers`, `products`, `promotions`, `times` |\n| Partitioned Table | `costs`, `sales` |\n| "
+      },
+      {
+        "id": "R3",
+        "rank": 1,
+        "correct": true,
+        "status": "answered",
+        "coverage": 1.0,
+        "answer": "romo_pk`, `sup_text_idx`, `times_pk` |\n| Partitioned Index | `costs_prod_bix`, `costs_time_bix`, `sales_channel_bix`, `sales_cust_bix`, `sales_prod_bix`, `sales_promo_bix`, `sales_time_bix` |\n| Materialized View | `cal_month_sales_mv`, `fweek_pscat_sales_mv` |\n| Table             | `channels`, `countries`, `customers`, `products`, `promotions`, `times` |\n| Partitioned Table | `costs`, `sales` |\n| "
+      },
+      {
+        "id": "R4",
+        "rank": 1,
+        "correct": true,
+        "status": "answered",
+        "coverage": 0.552,
+        "answer": "You are prompted for:\n   1. `password` - enter an Oracle Database compliant password\n   2. `tablespace` - if you do not enter a tablespace, the default database tablespace is used\n\n**Note:** If the `SH` schema already exists, it is removed/dropped and\na fresh `SH` schema is installed\n\n### Dependencies and Requirements\n\n- Oracle Database 19c and higher\n- **Requires [SQLcl](https://oracle.com/sqlcl)"
+      },
+      {
+        "id": "R5",
+        "rank": 1,
+        "correct": true,
+        "status": "answered",
+        "coverage": 1.0,
+        "answer": "# Sales History Sample Schema\n\n## Schema Description\n\nSales History `(SH)` schema models a company's sales transactions and reports. The sample company does a high volume of business, so it runs business\nstatistics reports to aid in decision making. [SH-0000]"
+      },
+      {
+        "id": "K1",
+        "rank": 4,
+        "correct": false,
+        "status": "answered",
+        "coverage": 1.0,
+        "answer": "proportion of our cloud revenues relative to our total revenues has increased, and our cloud revenues represented 51%, 43% and 37% of our total revenues during fiscal 2026, 2025 and 2024, respectively. We expect these trends to continue. [10K-0032]"
+      },
+      {
+        "id": "K2",
+        "rank": 1,
+        "correct": true,
+        "status": "answered",
+        "coverage": 1.0,
+        "answer": "Workforce As of May 31, 2026, we employed approximately 141,000 full-time employees, of which approximately 49,000 were employed in the U.S. and approximately 92,000 were employed internationally. Our approximate employee counts [10K-0100]"
+      },
+      {
+        "id": "K3",
+        "rank": 1,
+        "correct": true,
+        "status": "answered",
+        "coverage": 1.0,
+        "answer": "Contracts with Customers Remaining performance obligations were $638 billion and $138 billion as of May 31, 2026 and 2025, respectively. The increase in remaining performance obligations as of May 31, 2026 in comparison to May 31, 2025 was primarily attributable to certain significant cloud contracts that were entered into during the period. [10K-0504]"
+      },
+      {
+        "id": "K4",
+        "rank": 1,
+        "correct": true,
+        "status": "answered",
+        "coverage": 1.0,
+        "answer": "proportion of our cloud revenues relative to our total revenues has increased, and our cloud revenues represented 51%, 43% and 37% of our total revenues during fiscal 2026, 2025 and 2024, respectively. We expect these trends to continue. [10K-0032]"
+      },
+      {
+        "id": "K5",
+        "rank": 15,
+        "correct": false,
+        "status": "answered",
+        "coverage": 0.631,
+        "answer": "d our management, including our Principal Executive Officers and Principal Financial Officer, of the effectiveness of the design and operation of our disclosure controls and procedures pursuant to Exchange Act Rules 13a-15(e) and 15d-15(e). Based on our management\u2019s evaluation (with the participation of our Principal Executive Officers and Principal Financial Officer), as of the end of the period "
+      },
+      {
+        "id": "X1",
+        "rank": null,
+        "correct": true,
+        "status": "refused",
+        "coverage": 0.46,
+        "answer": "NOT FOUND"
+      }
+    ],
+    "hybrid-600": [
+      {
+        "id": "R1",
+        "rank": 1,
+        "correct": true,
+        "status": "answered",
+        "coverage": 1.0,
+        "answer": "romo_pk`, `sup_text_idx`, `times_pk` |\n| Partitioned Index | `costs_prod_bix`, `costs_time_bix`, `sales_channel_bix`, `sales_cust_bix`, `sales_prod_bix`, `sales_promo_bix`, `sales_time_bix` |\n| Materialized View | `cal_month_sales_mv`, `fweek_pscat_sales_mv` |\n| Table             | `channels`, `countries`, `customers`, `products`, `promotions`, `times` |\n| Partitioned Table | `costs`, `sales` |\n| "
+      },
+      {
+        "id": "R2",
+        "rank": 4,
+        "correct": true,
+        "status": "answered",
+        "coverage": 1.0,
+        "answer": "romo_pk`, `sup_text_idx`, `times_pk` |\n| Partitioned Index | `costs_prod_bix`, `costs_time_bix`, `sales_channel_bix`, `sales_cust_bix`, `sales_prod_bix`, `sales_promo_bix`, `sales_time_bix` |\n| Materialized View | `cal_month_sales_mv`, `fweek_pscat_sales_mv` |\n| Table             | `channels`, `countries`, `customers`, `products`, `promotions`, `times` |\n| Partitioned Table | `costs`, `sales` |\n| "
+      },
+      {
+        "id": "R3",
+        "rank": 1,
+        "correct": true,
+        "status": "answered",
+        "coverage": 1.0,
+        "answer": "romo_pk`, `sup_text_idx`, `times_pk` |\n| Partitioned Index | `costs_prod_bix`, `costs_time_bix`, `sales_channel_bix`, `sales_cust_bix`, `sales_prod_bix`, `sales_promo_bix`, `sales_time_bix` |\n| Materialized View | `cal_month_sales_mv`, `fweek_pscat_sales_mv` |\n| Table             | `channels`, `countries`, `customers`, `products`, `promotions`, `times` |\n| Partitioned Table | `costs`, `sales` |\n| "
+      },
+      {
+        "id": "R4",
+        "rank": 1,
+        "correct": true,
+        "status": "answered",
+        "coverage": 0.552,
+        "answer": "You are prompted for:\n   1. `password` - enter an Oracle Database compliant password\n   2. `tablespace` - if you do not enter a tablespace, the default database tablespace is used\n\n**Note:** If the `SH` schema already exists, it is removed/dropped and\na fresh `SH` schema is installed\n\n### Dependencies and Requirements\n\n- Oracle Database 19c and higher\n- **Requires [SQLcl](https://oracle.com/sqlcl)"
+      },
+      {
+        "id": "R5",
+        "rank": 1,
+        "correct": true,
+        "status": "answered",
+        "coverage": 1.0,
+        "answer": "# Sales History Sample Schema\n\n## Schema Description\n\nSales History `(SH)` schema models a company's sales transactions and reports. The sample company does a high volume of business, so it runs business\nstatistics reports to aid in decision making. [SH-0000]"
+      },
+      {
+        "id": "K1",
+        "rank": 10,
+        "correct": false,
+        "status": "answered",
+        "coverage": 1.0,
+        "answer": "proportion of our cloud revenues relative to our total revenues has increased, and our cloud revenues represented 51%, 43% and 37% of our total revenues during fiscal 2026, 2025 and 2024, respectively. We expect these trends to continue. [10K-0032]"
+      },
+      {
+        "id": "K2",
+        "rank": 1,
+        "correct": true,
+        "status": "answered",
+        "coverage": 1.0,
+        "answer": "Workforce As of May 31, 2026, we employed approximately 141,000 full-time employees, of which approximately 49,000 were employed in the U.S. and approximately 92,000 were employed internationally. Our approximate employee counts [10K-0100]"
+      },
+      {
+        "id": "K3",
+        "rank": 1,
+        "correct": true,
+        "status": "answered",
+        "coverage": 1.0,
+        "answer": "Contracts with Customers Remaining performance obligations were $638 billion and $138 billion as of May 31, 2026 and 2025, respectively. The increase in remaining performance obligations as of May 31, 2026 in comparison to May 31, 2025 was primarily attributable to certain significant cloud contracts that were entered into during the period. [10K-0504]"
+      },
+      {
+        "id": "K4",
+        "rank": 1,
+        "correct": true,
+        "status": "answered",
+        "coverage": 1.0,
+        "answer": "proportion of our cloud revenues relative to our total revenues has increased, and our cloud revenues represented 51%, 43% and 37% of our total revenues during fiscal 2026, 2025 and 2024, respectively. We expect these trends to continue. [10K-0032]"
+      },
+      {
+        "id": "K5",
+        "rank": 11,
+        "correct": false,
+        "status": "answered",
+        "coverage": 0.631,
+        "answer": "d our management, including our Principal Executive Officers and Principal Financial Officer, of the effectiveness of the design and operation of our disclosure controls and procedures pursuant to Exchange Act Rules 13a-15(e) and 15d-15(e). Based on our management\u2019s evaluation (with the participation of our Principal Executive Officers and Principal Financial Officer), as of the end of the period "
+      },
+      {
+        "id": "X1",
+        "rank": null,
+        "correct": true,
+        "status": "refused",
+        "coverage": 0.46,
+        "answer": "NOT FOUND"
+      }
+    ],
+    "bm25-1200": [
+      {
+        "id": "R1",
+        "rank": 1,
+        "correct": true,
+        "status": "answered",
+        "coverage": 1.0,
+        "answer": "`sales_prod_bix`, `sales_promo_bix`, `sales_time_bix` |\n| Materialized View | `cal_month_sales_mv`, `fweek_pscat_sales_mv` |\n| Table             | `channels`, `countries`, `customers`, `products`, `promotions`, `times` |\n| Partitioned Table | `costs`, `sales` |\n| View              | `profits` |\n\n### Table Descriptions\n\n#### `CHANNELS`\n\n| Name               | Null       | Type           | Relations"
+      },
+      {
+        "id": "R2",
+        "rank": 3,
+        "correct": true,
+        "status": "answered",
+        "coverage": 1.0,
+        "answer": "`sales_prod_bix`, `sales_promo_bix`, `sales_time_bix` |\n| Materialized View | `cal_month_sales_mv`, `fweek_pscat_sales_mv` |\n| Table             | `channels`, `countries`, `customers`, `products`, `promotions`, `times` |\n| Partitioned Table | `costs`, `sales` |\n| View              | `profits` |\n\n### Table Descriptions\n\n#### `CHANNELS`\n\n| Name               | Null       | Type           | Relations"
+      },
+      {
+        "id": "R3",
+        "rank": 1,
+        "correct": true,
+        "status": "answered",
+        "coverage": 1.0,
+        "answer": "`sales_prod_bix`, `sales_promo_bix`, `sales_time_bix` |\n| Materialized View | `cal_month_sales_mv`, `fweek_pscat_sales_mv` |\n| Table             | `channels`, `countries`, `customers`, `products`, `promotions`, `times` |\n| Partitioned Table | `costs`, `sales` |\n| View              | `profits` |\n\n### Table Descriptions\n\n#### `CHANNELS`\n\n| Name               | Null       | Type           | Relations"
+      },
+      {
+        "id": "R4",
+        "rank": 2,
+        "correct": true,
+        "status": "answered",
+        "coverage": 0.561,
+        "answer": "You are prompted for:\n   1. `password` - enter an Oracle Database compliant password\n   2. `tablespace` - if you do not enter a tablespace, the default database tablespace is used\n\n**Note:** If the `SH` schema already exists, it is removed/dropped and\na fresh `SH` schema is installed\n\n### Dependencies and Requirements\n\n- Oracle Database 19c and higher\n- **Requires [SQLcl](https://oracle.com/sqlcl)"
+      },
+      {
+        "id": "R5",
+        "rank": 1,
+        "correct": true,
+        "status": "answered",
+        "coverage": 1.0,
+        "answer": "# Sales History Sample Schema\n\n## Schema Description\n\nSales History `(SH)` schema models a company's sales transactions and reports. The sample company does a high volume of business, so it runs business\nstatistics reports to aid in decision making. [SH-0000]"
+      },
+      {
+        "id": "K1",
+        "rank": 3,
+        "correct": false,
+        "status": "answered",
+        "coverage": 1.0,
+        "answer": "proportion of our cloud revenues relative to our total revenues has increased, and our cloud revenues represented 51%, 43% and 37% of our total revenues during fiscal 2026, 2025 and 2024, respectively. We expect these trends to continue. [10K-0016]"
+      },
+      {
+        "id": "K2",
+        "rank": 1,
+        "correct": true,
+        "status": "answered",
+        "coverage": 1.0,
+        "answer": "Workforce As of May 31, 2026, we employed approximately 141,000 full-time employees, of which approximately 49,000 were employed in the U.S. and approximately 92,000 were employed internationally. Our approximate employee counts by lines of business are: 26,000 Cloud and software 34,000 Services 25,000 Sales and marketing 43,000 Research and development 2,000 Hardware 11,000 General and administra"
+      },
+      {
+        "id": "K3",
+        "rank": 1,
+        "correct": true,
+        "status": "answered",
+        "coverage": 1.0,
+        "answer": "Remaining Performance Obligations from Contracts with Customers Remaining performance obligations were $638 billion and $138 billion as of May 31, 2026 and 2025, respectively. The increase in remaining performance obligations as of May 31, 2026 in comparison to May 31, 2025 was [10K-0251]"
+      },
+      {
+        "id": "K4",
+        "rank": 3,
+        "correct": true,
+        "status": "answered",
+        "coverage": 1.0,
+        "answer": "proportion of our cloud revenues relative to our total revenues has increased, and our cloud revenues represented 51%, 43% and 37% of our total revenues during fiscal 2026, 2025 and 2024, respectively. We expect these trends to continue. [10K-0016]"
+      },
+      {
+        "id": "K5",
+        "rank": 7,
+        "correct": true,
+        "status": "answered",
+        "coverage": 1.0,
+        "answer": "Employer Identification No.) 2300 Oracle Way Austin , Texas (Address of principal executive offices) 78741 (Zip Code) ( 737 ) 867-1000 (Registrant\u2019s telephone number, including area code) Securities registered pursuant to Section 12(b) of the Act: Title of each class Trading Symbol(s) Name of each exchange on which registered Common Stock, par value $0.01 per share ORCL New York Stock Exchange Dep"
+      },
+      {
+        "id": "X1",
+        "rank": null,
+        "correct": true,
+        "status": "refused",
+        "coverage": 0.47,
+        "answer": "NOT FOUND"
+      }
+    ],
+    "lsa-1200": [
+      {
+        "id": "R1",
+        "rank": 1,
+        "correct": true,
+        "status": "answered",
+        "coverage": 1.0,
+        "answer": "`sales_prod_bix`, `sales_promo_bix`, `sales_time_bix` |\n| Materialized View | `cal_month_sales_mv`, `fweek_pscat_sales_mv` |\n| Table             | `channels`, `countries`, `customers`, `products`, `promotions`, `times` |\n| Partitioned Table | `costs`, `sales` |\n| View              | `profits` |\n\n### Table Descriptions\n\n#### `CHANNELS`\n\n| Name               | Null       | Type           | Relations"
+      },
+      {
+        "id": "R2",
+        "rank": 3,
+        "correct": true,
+        "status": "answered",
+        "coverage": 1.0,
+        "answer": "`sales_prod_bix`, `sales_promo_bix`, `sales_time_bix` |\n| Materialized View | `cal_month_sales_mv`, `fweek_pscat_sales_mv` |\n| Table             | `channels`, `countries`, `customers`, `products`, `promotions`, `times` |\n| Partitioned Table | `costs`, `sales` |\n| View              | `profits` |\n\n### Table Descriptions\n\n#### `CHANNELS`\n\n| Name               | Null       | Type           | Relations"
+      },
+      {
+        "id": "R3",
+        "rank": 1,
+        "correct": true,
+        "status": "answered",
+        "coverage": 1.0,
+        "answer": "`sales_prod_bix`, `sales_promo_bix`, `sales_time_bix` |\n| Materialized View | `cal_month_sales_mv`, `fweek_pscat_sales_mv` |\n| Table             | `channels`, `countries`, `customers`, `products`, `promotions`, `times` |\n| Partitioned Table | `costs`, `sales` |\n| View              | `profits` |\n\n### Table Descriptions\n\n#### `CHANNELS`\n\n| Name               | Null       | Type           | Relations"
+      },
+      {
+        "id": "R4",
+        "rank": 1,
+        "correct": true,
+        "status": "answered",
+        "coverage": 0.561,
+        "answer": "You are prompted for:\n   1. `password` - enter an Oracle Database compliant password\n   2. `tablespace` - if you do not enter a tablespace, the default database tablespace is used\n\n**Note:** If the `SH` schema already exists, it is removed/dropped and\na fresh `SH` schema is installed\n\n### Dependencies and Requirements\n\n- Oracle Database 19c and higher\n- **Requires [SQLcl](https://oracle.com/sqlcl)"
+      },
+      {
+        "id": "R5",
+        "rank": 1,
+        "correct": true,
+        "status": "answered",
+        "coverage": 1.0,
+        "answer": "# Sales History Sample Schema\n\n## Schema Description\n\nSales History `(SH)` schema models a company's sales transactions and reports. The sample company does a high volume of business, so it runs business\nstatistics reports to aid in decision making. [SH-0000]"
+      },
+      {
+        "id": "K1",
+        "rank": 3,
+        "correct": false,
+        "status": "answered",
+        "coverage": 1.0,
+        "answer": "Our cloud and software business\u2019 total revenues increased by $9.3 billion in reported currency in fiscal 2026 relative to fiscal 2025 primarily due to an increase in cloud revenues as customers purchased our applications and infrastructure technologies and renewed their related cloud contracts. Excluding the favorable impact of currency rate fluctuations of 2% in fiscal 2026, cloud applications an"
+      },
+      {
+        "id": "K2",
+        "rank": 1,
+        "correct": true,
+        "status": "answered",
+        "coverage": 1.0,
+        "answer": "Workforce As of May 31, 2026, we employed approximately 141,000 full-time employees, of which approximately 49,000 were employed in the U.S. and approximately 92,000 were employed internationally. Our approximate employee counts by lines of business are: 26,000 Cloud and software 34,000 Services 25,000 Sales and marketing 43,000 Research and development 2,000 Hardware 11,000 General and administra"
+      },
+      {
+        "id": "K3",
+        "rank": 1,
+        "correct": true,
+        "status": "answered",
+        "coverage": 1.0,
+        "answer": "These seasonal impacts and the timing of booking of large contracts influence how our remaining performance obligations change over time and, combined with foreign exchange rate fluctuations and other factors, influence the amount of remaining performance obligations that we report at a point in time. As of May 31, 2026, our remaining performance obligations were $ 638 billion , of which we expect"
+      },
+      {
+        "id": "K4",
+        "rank": 2,
+        "correct": true,
+        "status": "answered",
+        "coverage": 1.0,
+        "answer": "The proportion of our cloud revenues relative to our total revenues has increased and we expect this trend to continue. Cloud revenues represented 51% and 43% of our total revenues during fiscal 2026 and 2025, respectively. [10K-0192]"
+      },
+      {
+        "id": "K5",
+        "rank": 9,
+        "correct": false,
+        "status": "answered",
+        "coverage": 0.644,
+        "answer": "Control s and Procedures Evaluation of Disclosure Controls and Procedures As of the end of the period covered by this Annual Report on Form 10-K, we carried out an evaluation under the supervision and with the participation of our Disclosure Committee and our management, including our Principal Executive Officers and Principal Financial Officer, of the effectiveness of the design and operation of "
+      },
+      {
+        "id": "X1",
+        "rank": null,
+        "correct": true,
+        "status": "refused",
+        "coverage": 0.47,
+        "answer": "NOT FOUND"
+      }
+    ],
+    "hybrid-1200": [
+      {
+        "id": "R1",
+        "rank": 1,
+        "correct": true,
+        "status": "answered",
+        "coverage": 1.0,
+        "answer": "`sales_prod_bix`, `sales_promo_bix`, `sales_time_bix` |\n| Materialized View | `cal_month_sales_mv`, `fweek_pscat_sales_mv` |\n| Table             | `channels`, `countries`, `customers`, `products`, `promotions`, `times` |\n| Partitioned Table | `costs`, `sales` |\n| View              | `profits` |\n\n### Table Descriptions\n\n#### `CHANNELS`\n\n| Name               | Null       | Type           | Relations"
+      },
+      {
+        "id": "R2",
+        "rank": 3,
+        "correct": true,
+        "status": "answered",
+        "coverage": 1.0,
+        "answer": "`sales_prod_bix`, `sales_promo_bix`, `sales_time_bix` |\n| Materialized View | `cal_month_sales_mv`, `fweek_pscat_sales_mv` |\n| Table             | `channels`, `countries`, `customers`, `products`, `promotions`, `times` |\n| Partitioned Table | `costs`, `sales` |\n| View              | `profits` |\n\n### Table Descriptions\n\n#### `CHANNELS`\n\n| Name               | Null       | Type           | Relations"
+      },
+      {
+        "id": "R3",
+        "rank": 1,
+        "correct": true,
+        "status": "answered",
+        "coverage": 1.0,
+        "answer": "`sales_prod_bix`, `sales_promo_bix`, `sales_time_bix` |\n| Materialized View | `cal_month_sales_mv`, `fweek_pscat_sales_mv` |\n| Table             | `channels`, `countries`, `customers`, `products`, `promotions`, `times` |\n| Partitioned Table | `costs`, `sales` |\n| View              | `profits` |\n\n### Table Descriptions\n\n#### `CHANNELS`\n\n| Name               | Null       | Type           | Relations"
+      },
+      {
+        "id": "R4",
+        "rank": 2,
+        "correct": true,
+        "status": "answered",
+        "coverage": 0.561,
+        "answer": "You are prompted for:\n   1. `password` - enter an Oracle Database compliant password\n   2. `tablespace` - if you do not enter a tablespace, the default database tablespace is used\n\n**Note:** If the `SH` schema already exists, it is removed/dropped and\na fresh `SH` schema is installed\n\n### Dependencies and Requirements\n\n- Oracle Database 19c and higher\n- **Requires [SQLcl](https://oracle.com/sqlcl)"
+      },
+      {
+        "id": "R5",
+        "rank": 1,
+        "correct": true,
+        "status": "answered",
+        "coverage": 1.0,
+        "answer": "# Sales History Sample Schema\n\n## Schema Description\n\nSales History `(SH)` schema models a company's sales transactions and reports. The sample company does a high volume of business, so it runs business\nstatistics reports to aid in decision making. [SH-0000]"
+      },
+      {
+        "id": "K1",
+        "rank": 2,
+        "correct": true,
+        "status": "answered",
+        "coverage": 1.0,
+        "answer": "Americas 66% 63% EMEA 23% 25% Asia Pacific 11% 12% Total Revenues by Business : Cloud and software $ 58,530 19% 17% $ 49,230 Hardware 3,084 5% 3% 2,936 Services 5,743 10% 8% 5,233 Total revenues $ 67,357 17% 16% $ 57,399 % Revenues by Business : Cloud and software 87% 86% Hardware 5% 5% Services 8% 9% (1) Comprises Europe, the Middle East and Africa Total revenues increased by $10.0 billion in rep"
+      },
+      {
+        "id": "K2",
+        "rank": 1,
+        "correct": true,
+        "status": "answered",
+        "coverage": 1.0,
+        "answer": "Workforce As of May 31, 2026, we employed approximately 141,000 full-time employees, of which approximately 49,000 were employed in the U.S. and approximately 92,000 were employed internationally. Our approximate employee counts by lines of business are: 26,000 Cloud and software 34,000 Services 25,000 Sales and marketing 43,000 Research and development 2,000 Hardware 11,000 General and administra"
+      },
+      {
+        "id": "K3",
+        "rank": 1,
+        "correct": true,
+        "status": "answered",
+        "coverage": 1.0,
+        "answer": "Remaining Performance Obligations from Contracts with Customers Remaining performance obligations were $638 billion and $138 billion as of May 31, 2026 and 2025, respectively. The increase in remaining performance obligations as of May 31, 2026 in comparison to May 31, 2025 was [10K-0251]"
+      },
+      {
+        "id": "K4",
+        "rank": 4,
+        "correct": true,
+        "status": "answered",
+        "coverage": 1.0,
+        "answer": "The proportion of our cloud revenues relative to our total revenues has increased and we expect this trend to continue. Cloud revenues represented 51% and 43% of our total revenues during fiscal 2026 and 2025, respectively. [10K-0192]"
+      },
+      {
+        "id": "K5",
+        "rank": 8,
+        "correct": true,
+        "status": "answered",
+        "coverage": 1.0,
+        "answer": "Employer Identification No.) 2300 Oracle Way Austin , Texas (Address of principal executive offices) 78741 (Zip Code) ( 737 ) 867-1000 (Registrant\u2019s telephone number, including area code) Securities registered pursuant to Section 12(b) of the Act: Title of each class Trading Symbol(s) Name of each exchange on which registered Common Stock, par value $0.01 per share ORCL New York Stock Exchange Dep"
+      },
+      {
+        "id": "X1",
+        "rank": null,
+        "correct": true,
+        "status": "refused",
+        "coverage": 0.47,
+        "answer": "NOT FOUND"
+      }
+    ],
+    "bm25-2000": [
+      {
+        "id": "R1",
+        "rank": 1,
+        "correct": true,
+        "status": "answered",
+        "coverage": 1.0,
+        "answer": "`products_prod_subcat_ix`, `promo_pk`, `sup_text_idx`, `times_pk` |\n| Partitioned Index | `costs_prod_bix`, `costs_time_bix`, `sales_channel_bix`, `sales_cust_bix`, `sales_prod_bix`, `sales_promo_bix`, `sales_time_bix` |\n| Materialized View | `cal_month_sales_mv`, `fweek_pscat_sales_mv` |\n| Table             | `channels`, `countries`, `customers`, `products`, `promotions`, `times` |\n| Partitioned "
+      },
+      {
+        "id": "R2",
+        "rank": 2,
+        "correct": true,
+        "status": "answered",
+        "coverage": 1.0,
+        "answer": "`products_prod_subcat_ix`, `promo_pk`, `sup_text_idx`, `times_pk` |\n| Partitioned Index | `costs_prod_bix`, `costs_time_bix`, `sales_channel_bix`, `sales_cust_bix`, `sales_prod_bix`, `sales_promo_bix`, `sales_time_bix` |\n| Materialized View | `cal_month_sales_mv`, `fweek_pscat_sales_mv` |\n| Table             | `channels`, `countries`, `customers`, `products`, `promotions`, `times` |\n| Partitioned "
+      },
+      {
+        "id": "R3",
+        "rank": 1,
+        "correct": true,
+        "status": "answered",
+        "coverage": 1.0,
+        "answer": "`products_prod_subcat_ix`, `promo_pk`, `sup_text_idx`, `times_pk` |\n| Partitioned Index | `costs_prod_bix`, `costs_time_bix`, `sales_channel_bix`, `sales_cust_bix`, `sales_prod_bix`, `sales_promo_bix`, `sales_time_bix` |\n| Materialized View | `cal_month_sales_mv`, `fweek_pscat_sales_mv` |\n| Table             | `channels`, `countries`, `customers`, `products`, `promotions`, `times` |\n| Partitioned "
+      },
+      {
+        "id": "R4",
+        "rank": 1,
+        "correct": true,
+        "status": "answered",
+        "coverage": 0.596,
+        "answer": "You are prompted for:\n   1. `password` - enter an Oracle Database compliant password\n   2. `tablespace` - if you do not enter a tablespace, the default database tablespace is used\n\n**Note:** If the `SH` schema already exists, it is removed/dropped and\na fresh `SH` schema is installed\n\n### Dependencies and Requirements\n\n- Oracle Database 19c and higher\n- **Requires [SQLcl](https://oracle.com/sqlcl)"
+      },
+      {
+        "id": "R5",
+        "rank": 1,
+        "correct": true,
+        "status": "answered",
+        "coverage": 1.0,
+        "answer": "# Sales History Sample Schema\n\n## Schema Description\n\nSales History `(SH)` schema models a company's sales transactions and reports. The sample company does a high volume of business, so it runs business\nstatistics reports to aid in decision making. [SH-0000]"
+      },
+      {
+        "id": "K1",
+        "rank": 6,
+        "correct": false,
+        "status": "answered",
+        "coverage": 1.0,
+        "answer": "The proportion of our cloud revenues relative to our total revenues has increased, and our cloud revenues represented 51%, 43% and 37% of our total revenues during fiscal 2026, 2025 and 2024, respectively. We expect these trends to continue. [10K-0009]"
+      },
+      {
+        "id": "K2",
+        "rank": 1,
+        "correct": true,
+        "status": "answered",
+        "coverage": 1.0,
+        "answer": "Workforce As of May 31, 2026, we employed approximately 141,000 full-time employees, of which approximately 49,000 were employed in the U.S. and approximately 92,000 were employed internationally. Our approximate employee counts by lines of business are: 26,000 Cloud and software 34,000 Services 25,000 Sales and marketing 43,000 Research and development 2,000 Hardware 11,000 General and administra"
+      },
+      {
+        "id": "K3",
+        "rank": 1,
+        "correct": true,
+        "status": "answered",
+        "coverage": 1.0,
+        "answer": "Remaining Performance Obligations from Contracts with Customers Remaining performance obligations were $638 billion and $138 billion as of May 31, 2026 and 2025, respectively. The increase in remaining performance obligations as of May 31, 2026 in comparison to May 31, 2025 was primarily attributable to certain significant cloud contracts that were entered into during the period. [10K-0151]"
+      },
+      {
+        "id": "K4",
+        "rank": 5,
+        "correct": false,
+        "status": "answered",
+        "coverage": 1.0,
+        "answer": "17% 39,721 Total Operating Margin $ 20,606 17% 13% $ 17,678 Total Operating Margin % 31% 31% % Revenues by Geography : Americas 66% 63% EMEA 23% 25% Asia Pacific 11% 12% Total Revenues by Business : Cloud and software $ 58,530 19% 17% $ 49,230 Hardware 3,084 5% 3% 2,936 Services 5,743 10% 8% 5,233 Total revenues $ 67,357 17% 16% $ 57,399 % Revenues by Business : Cloud and software 87% 86% Hardware"
+      },
+      {
+        "id": "K5",
+        "rank": 6,
+        "correct": true,
+        "status": "answered",
+        "coverage": 1.0,
+        "answer": "Employer Identification No.) 2300 Oracle Way Austin , Texas (Address of principal executive offices) 78741 (Zip Code) ( 737 ) 867-1000 (Registrant\u2019s telephone number, including area code) Securities registered pursuant to Section 12(b) of the Act: Title of each class Trading Symbol(s) Name of each exchange on which registered Common Stock, par value $0.01 per share ORCL New York Stock Exchange Dep"
+      },
+      {
+        "id": "X1",
+        "rank": null,
+        "correct": true,
+        "status": "refused",
+        "coverage": 0.483,
+        "answer": "NOT FOUND"
+      }
+    ],
+    "lsa-2000": [
+      {
+        "id": "R1",
+        "rank": 1,
+        "correct": true,
+        "status": "answered",
+        "coverage": 1.0,
+        "answer": "`products_prod_subcat_ix`, `promo_pk`, `sup_text_idx`, `times_pk` |\n| Partitioned Index | `costs_prod_bix`, `costs_time_bix`, `sales_channel_bix`, `sales_cust_bix`, `sales_prod_bix`, `sales_promo_bix`, `sales_time_bix` |\n| Materialized View | `cal_month_sales_mv`, `fweek_pscat_sales_mv` |\n| Table             | `channels`, `countries`, `customers`, `products`, `promotions`, `times` |\n| Partitioned "
+      },
+      {
+        "id": "R2",
+        "rank": 2,
+        "correct": true,
+        "status": "answered",
+        "coverage": 1.0,
+        "answer": "`products_prod_subcat_ix`, `promo_pk`, `sup_text_idx`, `times_pk` |\n| Partitioned Index | `costs_prod_bix`, `costs_time_bix`, `sales_channel_bix`, `sales_cust_bix`, `sales_prod_bix`, `sales_promo_bix`, `sales_time_bix` |\n| Materialized View | `cal_month_sales_mv`, `fweek_pscat_sales_mv` |\n| Table             | `channels`, `countries`, `customers`, `products`, `promotions`, `times` |\n| Partitioned "
+      },
+      {
+        "id": "R3",
+        "rank": 1,
+        "correct": true,
+        "status": "answered",
+        "coverage": 1.0,
+        "answer": "`products_prod_subcat_ix`, `promo_pk`, `sup_text_idx`, `times_pk` |\n| Partitioned Index | `costs_prod_bix`, `costs_time_bix`, `sales_channel_bix`, `sales_cust_bix`, `sales_prod_bix`, `sales_promo_bix`, `sales_time_bix` |\n| Materialized View | `cal_month_sales_mv`, `fweek_pscat_sales_mv` |\n| Table             | `channels`, `countries`, `customers`, `products`, `promotions`, `times` |\n| Partitioned "
+      },
+      {
+        "id": "R4",
+        "rank": 1,
+        "correct": true,
+        "status": "answered",
+        "coverage": 0.596,
+        "answer": "You are prompted for:\n   1. `password` - enter an Oracle Database compliant password\n   2. `tablespace` - if you do not enter a tablespace, the default database tablespace is used\n\n**Note:** If the `SH` schema already exists, it is removed/dropped and\na fresh `SH` schema is installed\n\n### Dependencies and Requirements\n\n- Oracle Database 19c and higher\n- **Requires [SQLcl](https://oracle.com/sqlcl)"
+      },
+      {
+        "id": "R5",
+        "rank": 1,
+        "correct": true,
+        "status": "answered",
+        "coverage": 1.0,
+        "answer": "# Sales History Sample Schema\n\n## Schema Description\n\nSales History `(SH)` schema models a company's sales transactions and reports. The sample company does a high volume of business, so it runs business\nstatistics reports to aid in decision making. [SH-0000]"
+      },
+      {
+        "id": "K1",
+        "rank": 6,
+        "correct": false,
+        "status": "answered",
+        "coverage": 1.0,
+        "answer": "The proportion of our cloud revenues relative to our total revenues has increased and we expect this trend to continue. Cloud revenues represented 51% and 43% of our total revenues during fiscal 2026 and 2025, respectively. [10K-0115]"
+      },
+      {
+        "id": "K2",
+        "rank": 1,
+        "correct": true,
+        "status": "answered",
+        "coverage": 1.0,
+        "answer": "Workforce As of May 31, 2026, we employed approximately 141,000 full-time employees, of which approximately 49,000 were employed in the U.S. and approximately 92,000 were employed internationally. Our approximate employee counts by lines of business are: 26,000 Cloud and software 34,000 Services 25,000 Sales and marketing 43,000 Research and development 2,000 Hardware 11,000 General and administra"
+      },
+      {
+        "id": "K3",
+        "rank": 1,
+        "correct": true,
+        "status": "answered",
+        "coverage": 1.0,
+        "answer": "Remaining Performance Obligations from Contracts with Customers Remaining performance obligations were $638 billion and $138 billion as of May 31, 2026 and 2025, respectively. The increase in remaining performance obligations as of May 31, 2026 in comparison to May 31, 2025 was primarily attributable to certain significant cloud contracts that were entered into during the period. [10K-0151]"
+      },
+      {
+        "id": "K4",
+        "rank": 2,
+        "correct": true,
+        "status": "answered",
+        "coverage": 1.0,
+        "answer": "The proportion of our cloud revenues relative to our total revenues has increased and we expect this trend to continue. Cloud revenues represented 51% and 43% of our total revenues during fiscal 2026 and 2025, respectively. [10K-0115]"
+      },
+      {
+        "id": "K5",
+        "rank": 8,
+        "correct": false,
+        "status": "answered",
+        "coverage": 0.624,
+        "answer": "period covered by this Annual Report on Form 10-K, we carried out an evaluation under the supervision and with the participation of our Disclosure Committee and our management, including our Principal Executive Officers and Principal Financial Officer, of the effectiveness of the design and operation of our disclosure controls and procedures pursuant to Exchange Act Rules 13a-15(e) and 15d-15(e). "
+      },
+      {
+        "id": "X1",
+        "rank": null,
+        "correct": true,
+        "status": "refused",
+        "coverage": 0.483,
+        "answer": "NOT FOUND"
+      }
+    ],
+    "hybrid-2000": [
+      {
+        "id": "R1",
+        "rank": 1,
+        "correct": true,
+        "status": "answered",
+        "coverage": 1.0,
+        "answer": "`products_prod_subcat_ix`, `promo_pk`, `sup_text_idx`, `times_pk` |\n| Partitioned Index | `costs_prod_bix`, `costs_time_bix`, `sales_channel_bix`, `sales_cust_bix`, `sales_prod_bix`, `sales_promo_bix`, `sales_time_bix` |\n| Materialized View | `cal_month_sales_mv`, `fweek_pscat_sales_mv` |\n| Table             | `channels`, `countries`, `customers`, `products`, `promotions`, `times` |\n| Partitioned "
+      },
+      {
+        "id": "R2",
+        "rank": 2,
+        "correct": true,
+        "status": "answered",
+        "coverage": 1.0,
+        "answer": "`products_prod_subcat_ix`, `promo_pk`, `sup_text_idx`, `times_pk` |\n| Partitioned Index | `costs_prod_bix`, `costs_time_bix`, `sales_channel_bix`, `sales_cust_bix`, `sales_prod_bix`, `sales_promo_bix`, `sales_time_bix` |\n| Materialized View | `cal_month_sales_mv`, `fweek_pscat_sales_mv` |\n| Table             | `channels`, `countries`, `customers`, `products`, `promotions`, `times` |\n| Partitioned "
+      },
+      {
+        "id": "R3",
+        "rank": 1,
+        "correct": true,
+        "status": "answered",
+        "coverage": 1.0,
+        "answer": "`products_prod_subcat_ix`, `promo_pk`, `sup_text_idx`, `times_pk` |\n| Partitioned Index | `costs_prod_bix`, `costs_time_bix`, `sales_channel_bix`, `sales_cust_bix`, `sales_prod_bix`, `sales_promo_bix`, `sales_time_bix` |\n| Materialized View | `cal_month_sales_mv`, `fweek_pscat_sales_mv` |\n| Table             | `channels`, `countries`, `customers`, `products`, `promotions`, `times` |\n| Partitioned "
+      },
+      {
+        "id": "R4",
+        "rank": 1,
+        "correct": true,
+        "status": "answered",
+        "coverage": 0.596,
+        "answer": "You are prompted for:\n   1. `password` - enter an Oracle Database compliant password\n   2. `tablespace` - if you do not enter a tablespace, the default database tablespace is used\n\n**Note:** If the `SH` schema already exists, it is removed/dropped and\na fresh `SH` schema is installed\n\n### Dependencies and Requirements\n\n- Oracle Database 19c and higher\n- **Requires [SQLcl](https://oracle.com/sqlcl)"
+      },
+      {
+        "id": "R5",
+        "rank": 1,
+        "correct": true,
+        "status": "answered",
+        "coverage": 1.0,
+        "answer": "# Sales History Sample Schema\n\n## Schema Description\n\nSales History `(SH)` schema models a company's sales transactions and reports. The sample company does a high volume of business, so it runs business\nstatistics reports to aid in decision making. [SH-0000]"
+      },
+      {
+        "id": "K1",
+        "rank": 6,
+        "correct": false,
+        "status": "answered",
+        "coverage": 1.0,
+        "answer": "The proportion of our cloud revenues relative to our total revenues has increased, and our cloud revenues represented 51%, 43% and 37% of our total revenues during fiscal 2026, 2025 and 2024, respectively. We expect these trends to continue. [10K-0009]"
+      },
+      {
+        "id": "K2",
+        "rank": 1,
+        "correct": true,
+        "status": "answered",
+        "coverage": 1.0,
+        "answer": "Workforce As of May 31, 2026, we employed approximately 141,000 full-time employees, of which approximately 49,000 were employed in the U.S. and approximately 92,000 were employed internationally. Our approximate employee counts by lines of business are: 26,000 Cloud and software 34,000 Services 25,000 Sales and marketing 43,000 Research and development 2,000 Hardware 11,000 General and administra"
+      },
+      {
+        "id": "K3",
+        "rank": 1,
+        "correct": true,
+        "status": "answered",
+        "coverage": 1.0,
+        "answer": "Remaining Performance Obligations from Contracts with Customers Remaining performance obligations were $638 billion and $138 billion as of May 31, 2026 and 2025, respectively. The increase in remaining performance obligations as of May 31, 2026 in comparison to May 31, 2025 was primarily attributable to certain significant cloud contracts that were entered into during the period. [10K-0151]"
+      },
+      {
+        "id": "K4",
+        "rank": 4,
+        "correct": true,
+        "status": "answered",
+        "coverage": 1.0,
+        "answer": "material migration of our existing Oracle customer base from on-premise applications and infrastructure products and services to the Oracle Cloud. The proportion of our cloud revenues relative to our total revenues has increased, and our cloud revenues represented 51%, 43% and 37% of our total revenues during fiscal 2026, 2025 and 2024, respectively. [10K-0009]"
+      },
+      {
+        "id": "K5",
+        "rank": 7,
+        "correct": true,
+        "status": "answered",
+        "coverage": 1.0,
+        "answer": "Employer Identification No.) 2300 Oracle Way Austin , Texas (Address of principal executive offices) 78741 (Zip Code) ( 737 ) 867-1000 (Registrant\u2019s telephone number, including area code) Securities registered pursuant to Section 12(b) of the Act: Title of each class Trading Symbol(s) Name of each exchange on which registered Common Stock, par value $0.01 per share ORCL New York Stock Exchange Dep"
+      },
+      {
+        "id": "X1",
+        "rank": null,
+        "correct": true,
+        "status": "refused",
+        "coverage": 0.483,
+        "answer": "NOT FOUND"
+      }
+    ]
+  }
+}

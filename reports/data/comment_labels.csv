@@ -1,0 +1,45 @@
+n,comment,sage_sentiment,sage_theme,sage_report_id,customers,affinity_card_holders
+1,Affinity card is great. I think it is a hassle to have to remember to bring it in every time though.,neutral,affinity card,66c17e1ef03d4e8aa3010465e438ee3e,171,49
+2,I love shopping with my Affinity Card! Thank you. I used it to purchase a new item. It is amazing. Thank you again!,positive,affinity card,66c17e1ef03d4e8aa3010465e438ee3e,168,30
+3,Thanks a lot for my new affinity card. I love the discounts and have since started shopping at your store for everything.,positive,affinity card,66c17e1ef03d4e8aa3010465e438ee3e,168,14
+4,I am not going to waste my time filling up this three page form. Lousy idea.,negative,service,66c17e1ef03d4e8aa3010465e438ee3e,152,47
+5,Can I use my Affinity card to buy bulk purchases and ship them to my mother in Arizona?,neutral,affinity card,66c17e1ef03d4e8aa3010465e438ee3e,150,49
+6,Forget it. I'm not giving you all my personal information.  I wish you'd give up and respect a customer's privacy.,negative,privacy,66c17e1ef03d4e8aa3010465e438ee3e,148,30
+7,Shopping at your store is a hassle. I rarely shop there and usually forget to bring your new loyalty card and hence never get the items at the sale price.  Can a store manager look up my account on-line?,negative,affinity card,66c17e1ef03d4e8aa3010465e438ee3e,147,37
+8,My brother uses the affinity card a lot. I think the competitor has better prices without it.,negative,price,66c17e1ef03d4e8aa3010465e438ee3e,144,55
+9,I purchased a new item from your store recently and then received the new discount membership card.  Could I speak with a store manager about getting discounts for my past purchases?,neutral,affinity card,66c17e1ef03d4e8aa3010465e438ee3e,143,30
+10,"Thanks but even with your discounts, your products are too expensive. Sorry.",negative,price,66c17e1ef03d4e8aa3010465e438ee3e,139,38
+11,"I purchased a new model recently, but the instructions weren't included.  Could you ship them to me directly?",negative,service,66c17e1ef03d4e8aa3010465e438ee3e,137,33
+12,I purchased the new model and love it. I also purchased one for my sister and one for my brother.,positive,other,66c17e1ef03d4e8aa3010465e438ee3e,133,39
+13,"Thank you, But please remove my name from your list.",neutral,privacy,66c17e1ef03d4e8aa3010465e438ee3e,124,0
+14,Affinity card is a great idea. But your store is still too expensive. I am tired of your lousy junk mail.,negative,price,66c17e1ef03d4e8aa3010465e438ee3e,121,34
+15,"I used to shop at your store, but have stopped now. I tried to return some electronic items and your store manager was a pain to deal with.",negative,service,66c17e1ef03d4e8aa3010465e438ee3e,118,0
+16,I love the new on-line documentation.,positive,other,2afc0be68d2349c989bf75b9df3f325a,116,0
+17,Don't send me any more promotions.  I get too much lousy junk mail already,negative,privacy,2afc0be68d2349c989bf75b9df3f325a,115,0
+18,"Dear store manager, please do not send me any more Affinity cards. I do not shop at your store very often and I feel that your new card imposes an invasion on my privacy.",negative,privacy,2afc0be68d2349c989bf75b9df3f325a,114,0
+19,I am unhappy with the service at your store. Do not consider me a loyal customer just because I use your Affinity Card,negative,service,2afc0be68d2349c989bf75b9df3f325a,113,0
+20,Great program.  Love the discount. Signed happy customer.,positive,price,2afc0be68d2349c989bf75b9df3f325a,110,0
+21,I shop your store a lot.  I love your weekly specials.,positive,price,2afc0be68d2349c989bf75b9df3f325a,108,0
+22,"A great program but I have to complain just a bit. Why do you need to know how many children I have, where I shop, etc.?  Give us a discount for shopping at your store, but don't ask too many personal questions.",neutral,privacy,2afc0be68d2349c989bf75b9df3f325a,107,0
+23,How much would it cost to upgrade to the latest model you advertised this week?,neutral,price,2afc0be68d2349c989bf75b9df3f325a,107,0
+24,"A lousy idea.  I threw your card away. If you want to know what I buy, I'll shop elsewhere.",negative,affinity card,2afc0be68d2349c989bf75b9df3f325a,103,0
+25,The new affinity card is great. Thank you. I do  have to say that it is a hassle to remember to bring it  with me when I shop as I only shop at your store  for sale items. Could you keep my record in your system?,positive,affinity card,2afc0be68d2349c989bf75b9df3f325a,102,0
+26,I just purchased the latest model from your store last month.  Why didn't you offer this discount then?,negative,price,2afc0be68d2349c989bf75b9df3f325a,98,0
+27,"It is a good way to attract new shoppers. After shopping at your store for more than a month, I am ready to move on though. Not enough variety",negative,other,2afc0be68d2349c989bf75b9df3f325a,95,0
+28,"The more times that I shop at your store, the more times I am impressed.  Don't change anything",positive,service,2afc0be68d2349c989bf75b9df3f325a,92,0
+29,I love the discounts. But I mostly end upbuying  things I do not need.,neutral,price,2afc0be68d2349c989bf75b9df3f325a,91,0
+30,"Affinity card makese sense only for bulk purchases. For all others, driving so far is not worth the discount. Either offer free shipping or build a store close by.",negative,affinity card,2afc0be68d2349c989bf75b9df3f325a,90,0
+31,Why didn't you start a program like this before? Everyone else has been offering discounts like this for years.,negative,price,e0bba6394ec6462b89ab6f99a20559b0,75,39
+32,"I don't like your new Affinity Card program.  Too little, too late.  I am very happy with your competitor's stores.",negative,affinity card,e0bba6394ec6462b89ab6f99a20559b0,55,55
+33,"If I forget my affinity card, can I still shop here and get the discount?",neutral,affinity card,e0bba6394ec6462b89ab6f99a20559b0,53,53
+34,This Affinity Card is great.I am delighted that you sent me one as I've only shopped at your store once. I was so pleased to be included in your program that I immediately purchased another item.,positive,affinity card,e0bba6394ec6462b89ab6f99a20559b0,45,45
+35,I love it. Will never shop at other shops again!,positive,other,e0bba6394ec6462b89ab6f99a20559b0,43,43
+36,Could you send an Affinity Card to my mother in France?  Let me know and I'll send you here address.,neutral,affinity card,e0bba6394ec6462b89ab6f99a20559b0,41,41
+37,"Even with the new 10% card, your prices are still too expensive. I am tired of your gimmicks.",negative,price,e0bba6394ec6462b89ab6f99a20559b0,41,41
+38,"A great idea.  Thank you!  Signed, happy in Texas",positive,other,e0bba6394ec6462b89ab6f99a20559b0,33,33
+39,Can I apply my discount to a purchase I made last month? Excellent program.  Thanks,positive,affinity card,e0bba6394ec6462b89ab6f99a20559b0,33,33
+40,My sister told me about your store and I was impressed. Now I use it for all my shopping here.,positive,other,e0bba6394ec6462b89ab6f99a20559b0,33,33
+41,I run a small convenience store. Any chance that I would be eligible for larger discounts if I purchase a large quantity of items (bulk purchase)?,neutral,price,e0bba6394ec6462b89ab6f99a20559b0,32,32
+42,Thank you! But I am very unhappy with all the junk mail you keep sending.,negative,privacy,e0bba6394ec6462b89ab6f99a20559b0,32,32
+43,I wanted to write you to let you know that I've purchased several items at your store recently and have been very satisfied with my purchases. Keep up  the good work.,positive,other,e0bba6394ec6462b89ab6f99a20559b0,28,28
+44,Does this discount work if you live in Australia?I've moved and I would like to purchase a few items as gifts but want the discount.  Have you ever considered offering free shipping?,neutral,price,e0bba6394ec6462b89ab6f99a20559b0,27,27

@@ -1,0 +1,29 @@
+{
+  "comments_labelled": 44,
+  "customers_with_comments": 4295,
+  "hand_labels": 12,
+  "sentiment_accuracy": 1.0,
+  "theme_accuracy": 1.0,
+  "both_correct": 1.0,
+  "disagreements": [],
+  "sentiment_share_of_customers_pct": {
+    "negative": 47.4,
+    "neutral": 24.4,
+    "positive": 28.2
+  },
+  "theme_share_of_customers_pct": {
+    "affinity card": 34.2,
+    "other": 11.2,
+    "price": 25.4,
+    "privacy": 14.9,
+    "service": 14.2
+  },
+  "negative_by_theme_pct_of_customers": {
+    "affinity card": 9.2,
+    "other": 2.2,
+    "price": 14.4,
+    "privacy": 9.5,
+    "service": 12.1
+  },
+  "sage_seconds_total": 31.2
+}
