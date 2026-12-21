@@ -1,4 +1,4 @@
-"""Day 3 (M3): grounded document Q&A over the SH schema README and Oracle's FY2026 Form 10-K.
+"""M3: grounded document Q&A over the SH schema README and Oracle's FY2026 Form 10-K.
 
     python src/retrieval.py "Where are Oracle's principal executive offices?"
 

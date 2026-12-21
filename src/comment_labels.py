@@ -1,4 +1,4 @@
-"""Day 3: score Sage Pilot's comment labels against the hand labels and summarise themes across customers.
+"""M3: score Sage Pilot's comment labels against the hand labels and summarise themes across customers.
 
     python src/comment_labels.py
 

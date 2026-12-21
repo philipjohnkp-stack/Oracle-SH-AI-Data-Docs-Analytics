@@ -3,7 +3,7 @@
 **Sales analytics on Oracle's Sales History (SH) sample schema, and an assistant that answers questions from the
 data *and* from documents — always with its evidence, and refusing when it has none.**
 
-**AI tool: [Sage Pilot](https://sage-ai.jollywave-2db11c20.canadacentral.azurecontainerapps.io/)** (my AI data assistant on Azure OpenAI) · `Python` · `DuckDB` · `pandas` · `BM25 + LSA retrieval`
+**AI tool: Sage Pilot** (my AI data assistant on Azure OpenAI) · `Python` · `DuckDB` · `pandas` · `BM25 + LSA retrieval`
 
 > ✅ **Status:** complete. All four milestones are done; see [Results](#results) and the
 > [10-slide deck](reports/Oracle_SH_Review_2019-2022.pptx).
@@ -30,7 +30,7 @@ The SH company (Oracle's fictional sports-equipment retailer: baseball, golf, so
 | 💰 | Margin is stable at **20.6%** (costed sales). Soccer is the best category (25.3% margin, +46%); Tennis is the weakest (14.9%, −9.5%) | [memo §2](reports/02_insights_memo.md) |
 | 👥 | Buyers fell 30% (4,598 → 3,229) while revenue per buyer rose 69%. 1,327 lapsed high-value buyers account for 30% of revenue | [memo §3](reports/02_insights_memo.md) |
 | 🏷️ | Promotions: 3.4% of sales and **no like-for-like ticket lift** (−0.5%) | [memo §4](reports/02_insights_memo.md) |
-| 💬 | 47% of 4,295 commenting customers are negative, mostly about price and service. Sage Pilot's labels agree with all 12 hand labels | [Day 3 report §6](reports/03_retrieval_evaluation.md) |
+| 💬 | 47% of 4,295 commenting customers are negative, mostly about price and service. Sage Pilot's labels agree with all 12 hand labels | [M3 report §6](reports/03_retrieval_evaluation.md) |
 | 🔮 | 2023 base case **$28.1M (flat)**, range $24.7M–$31.6M, chosen by backtest | [evaluation §4](reports/04_evaluation.md) |
 
 | Quality gate | Result | Target |
@@ -40,6 +40,47 @@ The SH company (Oracle's fictional sports-equipment retailer: baseball, golf, so
 | Sage Pilot answers independently checked | **33 / 34** correct (one wrong answer found and excluded) | every reported number re-checked |
 | Document Q&A golden set (M3) | **11 / 11**, hit@5 9/10, unanswerable question refused | ≥ 9/10 retrieved, X1 refused |
 | 15-question assistant test (M4) | **14 / 15** (data 7/8 via Sage Pilot, documents 7/7) | ≥ 12 / 15 |
+
+## Dashboard
+
+![Oracle SH 2019-2022 KPI dashboard](reports/figures/dashboard.png)
+
+![Revenue by year](reports/figures/revenue_by_year.png)
+![Growth bridge by channel, 2021 to 2022](reports/figures/growth_bridge_channel.png)
+![Category revenue and margin](reports/figures/category_revenue_margin.png)
+![2023 forecast with backtest range](reports/figures/forecast_2023.png)
+
+*Built in Python from the validated DuckDB database (`src/analysis.py`, `src/forecast.py`). Sage Pilot's Visualize and Dashboard features were not available in this setup, so the charts are scripted and every number is re-checked.*
+
+## Data model
+
+```mermaid
+erDiagram
+    SALES }o--|| PRODUCTS : prod_id
+    SALES }o--|| CUSTOMERS : cust_id
+    SALES }o--|| TIMES : time_id
+    SALES }o--|| CHANNELS : channel_id
+    SALES }o--|| PROMOTIONS : promo_id
+    COSTS }o--|| PRODUCTS : prod_id
+    COSTS }o--|| TIMES : time_id
+    COSTS }o--|| CHANNELS : channel_id
+    COSTS }o--|| PROMOTIONS : promo_id
+    CUSTOMERS }o--|| COUNTRIES : country_id
+    CUSTOMERS ||--o| SUPPLEMENTARY_DEMOGRAPHICS : cust_id
+```
+
+`SALES` (918,843 rows, one item sold) joins five dimensions; `COSTS` joins `SALES` on **four** keys (`prod_id, time_id, promo_id, channel_id`). 2,804 sales have no cost row, so margins use costed sales only. `PROMO_ID 999` means "no promotion" (96.6% of rows). The DuckDB layer adds `customers_clean`, `profits` and `sales_enriched` views, reconciled to 918,843 rows and $98,205,831.21 after every join.
+
+## Key insights
+
+1. **Internet drove 2022:** +$4.83M (+257%) while Direct Sales fell 6.1%; Internet's share rose from 7.9% to 23.8%.
+2. **Soccer is the best category** (25.3% margin, +46% in 2022); **Tennis is the weakest** (14.9%, -9.5%).
+3. **Fewer, heavier buyers:** buyers -30%, revenue per buyer +69%; the top 20% of buyers generate about half of revenue.
+4. **Promotions are marginal** (3.4% of sales) with no like-for-like ticket lift.
+5. **Customers complain about price and service** (47% negative); the affinity-card effect cannot be measured (status known for 940 of 7,059 buyers).
+6. **2023 base case is flat** ($28.1M, range $24.7M to $31.6M), chosen by backtest; the AI's own +21% forecast was rejected.
+
+Full memo with sources: [`reports/02_insights_memo.md`](reports/02_insights_memo.md).
 
 ## Data
 
@@ -58,7 +99,7 @@ figures are not Oracle Corporation's results. Details in [NOTICE.md](NOTICE.md).
 
 ## AI tool: Sage Pilot
 
-[Sage Pilot](https://sage-ai.jollywave-2db11c20.canadacentral.azurecontainerapps.io/) is my AI data assistant
+Sage Pilot is my AI data assistant
 (Azure Container Apps + Azure OpenAI). It does the analysis in this project:
 
 | Sage Pilot feature | Used for |
@@ -91,7 +132,7 @@ when, what it produced and how it was validated. Each activity is **VERIFIED** f
 Future Sage Pilot activity can be recorded with Sage Pilot's opt-in, hash-chained audit log (`SAGE_AUDIT_LOG=true`):
 see [Recording future activity](Sage_Pilot_Audit_Trail/README.md#recording-future-activity).
 
-**Update (2026-12-18 evening):** with the audit log on, Sage Pilot did the Day 2–4 tasks. That adds 23 more VERIFIED
+**Update (2026-12-18 evening):** with the audit log on, Sage Pilot did the M2–M4 tasks. That adds 23 more VERIFIED
 activities (44 in total): 22 answers and 1 failed request, each matched to the project's evidence by report id and
 prompt hash. 15 checkable answers were correct and 1 wrong (D8). Details are in the
 [audit summary update](Sage_Pilot_Audit_Trail/audit_summary.md#update-2026-12-18-evening-day-24-sage-pilot-activity-recorded-by-the-audit-log).
@@ -135,6 +176,7 @@ return `NOT FOUND`.
 ├── reports/               01 data quality · 02 memo + results check · 03 document Q&A · 04 evaluation · deck
 │   ├── figures/           dashboard and charts       ├── data/  every reported number (JSON/CSV)
 │   └── evidence/sage/     each Sage Pilot prompt, answer, SQL, checks and timing
+├── Power_BI/              build_powerbi_data.py · data/ (5 CSVs, reconciled) · REPORT_GUIDE.md (model, measures, 3 pages, checks); .pbix not built
 ├── Sage_Pilot_Audit_Trail/  evidence of what Sage Pilot did, when, and how it was validated
 ├── outputs/               generated database, indexes and charts (git-ignored)
 ├── check_environment.py   environment + data integrity check
@@ -185,6 +227,7 @@ Without Sage Pilot, everything except `sage_client.py` runs from the saved evide
 - **Sage Pilot answers:** they depend on Azure OpenAI and are not deterministic. A rerun can phrase or plan
   differently, which is why every answer is re-checked by script.
 
-## Author
+## Tools & team
 
-**Philip John** — Data Analyst
+- **Tools:** Python, DuckDB, pandas, scikit-learn (BM25 + LSA retrieval), Sage Pilot (Azure OpenAI), python-pptx, Git + GitHub, VS Code with an AI coding assistant (every output re-checked by script).
+- **Team:** Philip John, Data Analyst.

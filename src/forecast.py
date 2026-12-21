@@ -1,4 +1,4 @@
-"""Day 4: forecast 2023 monthly revenue by channel, with a backtest and an uncertainty band.
+"""M4: forecast 2023 monthly revenue by channel, with a backtest and an uncertainty band.
 
     python src/forecast.py
 

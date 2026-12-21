@@ -30,7 +30,7 @@ CUSTOMERS = "parquet:5d3981c7c83b421a84f0dd8a40b9ecc6:0"    # sh_customers.parqu
 GENERAL = "general"
 
 TASKS = {
-    # Day 2 (plan 10:00-12:00): growth, mix, leaders, profitability, promotions.
+    # M2: growth, mix, leaders, profitability, promotions.
     "day2": (SALES, [
         "Total amount by year and the growth % vs the previous year.",
         "Sales by channel with % share of total sales.",
@@ -40,19 +40,19 @@ TASKS = {
         "Profit and margin % by category.",
         "Share of rows and average ticket with vs without a promotion.",
     ]),
-    # Day 2 (plan 14:00): customer segments and the affinity-card programme.
+    # M2: customer segments and the affinity-card programme.
     "customers": (CUSTOMERS, [
         "Segment buyers by recency, frequency and spend; compare affinity-card holders.",
         "Average spend and number of purchases for affinity-card holders vs non-holders.",
     ]),
-    # Day 2 (plan 14:45): SQL Assistant writes the SQL; it is run locally on a read-only connection.
+    # M2: SQL Assistant writes the SQL; it is run locally on a read-only connection.
     "sql_assistant": (GENERAL, [
         "Write DuckDB SQL for yearly growth with LAG(): table sales(time_id DATE, amount_sold DECIMAL). "
         "Return year, total amount and growth % vs the previous year.",
     ]),
-    # Day 4 (plan 10:00): the 8 data questions of eval/assistant_test_questions.csv are added at run time.
+    # M4: the 8 data questions of eval/assistant_test_questions.csv are added at run time.
     "day4": (SALES, []),
-    # Day 4 (plan 14:00): forecast request.
+    # M4: forecast request.
     "forecast": (SALES, ["Forecast 2023 monthly sales by channel."]),
 }
 

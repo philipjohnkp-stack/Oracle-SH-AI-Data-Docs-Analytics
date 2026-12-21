@@ -1,4 +1,4 @@
-"""Day 2 (M2): the 2019-2022 sales and profit review, computed from the validated DuckDB database.
+"""M2: the 2019-2022 sales and profit review, computed from the validated DuckDB database.
 
     python src/analysis.py
 

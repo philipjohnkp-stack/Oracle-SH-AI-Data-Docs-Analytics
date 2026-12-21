@@ -21,7 +21,7 @@ Use this context for every suggestion, edit and chat answer in this repository.
 - Find the project root with `next(p for p in Path(__file__).resolve().parents if (p / "data" / "oracle_sh").is_dir())`.
 - DuckDB: use `con.execute(sql).fetchall()` or `con.sql(sql).df()`. Do not combine `QUALIFY` with `GROUP BY ALL`.
   Add a tie-breaker column to `NTILE`/`RANK` ordering so results are reproducible.
-- **AI tool: Sage Pilot** (https://sage-ai.jollywave-2db11c20.canadacentral.azurecontainerapps.io/, Azure OpenAI) does
+- **AI tool: Sage Pilot** (Azure OpenAI; URL kept out of the repository) does
   the analysis, charts, dashboard, story and prediction. Do not add Ollama or any other model API to the code.
 - Sage Pilot takes `.csv` / `.xlsx` / `.xls` uploads up to 50 MB: build upload-ready extracts in `outputs/sage_pilot/`
   (`sales.csv` is 71 MB, so split or aggregate it) and keep every extract under the limit.
